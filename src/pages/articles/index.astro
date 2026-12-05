@@ -1,0 +1,67 @@
+---
+export const prerender = true;
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import '~/assets/styles/articles.css';
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const categories = [...new Set(articles.map(a => a.data.category))].sort();
+---
+<Layout metadata={{ title: 'The Filmmaking Journal', description: 'Explore the craft of cinema, visual storytelling and AI filmmaking through practical articles.' }}>
+  <PageHero title="The Filmmaking Journal" kicker="The art of filmmaking" description="Explore the craft of cinema, visual storytelling and AI filmmaking. From the fundamentals of film language to the next generation of creative workflows." image="/redesign/tutorials-hero.png" />
+  <section class="journal-catalog wrap" data-journal>
+    <div class="journal-toolbar">
+      <div class="journal-filters" role="group" aria-label="Filter articles">
+        <button type="button" class="filter active" data-category="all" aria-pressed="true">All articles</button>
+        {categories.map(category => <button type="button" class="filter" data-category={category} aria-pressed="false">{category}</button>)}
+      </div>
+      <input class="search journal-search" type="search" aria-label="Search articles" placeholder="Search articles…" />
+    </div>
+    <div class="journal-grid">
+      {articles.map(article => (
+        <a class="journal-card" data-article data-category={article.data.category} data-search={[article.data.title,article.data.description,article.data.category,...article.data.tags].join(' ').toLowerCase()} href={`/articles/${article.id}`}>
+          {article.data.image ? <img class="journal-cover" src={article.data.image} alt={article.data.imageAlt || ''} loading="lazy" width="640" height="360" /> : <div class="journal-cover journal-placeholder" aria-hidden="true"><span>PYROS / JOURNAL</span><strong>{article.data.category}</strong></div>}
+          <div class="journal-card-body">
+            <div class="journal-category">{article.data.category}</div>
+            <h2>{article.data.title}</h2>
+            <p>{article.data.description}</p>
+            <div class="journal-card-meta">{Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200))} min read <span>Read article →</span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p data-empty hidden role="status">No articles match your search.</p>
+  </section>
+</Layout>
+<script>
+  function initJournal() {
+    const root = document.querySelector<HTMLElement>('[data-journal]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-category]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-article]'));
+    const search = root.querySelector<HTMLInputElement>('input[type=search]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    let category = 'all';
+    function filter() {
+      const term = search?.value.trim().toLowerCase() || '';
+      let count = 0;
+      cards.forEach(card => {
+        const visible = (category === 'all' || card.dataset.category === category) && (card.dataset.search || '').includes(term);
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+      if (empty) empty.hidden = count !== 0;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      category = button.dataset.category || 'all';
+      buttons.forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
+      filter();
+    }));
+    search?.addEventListener('input', filter);
+    filter();
+  }
+  initJournal();
+  document.addEventListener('astro:page-load', initJournal);
+</script>
