@@ -66,6 +66,23 @@ const postCollection = defineCollection({
   }),
 });
 
+const articlesCollection = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/data/articles' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.string(),
+    publishDate: z.coerce.date(),
+    updateDate: z.coerce.date().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    author: z.string().default('PYROS AI Creative'),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
+  articles: articlesCollection,
   post: postCollection,
 };
