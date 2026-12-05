@@ -1,0 +1,41 @@
+---
+export const prerender = true;
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import '~/assets/styles/articles.css';
+export async function getStaticPaths() {
+  return (await getCollection('articles', ({ data }) => !data.draft)).map(article => ({ params: { slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props as { article: CollectionEntry<'articles'> };
+const { data } = article;
+const { Content, headings } = await render(article);
+const sections = headings.filter(h => h.depth === 2 || h.depth === 3);
+const related = (await getCollection('articles', ({ data }) => !data.draft)).filter(a => a.id !== article.id).sort((a,b) => Number(b.data.category === data.category) - Number(a.data.category === data.category) || b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0,3);
+const readingTime = Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200));
+const date = new Intl.DateTimeFormat('en-US', {dateStyle:'long',timeZone:'UTC'}).format(data.publishDate);
+---
+<Layout metadata={{ title: data.title, description: data.description, openGraph: { type: 'article', ...(data.image ? { images: [{url: data.image}] } : {}) } }}>
+  <article class="journal-article wrap">
+    <div class="journal-article-head">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles">Articles</a> / {data.category}</div>
+      <div class="journal-category">{data.category}</div>
+      <h1>{data.title}</h1>
+      <p class="journal-lead">{data.description}</p>
+      <div class="journal-byline">By {data.author} · <time datetime={data.publishDate.toISOString()}>{date}</time> · {readingTime} min read</div>
+    </div>
+    {data.image && <img class="journal-article-cover" src={data.image} alt={data.imageAlt || ''} width="1200" height="675" />}
+    <div class="journal-reading-grid">
+      <aside class="journal-aside">
+        {sections.length > 0 && <div class="journal-toc"><h2>In this article</h2><ol>{sections.map(h => <li class:list={[{ 'journal-subheading': h.depth === 3 }]}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></div>}
+      </aside>
+      <div class="journal-main">
+        <div data-ad-slot="article-before" hidden></div>
+        <div class="journal-prose"><Content /></div>
+        <div data-ad-slot="article-after" hidden></div>
+        <div class="journal-course"><div class="journal-category">Keep learning</div><h2>Learn AI Filmmaking. Build AI Stories.</h2><p>Explore our filmmaking lessons and put cinematic language into practice.</p><a class="btn" href="/courses/ai-filmmaking-basics">Explore the course →</a></div>
+        {related.length > 0 && <section class="journal-related"><h2>Related articles</h2>{related.map(a => <a href={`/articles/${a.id}`}>{a.data.title} →</a>)}</section>}
+        <a class="journal-back" href="/articles">← Back to all articles</a>
+      </div>
+    </div>
+  </article>
+</Layout>
