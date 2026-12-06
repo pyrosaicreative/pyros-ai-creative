@@ -46,7 +46,13 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
         </div>
 
         <!-- OPTIONAL COMPANION GUIDE -->
-        <div class="companion-guide" id="companion-guide" hidden>
+        <div class="companion-guide" data-guide-lesson="02" hidden>
+          <img
+            class="guide-cover"
+            src="/images/ai-guides/9CameraShotSizes.png"
+            alt="9 Camera Shot Sizes — Guide & Worksheets"
+            loading="lazy"
+          />
           <div class="guide-copy">
             <span class="guide-kicker"> OPTIONAL COMPANION RESOURCE </span>
 
@@ -67,6 +73,37 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
             rel="noopener noreferrer"
           >
             Get the Guide · $2.99 ↗
+          </a>
+        </div>
+
+        <!-- LESSON 3 — OPTIONAL COMPANION GUIDE -->
+        <div class="companion-guide" data-guide-lesson="03" hidden>
+          <img
+            class="guide-cover"
+            src="/images/ai-guides/11CameraAngle.png"
+            alt="11 Camera Angles — Guide & Worksheets"
+            loading="lazy"
+          />
+          <div class="guide-copy">
+            <span class="guide-kicker"> OPTIONAL COMPANION RESOURCE </span>
+
+            <h3>11 Camera Angles — Guide, Prompts & Worksheets</h3>
+
+            <p>
+              Go beyond the lesson with a 78-page PDF featuring cinematic examples, camera position diagrams, AI
+              prompts, a cheat sheet, a decision guide, and 3 practical filmmaking worksheets.
+            </p>
+
+            <span class="guide-meta"> Premium PDF · 78 pages · $3.99 </span>
+          </div>
+
+          <a
+            class="guide-button"
+            href="https://shop.pyrosaicreative.com/products/11-camera-angles-ai-filmmaking-guide-prompts-worksheets"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get the Guide · $3.99 ↗
           </a>
         </div>
       </main>
@@ -132,11 +169,11 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
 
     const number = document.querySelector<HTMLElement>('#current-number');
 
-    const companion = document.querySelector<HTMLElement>('#companion-guide');
+    const companions = document.querySelectorAll<HTMLElement>('.companion-guide[data-guide-lesson]');
 
     const buttons = document.querySelectorAll<HTMLButtonElement>('button.playlist-item');
 
-    if (!player || !title || !number || !companion) return;
+    if (!player || !title || !number) return;
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
@@ -163,8 +200,10 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
         button.classList.add('active');
         button.setAttribute('aria-pressed', 'true');
 
-        // Show paid guide only for Lesson 2
-        companion.hidden = videoNumber !== '02';
+        // Show the companion guide for the selected lesson
+        companions.forEach((guide) => {
+          guide.hidden = guide.dataset.guideLesson !== videoNumber;
+        });
       });
     });
   };
@@ -395,7 +434,16 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
   }
 
   /* PREMIUM COMPANION GUIDE */
-
+  .pyros-site .guide-cover {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: block;
+    padding: 0;
+    background: transparent;
+  }
   .pyros-site .companion-guide[hidden] {
     display: none;
   }
@@ -491,6 +539,12 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     .pyros-site .companion-guide {
       flex-direction: column;
       align-items: stretch;
+    }
+
+    /* NEW GUIDE COVER */
+    .pyros-site .guide-cover {
+      width: 160px;
+      margin: 0 auto;
     }
 
     .pyros-site .guide-button {

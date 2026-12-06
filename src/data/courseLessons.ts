@@ -18,4 +18,10 @@ export const lessons: CourseLesson[] = [
     videoId: 'ptiDRX7W7DY',
     thumbnail: '/images/tutorials/lesson2.png',
   },
+  {
+    number: '03',
+    title: '11 Camera Angles and When to Use Them',
+    videoId: 'RPqEXgB__s8',
+    thumbnail: '/images/tutorials/lesson3.png',
+  },
 ];

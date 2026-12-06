@@ -117,4 +117,17 @@ export const guides: Guide[] = [
     price: '$2.99',
     shopUrl: 'https://shop.pyrosaicreative.com/products/9-camera-shot-sizes-ai-filmmaking-guide-prompts-worksheets',
   },
+
+  {
+    id: '11-camera-angles',
+    title: '11 Camera Angles',
+    workflow: 'AI FILMMAKING BASICS · LESSON 3',
+    description:
+      'Learn when and why to use 11 essential camera angles to create stronger visual stories. Includes cinematic examples, camera position diagrams, ready-to-adapt AI prompts, a camera angle cheat sheet, a decision guide, and 3 practical filmmaking worksheets.',
+    cover: '/images/ai-guides/11CameraAngle.png',
+    pages: 78,
+    type: 'premium',
+    price: '$3.99',
+    shopUrl: 'https://shop.pyrosaicreative.com/products/11-camera-angles-ai-filmmaking-guide-prompts-worksheets',
+  },
 ];
