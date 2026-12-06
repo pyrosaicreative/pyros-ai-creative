@@ -1,50 +1,310 @@
-.pyros-site .journal-catalog { padding-top: 44px; padding-bottom: 90px; min-height: 360px; }
-.pyros-site .journal-toolbar { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:32px; flex-wrap:wrap; }
-.pyros-site .journal-filters { display:flex; flex-wrap:wrap; gap:8px; }
-.pyros-site .journal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
-.pyros-site .journal-card { display:flex; flex-direction:column; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:7px; transition:border-color .2s, transform .2s; }
-.pyros-site .journal-card:hover { border-color:#9b3939; transform:translateY(-3px); }
-.pyros-site .journal-card[hidden], .pyros-site [data-journal] [hidden], .pyros-site [data-ad-slot][hidden] { display:none; }
-.pyros-site .journal-cover { width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; display:block; }
-.pyros-site .journal-placeholder { background:radial-gradient(ellipse at 85% 20%,#662323 0%,#241719 40%,#111113 85%); display:flex; flex-direction:column; justify-content:space-between; padding:24px; }
-.pyros-site .journal-placeholder span { color:#bbb; font-size:10px; letter-spacing:3px; }
-.pyros-site .journal-placeholder strong { font:600 clamp(26px,3vw,42px)/1 'Barlow Condensed',sans-serif; text-transform:uppercase; color:var(--text); }
-.pyros-site .journal-card-body { padding:22px; display:flex; flex-direction:column; flex:1; gap:12px; }
-.pyros-site .journal-category { color:#ef6565; font-size:11px; letter-spacing:1.8px; font-weight:600; text-transform:uppercase; }
-.pyros-site .journal-card h2 { font:600 29px/1.12 'Barlow Condensed',sans-serif; margin:0; }
-.pyros-site .journal-card p { color:var(--muted); font-size:13px; line-height:1.7; margin:0 0 8px; }
-.pyros-site .journal-card-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:11px; margin-top:auto; border-top:1px solid var(--line); padding-top:14px; }
-.pyros-site .journal-card-meta span { color:var(--text); }
-.pyros-site .journal-article { padding-top:140px; padding-bottom:90px; }
-.pyros-site .journal-article-head { max-width:900px; margin:0 auto 35px; }
-.pyros-site .journal-article-head .breadcrumb { margin-bottom:30px; color:var(--muted); font-size:12px; }
-.pyros-site .journal-article h1 { font:600 clamp(42px,6vw,76px)/1.02 'Barlow Condensed',sans-serif; margin:16px 0; letter-spacing:-.5px; }
-.pyros-site .journal-lead { color:var(--muted); font-size:18px; line-height:1.7; }
-.pyros-site .journal-byline { margin-top:22px; color:var(--muted); font-size:12px; }
-.pyros-site .journal-article-cover { display:block; max-width:100%; width:900px; height:auto; margin:0 auto 45px; border-radius:6px; }
-.pyros-site .journal-reading-grid { display:grid; grid-template-columns:220px minmax(0,740px); gap:56px; justify-content:center; }
-.pyros-site .journal-toc { position:sticky; top:28px; border-top:2px solid var(--red); padding:20px 0; }
-.pyros-site .journal-toc h2 { font-size:13px; margin:0 0 16px; }
-.pyros-site .journal-toc ol { list-style:none; padding:0; margin:0; }
-.pyros-site .journal-toc li { font-size:12px; line-height:1.6; margin:10px 0; color:var(--muted); }
-.pyros-site .journal-toc .journal-subheading { padding-left:14px; }
-.pyros-site .journal-toc a:hover, .pyros-site .journal-back:hover { color:#ef6565; }
-.pyros-site .journal-prose { font-size:17px; line-height:1.85; color:#d5d3d1; overflow-wrap:anywhere; }
-.pyros-site .journal-prose p { margin:0 0 1.4em; }
-.pyros-site .journal-prose h2 { font:600 38px/1.15 'Barlow Condensed',sans-serif; color:var(--text); margin:1.3em 0 .5em; }
-.pyros-site .journal-prose h3 { font-size:23px; font-weight:600; color:var(--text); margin:1.2em 0 .5em; }
-.pyros-site .journal-prose a { color:#ef8585; text-decoration:underline; }
-.pyros-site .journal-prose img { max-width:100%; height:auto; border-radius:5px; margin:20px 0; }
-.pyros-site .journal-prose ul, .pyros-site .journal-prose ol { padding-left:1.5em; margin-bottom:1.4em; }
-.pyros-site .journal-prose ul { list-style:disc; } .pyros-site .journal-prose ol { list-style:decimal; }
-.pyros-site .journal-course { margin:44px 0 30px; padding:30px; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
-.pyros-site .journal-course h2 { font:600 32px/1.1 'Barlow Condensed',sans-serif; margin:14px 0; }
-.pyros-site .journal-course p { color:var(--muted); margin-bottom:20px; line-height:1.7; }
-.pyros-site .journal-related { margin:30px 0; } .pyros-site .journal-related h2 { font-size:22px; margin-bottom:15px; } .pyros-site .journal-related a { display:block; padding:12px 0; border-bottom:1px solid var(--line); }
-.pyros-site .journal-back { display:inline-block; margin-top:22px; font-size:13px; }
-@media(max-width:1000px) { .pyros-site .journal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pyros-site .journal-reading-grid { gap:28px; grid-template-columns:180px minmax(0,1fr); } }
-@media(max-width:650px) { .pyros-site .journal-grid,.pyros-site .journal-reading-grid { grid-template-columns:1fr; } .pyros-site .journal-search { width:100%; } .pyros-site .journal-article { padding-top:115px; } .pyros-site .journal-toc { position:static; } .pyros-site .journal-prose { font-size:16px; } .pyros-site .journal-prose h2 { font-size:32px; } }
+.pyros-site .journal-catalog {
+  padding-top: 44px;
+  padding-bottom: 90px;
+  min-height: 360px;
+}
+.pyros-site .journal-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.pyros-site .journal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pyros-site .journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.pyros-site .journal-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.pyros-site .journal-card:hover {
+  border-color: #9b3939;
+  transform: translateY(-3px);
+}
+.pyros-site .journal-card[hidden],
+.pyros-site [data-journal] [hidden],
+.pyros-site [data-ad-slot][hidden] {
+  display: none;
+}
+.pyros-site .journal-cover {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.pyros-site .journal-placeholder {
+  background: radial-gradient(ellipse at 85% 20%, #662323 0%, #241719 40%, #111113 85%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+.pyros-site .journal-placeholder span {
+  color: #bbb;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.pyros-site .journal-placeholder strong {
+  font:
+    600 clamp(26px, 3vw, 42px)/1 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.pyros-site .journal-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+.pyros-site .journal-category {
+  color: #ef6565;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.pyros-site .journal-card h2 {
+  font:
+    600 29px/1.12 'Barlow Condensed',
+    sans-serif;
+  margin: 0;
+}
+.pyros-site .journal-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+.pyros-site .journal-card-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.pyros-site .journal-card-meta span {
+  color: var(--text);
+}
+.pyros-site .journal-article {
+  padding-top: 140px;
+  padding-bottom: 90px;
+}
+.pyros-site .journal-article-head {
+  max-width: 900px;
+  margin: 0 auto 35px;
+}
+.pyros-site .journal-article-head .breadcrumb {
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pyros-site .journal-article h1 {
+  font:
+    600 clamp(42px, 6vw, 76px)/1.02 'Barlow Condensed',
+    sans-serif;
+  margin: 16px 0;
+  letter-spacing: -0.5px;
+}
+.pyros-site .journal-lead {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.pyros-site .journal-byline {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pyros-site .journal-article-cover {
+  display: block;
+  max-width: 100%;
+  width: 900px;
+  height: auto;
+  margin: 0 auto 45px;
+  border-radius: 6px;
+}
+.pyros-site .journal-reading-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 740px);
+  gap: 56px;
+  justify-content: center;
+}
+.pyros-site .journal-toc {
+  position: sticky;
+  top: 28px;
+  border-top: 2px solid var(--red);
+  padding: 20px 0;
+}
+.pyros-site .journal-toc h2 {
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.pyros-site .journal-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pyros-site .journal-toc li {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.pyros-site .journal-toc .journal-subheading {
+  padding-left: 14px;
+}
+.pyros-site .journal-toc a:hover,
+.pyros-site .journal-back:hover {
+  color: #ef6565;
+}
+.pyros-site .journal-prose {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #d5d3d1;
+  overflow-wrap: anywhere;
+}
+.pyros-site .journal-prose p {
+  margin: 0 0 1.4em;
+}
+.pyros-site .journal-prose h2 {
+  font:
+    600 38px/1.15 'Barlow Condensed',
+    sans-serif;
+  color: var(--text);
+  margin: 1.3em 0 0.5em;
+}
+.pyros-site .journal-prose h3 {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.2em 0 0.5em;
+}
+.pyros-site .journal-prose a {
+  color: #ef8585;
+  text-decoration: underline;
+}
+.pyros-site .journal-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin: 20px 0;
+}
+.pyros-site .journal-prose ul,
+.pyros-site .journal-prose ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.4em;
+}
+.pyros-site .journal-prose ul {
+  list-style: disc;
+}
+.pyros-site .journal-prose ol {
+  list-style: decimal;
+}
+.pyros-site .journal-course {
+  margin: 44px 0 30px;
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.pyros-site .journal-course h2 {
+  font:
+    600 32px/1.1 'Barlow Condensed',
+    sans-serif;
+  margin: 14px 0;
+}
+.pyros-site .journal-course p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.pyros-site .journal-related {
+  margin: 30px 0;
+}
+.pyros-site .journal-related h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+.pyros-site .journal-related a {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pyros-site .journal-back {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .pyros-site .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pyros-site .journal-reading-grid {
+    gap: 28px;
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .pyros-site .journal-grid,
+  .pyros-site .journal-reading-grid {
+    grid-template-columns: 1fr;
+  }
+  .pyros-site .journal-search {
+    width: 100%;
+  }
+  .pyros-site .journal-article {
+    padding-top: 115px;
+  }
+  .pyros-site .journal-toc {
+    position: static;
+  }
+  .pyros-site .journal-prose {
+    font-size: 16px;
+  }
+  .pyros-site .journal-prose h2 {
+    font-size: 32px;
+  }
+}
 
-.pyros-site .journal-prose img { display:block; width:100%; height:auto; margin:28px auto 36px; }
-.pyros-site .journal-video { aspect-ratio:16/9; width:100%; overflow:hidden; border-radius:6px; background:#111; margin:24px 0 16px; }
-.pyros-site .journal-video iframe { display:block; width:100%; height:100%; border:0; }
+.pyros-site .journal-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 28px auto 36px;
+}
+.pyros-site .journal-video {
+  aspect-ratio: 16/9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+  margin: 24px 0 16px;
+}
+.pyros-site .journal-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

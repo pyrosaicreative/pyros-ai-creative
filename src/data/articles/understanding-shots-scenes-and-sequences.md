@@ -1,9 +1,9 @@
 ---
-title: "Understanding Shots, Scenes, and Sequences"
-description: "Learn how shots, scenes, sequences, and acts fit together to tell a story and how to apply this structure to AI filmmaking."
+title: 'Understanding Shots, Scenes, and Sequences'
+description: 'Learn how shots, scenes, sequences, and acts fit together to tell a story and how to apply this structure to AI filmmaking.'
 category: Film Language
-image: "/images/articles/1%20Act%20to%20Shot/hero.png"
-imageAlt: "Understanding shots, scenes, sequences and acts in filmmaking"
+image: '/images/articles/1%20Act%20to%20Shot/hero.png'
+imageAlt: 'Understanding shots, scenes, sequences and acts in filmmaking'
 publishDate: 2026-12-06
 tags: [film language, shots, scenes, sequences, acts, AI filmmaking]
 ---
