@@ -44,3 +44,7 @@
 .pyros-site .journal-back { display:inline-block; margin-top:22px; font-size:13px; }
 @media(max-width:1000px) { .pyros-site .journal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pyros-site .journal-reading-grid { gap:28px; grid-template-columns:180px minmax(0,1fr); } }
 @media(max-width:650px) { .pyros-site .journal-grid,.pyros-site .journal-reading-grid { grid-template-columns:1fr; } .pyros-site .journal-search { width:100%; } .pyros-site .journal-article { padding-top:115px; } .pyros-site .journal-toc { position:static; } .pyros-site .journal-prose { font-size:16px; } .pyros-site .journal-prose h2 { font-size:32px; } }
+
+.pyros-site .journal-prose img { display:block; width:100%; height:auto; margin:28px auto 36px; }
+.pyros-site .journal-video { aspect-ratio:16/9; width:100%; overflow:hidden; border-radius:6px; background:#111; margin:24px 0 16px; }
+.pyros-site .journal-video iframe { display:block; width:100%; height:100%; border:0; }
