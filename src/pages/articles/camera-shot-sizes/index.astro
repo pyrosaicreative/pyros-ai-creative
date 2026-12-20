@@ -1,0 +1,143 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+---
+
+<Layout
+  metadata={{
+    title: '9 Camera Shot Sizes Explained: When and How to Use Them',
+    description:
+      'Explore the nine essential camera shot sizes and learn how framing shapes visual storytelling in filmmaking and AI filmmaking.',
+    openGraph: {
+      type: 'article',
+      images: [{ url: `${imagePath}/hero-shot-sizes.png` }],
+    },
+  }}
+>
+  <div class="shot-sizes-page">
+    <!-- HERO -->
+
+    <PageHero
+      title="9 Camera Shot Sizes Explained"
+      kicker="Film Language · AI Filmmaking Basics"
+      description="Learn when and why to use each camera shot size to create stronger visual stories."
+      image={`${imagePath}/hero-shot-sizes.png`}
+    />
+
+    <!-- AD SLOT: BEFORE CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-before" hidden></div>
+
+    <!-- SHOT SIZE LIBRARY -->
+
+    <section class="wrap shot-library">
+      <div class="shot-section-label">The Shot Size Library</div>
+
+      <h2>Explore the 9 Camera Shot Sizes</h2>
+
+      <p class="shot-section-description">
+        Select a shot to explore its framing, narrative purpose, cinematic applications and use in AI filmmaking.
+      </p>
+
+      <div class="shot-card-grid">
+        {
+          shotSizes.map((shot) => (
+            <a class="shot-card" href={`/articles/camera-shot-sizes/${shot.slug}`}>
+              <div class="shot-card-image">
+                <img
+                  src={`${imagePath}/${shot.example}`}
+                  alt={`${shot.name} cinematic example`}
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+
+                <span class="shot-card-abbreviation">{shot.abbreviation}</span>
+              </div>
+
+              <div class="shot-card-body">
+                <h3>{shot.name}</h3>
+
+                <span class="shot-card-link">Read →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- WHAT IS SHOT SIZE -->
+
+    <section class="wrap shot-introduction">
+      <div class="shot-section-label">The Fundamentals of Cinematography</div>
+
+      <h2>What Is Shot Size?</h2>
+
+      <p>
+        Shot size describes how much of the subject and its surroundings we see in the frame. It influences what the
+        audience notices, how they follow the action, and how close they feel to a character.
+      </p>
+
+      <p>
+        Choosing a shot size is one of the first storytelling decisions you make when planning a scene or creating an
+        AI-generated film.
+      </p>
+    </section>
+
+    <!-- AD SLOT: AFTER CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-after" hidden></div>
+
+    <!-- CONTINUE LEARNING -->
+
+    <section class="wrap shot-learning-section">
+      <div class="shot-section-label">AI Filmmaking Basics · Lesson 02</div>
+
+      <h2>Continue Learning</h2>
+
+      <div class="shot-learning-grid">
+        <!-- VIDEO -->
+
+        <div class="shot-learning-video">
+          <div class="journal-video">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+              title="9 Camera Shot Sizes and When to Use Them"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+
+          <a class="shot-text-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube →
+          </a>
+        </div>
+
+        <!-- GUIDE -->
+
+        <div class="shot-learning-guide">
+          <a class="shot-guide-cover-link" href={guideUrl} target="_blank" rel="noopener noreferrer">
+            <img
+              src="/images/ai-guides/9CameraShotSizes.png"
+              alt="9 Camera Shot Sizes AI Filmmaking Guide"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="shot-guide-actions">
+            <span class="shot-guide-price"> $2.99 </span>
+
+            <a class="btn" href={guideUrl} target="_blank" rel="noopener noreferrer"> Explore the Guide </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

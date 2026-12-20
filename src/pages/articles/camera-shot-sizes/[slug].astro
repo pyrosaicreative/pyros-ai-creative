@@ -1,0 +1,553 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+
+import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+
+export function getStaticPaths() {
+  return shotSizes.map((shot, index) => ({
+    params: { slug: shot.slug },
+    props: { shot, index },
+  }));
+}
+
+const { shot, index } = Astro.props;
+
+const previous = shotSizes[index - 1];
+const next = shotSizes[index + 1];
+
+const base = '/articles/camera-shot-sizes';
+
+const article = /^[aeiou]/i.test(shot.name) ? 'an' : 'a';
+---
+
+<Layout
+  metadata={{
+    title: `${shot.name} (${shot.abbreviation}): Definition and Cinematic Examples`,
+    description: shot.summary,
+    openGraph: {
+      type: 'article',
+      images: [{ url: `${imagePath}/${shot.example}` }],
+    },
+  }}
+>
+  <article class="wrap shot-detail-page">
+    <!-- PAGE TITLE -->
+
+    <div class="shot-page-heading">
+      <div class="breadcrumb">
+        <a href="/">Home</a> /
+        <a href="/articles">Articles</a> /
+        <a href={base}>Camera Shot Sizes</a> /
+        {shot.name}
+      </div>
+
+      <div class="shot-section-label">Film Language</div>
+
+      <h1>
+        {shot.name}
+        <span>({shot.abbreviation})</span>
+      </h1>
+    </div>
+
+    <!-- ARTICLE LAYOUT -->
+
+    <div class="shot-page-grid">
+      <!-- SIDEBAR -->
+
+      <aside class="shot-page-sidebar">
+        <div class="shot-sidebar-menu" role="navigation" aria-label="Camera Shot Sizes">
+          <ul>
+            {
+              shotSizes.map((item) => (
+                <li>
+                  <a
+                    href={`${base}/${item.slug}`}
+                    class:list={{
+                      'shot-current': item.slug === shot.slug,
+                    }}
+                    aria-current={item.slug === shot.slug ? 'page' : undefined}
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+
+      <!-- MAIN ARTICLE -->
+
+      <div class="shot-page-content">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <!-- DEFINITION -->
+
+          <h2 class="shot-definition-heading">
+            What Is {article}
+            {shot.name}?
+          </h2>
+
+          {shot.definition.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+
+          <!-- FRAMING DIAGRAM -->
+
+          <figure class="shot-framing-image">
+            <img src={`${imagePath}/${shot.diagram}`} alt={`${shot.name} framing reference`} width="960" height="540" />
+          </figure>
+
+          <!-- WHEN TO USE -->
+
+          <h2>
+            When to Use {article}
+            {shot.name}
+          </h2>
+
+          {
+            shot.useCards?.length ? (
+              <div class="shot-use-grid">
+                {shot.useCards.map((card) => (
+                  <div class="shot-use-card">
+                    <img
+                      src={`${imagePath}/${card.image}`}
+                      alt={`${shot.name} – ${card.title}`}
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                    />
+
+                    <h3>{card.title}</h3>
+
+                    <p>{card.description}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul>
+                {shot.uses.map((use) => (
+                  <li>{use}</li>
+                ))}
+              </ul>
+            )
+          }
+
+          <!-- NARRATIVE AND EMOTIONAL IMPACT -->
+
+          <h2>Narrative and Emotional Impact</h2>
+
+          {shot.narrative.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+
+          {
+            shot.moods?.length && (
+              <ul class="shot-editorial-list">
+                {shot.moods.map((mood) => (
+                  <li>
+                    <strong>{mood.title}:</strong> {mood.description}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+
+          {shot.narrativeConclusion && <p>{shot.narrativeConclusion}</p>}
+
+          <!-- WHERE IT FITS IN A SEQUENCE -->
+
+          <h2>Where It Fits in a Sequence</h2>
+
+          <p>{shot.sequence}</p>
+
+          {
+            shot.sequencePoints?.length && (
+              <ul class="shot-editorial-list">
+                {shot.sequencePoints.map((point) => (
+                  <li>
+                    <strong>{point.title}:</strong> {point.description}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+
+          <!-- AI FILMMAKING -->
+
+          {
+            shot.prompt ? (
+              <>
+                <h2>
+                  Prompt {article} {shot.name} for AI Video
+                </h2>
+
+                <p>{shot.aiTip}</p>
+
+                <div class="shot-prompt-box">
+                  <div class="shot-section-label">Example Prompt</div>
+
+                  <p>{shot.prompt}</p>
+                </div>
+              </>
+            ) : (
+              <div class="shot-ai-tip">
+                <div class="shot-section-label">AI Filmmaking Tip</div>
+
+                <p>{shot.aiTip}</p>
+              </div>
+            )
+          }
+
+          <!-- ADVERTISING -->
+
+          <div data-ad-slot="article-after" hidden></div>
+        </div>
+        <!-- PREVIOUS AND NEXT -->
+
+        <div class="shot-navigation">
+          {
+            previous ? (
+              <a href={`${base}/${previous.slug}`}>
+                <small>← Previous Shot</small>
+                <strong>{previous.name}</strong>
+              </a>
+            ) : (
+              <a href={base}>
+                <small>← Back to</small>
+                <strong>All Shot Sizes</strong>
+              </a>
+            )
+          }
+
+          {
+            next ? (
+              <a href={`${base}/${next.slug}`}>
+                <small>Next Shot →</small>
+                <strong>{next.name}</strong>
+              </a>
+            ) : (
+              <a href={base}>
+                <small>Back to →</small>
+                <strong>All Shot Sizes</strong>
+              </a>
+            )
+          }
+        </div>
+
+        <a class="journal-back" href="/articles"> ← Back to the Filmmaking Journal </a>
+      </div>
+    </div>
+
+    <!-- CONTINUE LEARNING -->
+
+    <section class="shot-learning-section">
+      <div class="shot-section-label">AI Filmmaking Basics · Lesson 02</div>
+
+      <h2>Continue Learning</h2>
+
+      <div class="shot-learning-grid">
+        <!-- VIDEO -->
+
+        <div class="shot-learning-video">
+          <div class="journal-video">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+              title="9 Camera Shot Sizes and When to Use Them"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+
+          <a class="shot-text-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube →
+          </a>
+        </div>
+
+        <!-- GUIDE -->
+
+        <div class="shot-learning-guide">
+          <a class="shot-guide-cover-link" href={guideUrl} target="_blank" rel="noopener noreferrer">
+            <img
+              src="/images/ai-guides/9CameraShotSizes.png"
+              alt="9 Camera Shot Sizes AI Filmmaking Guide"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="shot-guide-actions">
+            <span class="shot-guide-price"> $2.99 </span>
+
+            <a class="btn" href={guideUrl} target="_blank" rel="noopener noreferrer"> Explore the Guide </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  /* =========================================
+     PAGE CONTAINER
+     ========================================= */
+
+  .wrap.shot-detail-page {
+    padding-top: 40px;
+    padding-bottom: 70px;
+  }
+
+  /* =========================================
+     PAGE TITLE
+     ========================================= */
+
+  .shot-page-heading {
+    margin-bottom: 35px;
+  }
+
+  .shot-page-heading .breadcrumb {
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .shot-page-heading h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--text);
+    margin: 14px 0 0;
+  }
+
+  .shot-page-heading h1 span {
+    color: var(--muted);
+  }
+
+  /* =========================================
+     ARTICLE LAYOUT
+     ========================================= */
+
+  .shot-page-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .shot-page-content {
+    min-width: 0;
+  }
+
+  .shot-page-content .journal-prose .shot-definition-heading {
+    margin-top: 0;
+  }
+
+  /* =========================================
+     SIDEBAR
+     ========================================= */
+
+  .shot-page-sidebar {
+    position: sticky;
+    top: 28px;
+    min-width: 0;
+  }
+
+  .shot-sidebar-menu {
+    border-top: 2px solid var(--gold);
+    padding-top: 16px;
+  }
+
+  .shot-sidebar-menu ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .shot-sidebar-menu li {
+    display: block;
+    margin: 0;
+  }
+
+  .shot-sidebar-menu a {
+    display: block;
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .shot-sidebar-menu a:hover,
+  .shot-sidebar-menu a.shot-current {
+    color: var(--gold);
+  }
+
+  .shot-sidebar-menu a.shot-current {
+    font-weight: 600;
+  }
+
+  /* =========================================
+     FRAMING DIAGRAM AND PROMPT IMAGE
+     ========================================= */
+
+  .shot-page-content .shot-framing-image,
+  .shot-page-content .shot-prompt-image {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .shot-page-content .shot-framing-image {
+    margin: 24px 0 28px;
+  }
+
+  .shot-page-content .shot-prompt-image {
+    margin: 28px 0 36px;
+  }
+
+  .shot-page-content .shot-framing-image img,
+  .shot-page-content .shot-prompt-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 5px;
+  }
+
+  /* =========================================
+     WHEN TO USE - VISUAL GRID
+     ========================================= */
+
+  .shot-page-content .shot-use-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+    margin: 28px 0 36px;
+  }
+
+  .shot-page-content .shot-use-card {
+    min-width: 0;
+  }
+
+  .shot-page-content .shot-use-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 0 16px;
+    border-radius: 5px;
+  }
+
+  .shot-page-content .shot-use-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+
+  .shot-page-content .shot-use-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d5d3d1;
+    margin: 0;
+  }
+
+  /* =========================================
+     EDITORIAL LISTS
+     ========================================= */
+
+  .shot-page-content .shot-editorial-list li {
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  .shot-page-content .shot-editorial-list strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* =========================================
+     AI PROMPT BOX
+     ========================================= */
+
+  .shot-page-content .shot-prompt-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 5px;
+    padding: 26px 28px;
+    margin: 26px 0;
+  }
+
+  .shot-page-content .shot-prompt-box p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #d5d3d1;
+    margin: 16px 0 0;
+  }
+
+  /* =========================================
+     TABLET
+     ========================================= */
+
+  @media (max-width: 900px) {
+    .shot-page-grid {
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+
+  /* =========================================
+     MOBILE
+     ========================================= */
+
+  @media (max-width: 650px) {
+    .wrap.shot-detail-page {
+      padding-top: 28px;
+      padding-bottom: 45px;
+    }
+
+    .shot-page-heading h1 {
+      font-size: 46px;
+    }
+
+    .shot-page-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .shot-page-sidebar {
+      position: static;
+    }
+
+    .shot-sidebar-menu ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 16px;
+    }
+
+    .shot-sidebar-menu a {
+      font-size: 12px;
+      padding: 6px 0;
+    }
+
+    .shot-page-content .shot-use-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .shot-page-content .shot-use-card h3 {
+      font-size: 25px;
+    }
+
+    .shot-page-content .shot-prompt-box {
+      padding: 20px;
+    }
+  }
+</style>

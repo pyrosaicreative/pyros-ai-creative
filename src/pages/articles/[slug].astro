@@ -4,10 +4,12 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 import '~/assets/styles/articles.css';
 export async function getStaticPaths() {
-  return (await getCollection('articles', ({ data }) => !data.draft)).map((article) => ({
-    params: { slug: article.id },
-    props: { article },
-  }));
+  return (await getCollection('articles', ({ data, id }) => !data.draft && id !== 'camera-shot-sizes')).map(
+    (article) => ({
+      params: { slug: article.id },
+      props: { article },
+    })
+  );
 }
 const { article } = Astro.props as { article: CollectionEntry<'articles'> };
 const { data } = article;

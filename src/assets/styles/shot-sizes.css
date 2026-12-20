@@ -1,0 +1,634 @@
+/* =========================================
+   PYROS AI CREATIVE
+   CAMERA SHOT SIZES
+   ========================================= */
+
+/* =========================================
+   SHARED SECTION STYLES
+   ========================================= */
+
+.pyros-site .shot-section-label {
+  color: var(--gold, #b08a57);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.pyros-site .shot-sizes-page h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 12px 0 20px;
+}
+
+.pyros-site .shot-section-description,
+.pyros-site .shot-introduction p {
+  max-width: 850px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.pyros-site .shot-text-link {
+  display: inline-block;
+  color: var(--gold, #b08a57);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   SHOT SIZE LIBRARY
+   ========================================= */
+
+.pyros-site .shot-library {
+  padding-top: 30px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pyros-site .shot-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.pyros-site .shot-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pyros-site .shot-card:hover {
+  border-color: var(--gold, #b08a57);
+  transform: translateY(-3px);
+}
+
+.pyros-site .shot-card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.pyros-site .shot-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+.pyros-site .shot-card:hover img {
+  transform: scale(1.035);
+}
+
+.pyros-site .shot-card-abbreviation {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+
+  padding: 5px 10px;
+
+  background: rgba(11, 11, 13, 0.88);
+  border-left: 2px solid var(--red);
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.pyros-site .shot-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+
+  padding: 16px 20px;
+}
+
+.pyros-site .shot-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0;
+}
+
+.pyros-site .shot-card-link {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+}
+
+.pyros-site .shot-card:hover .shot-card-link {
+  color: var(--gold, #b08a57);
+}
+
+/* =========================================
+   WHAT IS SHOT SIZE
+   ========================================= */
+
+.pyros-site .shot-introduction {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pyros-site .shot-introduction h2 {
+  margin-top: 10px;
+  margin-bottom: 18px;
+}
+
+.pyros-site .shot-introduction p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   CONTINUE LEARNING
+   ========================================= */
+
+.pyros-site .shot-learning-section {
+  padding-top: 30px;
+  padding-bottom: 50px;
+}
+
+/* SHARED CONTAINER */
+
+.pyros-site .shot-learning-grid {
+  display: grid;
+
+  /* Video 16:9 and guide 5:7 */
+  grid-template-columns:
+    minmax(0, 112fr)
+    minmax(0, 45fr);
+
+  align-items: start;
+  gap: 28px;
+
+  width: 100%;
+  max-width: 950px;
+
+  margin: 24px auto 0;
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* =========================================
+   VIDEO LESSON
+   ========================================= */
+
+.pyros-site .shot-learning-video {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pyros-site .shot-learning-video .journal-video {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+  border-radius: 5px;
+  background: #080808;
+}
+
+.pyros-site .shot-learning-video .journal-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pyros-site .shot-learning-video .shot-text-link {
+  display: flex;
+  align-items: center;
+
+  min-height: 40px;
+  margin: 0;
+
+  color: var(--gold, #b08a57);
+  font-size: 13px;
+}
+
+.pyros-site .shot-learning-video .shot-text-link:hover {
+  color: var(--gold-hover, #c6a16a);
+}
+
+/* =========================================
+   COMPANION GUIDE
+   ========================================= */
+
+.pyros-site .shot-learning-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+}
+
+.pyros-site .shot-guide-cover-link {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.pyros-site .shot-learning-guide img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 5px;
+}
+
+/* GUIDE PRICE AND BUTTON */
+
+.pyros-site .shot-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  min-height: 40px;
+  gap: 10px;
+}
+
+.pyros-site .shot-guide-price {
+  color: var(--gold, #b08a57);
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.pyros-site .shot-guide-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 10px 14px;
+
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* =========================================
+   INDIVIDUAL SHOT PAGES
+   ========================================= */
+
+.pyros-site .shot-detail {
+  padding-top: 140px;
+  padding-bottom: 90px;
+}
+
+.pyros-site .shot-detail-header {
+  margin-bottom: 35px;
+}
+
+.pyros-site .shot-detail-header .breadcrumb {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 35px;
+}
+
+.pyros-site .shot-detail h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--text);
+  margin: 15px 0;
+}
+
+.pyros-site .shot-detail h1 span {
+  color: var(--muted);
+}
+
+/* =========================================
+   FRAMING DIAGRAM + CINEMATIC EXAMPLE
+   ========================================= */
+
+.pyros-site .shot-visual-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 45px;
+}
+
+.pyros-site .shot-visual-pair figure {
+  margin: 0;
+}
+
+.pyros-site .shot-visual-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+
+  background: #080808;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.pyros-site .shot-visual-pair figcaption {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.pyros-site .shot-current {
+  color: var(--gold, #b08a57);
+  font-weight: 600;
+}
+
+/* =========================================
+   AI FILMMAKING TIP
+   ========================================= */
+
+.pyros-site .shot-ai-tip {
+  background: var(--panel);
+  border-left: 3px solid var(--gold, #b08a57);
+  padding: 25px;
+  margin: 35px 0;
+}
+
+.pyros-site .shot-ai-tip p {
+  margin: 14px 0 0;
+}
+
+/* =========================================
+   PREVIOUS AND NEXT SHOT
+   ========================================= */
+
+.pyros-site .shot-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.pyros-site .shot-navigation a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 20px;
+}
+
+.pyros-site .shot-navigation a:hover {
+  border-color: var(--gold, #b08a57);
+}
+
+.pyros-site .shot-navigation a:last-child {
+  text-align: right;
+}
+
+.pyros-site .shot-navigation small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pyros-site .shot-navigation strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ADVERTISING PLACEHOLDERS
+   ========================================= */
+
+.pyros-site .shot-sizes-page [data-ad-slot][hidden],
+.pyros-site .shot-detail [data-ad-slot][hidden] {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1050px) {
+  .pyros-site .shot-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pyros-site .shot-learning-grid {
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+   ========================================= */
+
+@media (max-width: 800px) {
+  .pyros-site .shot-learning-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 20px;
+  }
+
+  .pyros-site .shot-learning-guide {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .pyros-site .shot-guide-actions {
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+  .pyros-site .shot-library,
+  .pyros-site .shot-introduction {
+    padding-top: 24px;
+    padding-bottom: 25px;
+  }
+
+  .pyros-site .shot-learning-section {
+    padding-top: 24px;
+    padding-bottom: 35px;
+  }
+
+  .pyros-site .shot-card-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .pyros-site .shot-card-body {
+    padding: 14px 16px;
+  }
+
+  .pyros-site .shot-card h3 {
+    font-size: 26px;
+  }
+
+  .pyros-site .shot-learning-grid {
+    gap: 25px;
+    padding: 16px;
+  }
+
+  .pyros-site .shot-learning-guide {
+    max-width: 190px;
+  }
+
+  .pyros-site .shot-guide-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pyros-site .shot-guide-actions .btn {
+    width: 100%;
+  }
+
+  .pyros-site .shot-detail {
+    padding-top: 115px;
+    padding-bottom: 60px;
+  }
+
+  .pyros-site .shot-visual-pair {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .pyros-site .shot-navigation {
+    gap: 10px;
+  }
+
+  .pyros-site .shot-navigation a {
+    padding: 14px;
+  }
+
+  .pyros-site .shot-navigation strong {
+    font-size: 21px;
+  }
+}
+/* FULL WIDTH LEARNING CONTAINER */
+
+.pyros-site .shot-learning-grid {
+  width: 100%;
+  max-width: none;
+  margin: 24px 0 0;
+}
+
+/* SHOT SIZE EDITORIAL GRID */
+
+.pyros-site .shot-page-content .shot-use-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
+  margin: 28px 0 36px;
+  width: 100%;
+}
+
+.pyros-site .shot-page-content .shot-use-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.pyros-site .shot-page-content .shot-use-card img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 16px;
+  border-radius: 5px;
+}
+
+.pyros-site .shot-page-content .shot-use-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.pyros-site .shot-page-content .shot-use-card p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d5d3d1;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .pyros-site .shot-page-content .shot-use-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+/* CONTINUE LEARNING - INDIVIDUAL SHOT PAGES */
+
+.pyros-site .shot-detail-page .shot-learning-section {
+  border-top: 1px solid var(--line);
+  padding-top: 35px;
+  margin-top: 30px;
+}
+
+.pyros-site .shot-detail-page .shot-learning-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 12px 0 20px;
+}
