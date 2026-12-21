@@ -70,126 +70,60 @@ Every panel must depict the exact same character. The finished sheet should read
    PROFESSIONAL PROFILE PICTURE PROMPT
    ========================================= */
 
-export const profilePicturePrompt = `Use the attached Express Character Reference Sheet as the identity reference.
+export const profilePicturePrompt = `Use @image1 as the identity reference.
 
-Preserve the character's facial features, hairstyle, eye color, skin tone, facial proportions, and overall appearance exactly as shown in the reference sheet.
+Preserve the character’s facial features, facial proportions, eye color, and underlying skin tone as shown in the reference sheet.
 
-The character is wearing [OUTFIT] or [the same outfit shown in the reference sheet].
+Hair: [Describe the hairstyle and color, or 100% as in @image1]
+Outfit: [Describe only the visible outfit and accessories, or 100% as in @image1]
+Makeup: [Describe the makeup look, or 100% as in @image1, or specify no makeup.]
+Location: [Describe the setting and one recognizable background detail, e.g., a tree-lined path in Central Park.]
 
-BACKGROUND: [Example: Central Park]
+Create a photorealistic editorial lifestyle portrait in portrait orientation. Frame the character from the upper chest to the top of the head. Angle the shoulders 30°–45° from a front-facing position, with the head turned slightly back toward the camera. The character looks just past the lens with relaxed shoulders and a soft, genuine smile.
 
-Close-up portrait.
-Framed from the upper chest to the top of the head.
-Body angled approximately 30°–45° toward the camera.
-Head slightly turned toward the camera.
-Looking slightly away from the lens.
-Natural relaxed expression.
-Soft genuine smile.
-Relaxed shoulders.
-Golden hour natural lighting.
-85mm portrait lens.
-Shallow depth of field.
-Soft cinematic bokeh.
-Photorealistic.
-Editorial lifestyle photography.
-Natural skin texture.
-Natural colors.
-No heavy retouching.
-No beauty filters.
-High-end commercial photography.
-Portrait composition.`;
+Use soft golden-hour light, natural colors, and the look of an 85mm portrait lens. Keep the face in sharp focus and let the location fall into soft cinematic bokeh.
+
+Render exposed skin with true-to-life tones and crisp, natural texture. Preserve the character’s undertones, with fine pores and subtle tonal variation visible at portrait scale. Keep skin texture visible through the chosen makeup where appropriate. Avoid heavy retouching, skin smoothing, and beauty filters.`;
 
 /* =========================================
    EXPRESS IMAGE PROMPT TEMPLATE
    ========================================= */
 
-export const expressImagePrompt = `Using the attached character reference sheet, generate a photorealistic image while preserving the character's identity exactly.
-
-Character from the attached reference sheet
+export const expressImagePrompt = `Using @image1, generate a photorealistic image while preserving the character's identity exactly.
+Character from @image1
 
 ACTION
-[Describe what the character is doing.]
+[Describe what the character is doing]
 
 LOCATION
-[Describe the environment or setting.]
+[Describe the environment or setting]
 
 COMPOSITION (choose an option)
-Close-up, Extreme Close-up, Headshot, Portrait, Medium Shot, Medium Close-up, Medium Full Shot, Full Body Shot, Wide Shot, Extreme Wide Shot, Over-the-Shoulder Shot, Low Angle Shot, High Angle Shot, Eye-Level Shot, Dutch Angle, Top-Down View, Bird's-Eye View, Worm's-Eye View, Side Profile, Three-Quarter View, Front View, Back View, Dynamic Action Shot, Cinematic Frame.
+[Close-up, Extreme Close-up, Headshot, Portrait, Medium Shot, Medium Close-up, Medium Full Shot, Full Body Shot, Wide Shot, Extreme Wide Shot, Over-the-Shoulder Shot, Low Angle Shot, High Angle Shot, Eye-Level Shot, Dutch Angle, Top-Down View, Bird's-Eye View, Worm's-Eye View, Side Profile, Three-Quarter View, Front View, Back View, Dynamic Action Shot, Cinematic Frame]
 
 CAMERA (choose an option)
-Sony A7R V, Canon EOS R5, Nikon Z8, Fujifilm GFX100 II, Leica M11, Hasselblad X2D, RED V-Raptor, ARRI Alexa Mini LF, 24mm lens, 35mm lens, 50mm lens, 85mm portrait lens, 135mm telephoto, Macro lens, Wide-angle lens, Anamorphic lens, f/1.2, f/1.4, f/1.8, f/2.8, f/4.
+[Sony A7R V, Canon EOS R5, Nikon Z8, Fujifilm GFX100 II, Leica M11, Hasselblad X2D, RED V-Raptor, ARRI Alexa Mini LF, 24mm lens, 35mm lens, 50mm lens, 85mm portrait lens, 135mm telephoto, Macro lens, Wide-angle lens, Anamorphic lens, f/1.2, f/1.4, f/1.8, f/2.8, f/4]
 
 LIGHTING (choose an option)
-Natural daylight, Golden Hour, Blue Hour, Overcast Soft Light, Window Light, Soft Studio Lighting, Three-Point Lighting, Rembrandt Lighting, Butterfly Lighting, Split Lighting, Rim Lighting, Backlighting, Volumetric Lighting, Cinematic Lighting, Neon Lighting, Moody Low-Key Lighting, Bright High-Key Lighting, Soft Diffused Lighting, Dramatic Chiaroscuro.
+[Natural daylight, Golden Hour, Blue Hour, Overcast Soft Light, Window Light, Soft Studio Lighting, Three-Point Lighting, Rembrandt Lighting, Butterfly Lighting, Split Lighting, Rim Lighting, Backlighting, Volumetric Lighting, Cinematic Lighting, Neon Lighting, Moody Low-Key Lighting, Bright High-Key Lighting, Soft Diffused Lighting, Dramatic Chiaroscuro]
 
 EXPRESSION & BODY LANGUAGE
-[Describe facial expression, pose and body language.]
+[Describe facial expression, pose and body language]
 
 HAIRSTYLE
-Keep exactly as shown in the reference sheet.
-
-OR
-
-[Describe the hairstyle.]
+[100% as in @image1 OR Describe the hairstyle]
 
 WARDROBE
-Keep exactly the outfit shown in the reference sheet.
-
-OR
-
-[Describe clothing, accessories and footwear.]
+[100% as in @image1 OR Describe only visible outfit and accessories]
 
 DEPTH OF FIELD (choose an option)
-Very Shallow Depth of Field, Shallow Depth of Field, Moderate Depth of Field, Deep Focus, Everything in Sharp Focus, Cinematic Background Blur, Strong Bokeh, Soft Bokeh, Subject Isolation.
+[Very Shallow Depth of Field, Shallow Depth of Field, Moderate Depth of Field, Deep Focus, Everything in Sharp Focus, Cinematic Background Blur, Strong Bokeh, Soft Bokeh, Subject Isolation]
 
 COLOR GRADING (choose an option)
-Kodak Portra 400, Kodak Gold 200, Kodak Vision3, Fujifilm Pro 400H, Fujifilm Velvia, Cinematic Teal & Orange, Warm Natural Tones, Cool Desaturated Look, Moody Film Look, Neutral Editorial, High Contrast Black & White.
+[Kodak Portra 400, Kodak Gold 200, Kodak Vision3, Fujifilm Pro 400H, Fujifilm Velvia, Cinematic Teal & Orange, Warm Natural Tones, Cool Desaturated Look, Moody Film Look, Neutral Editorial, High Contrast Black & White]
 
 QUALITY
-Ultra photorealistic, editorial photography, premium commercial quality, natural skin texture, realistic lighting, realistic hair strands, sharp eyes, physically accurate materials, high detail, professional color grading.
-
-PRESERVE
-Maintain facial identity, facial proportions, hairstyle, body proportions, skin tone, eye color, distinctive facial features, age appearance and overall appearance exactly as shown in the reference sheet.
-
-Do not alter the character's identity.`;
-
-/* =========================================
-   EXAMPLE — LIFESTYLE CAFÉ SCENE
-   ========================================= */
-
-export const cafeScenePrompt = `Using the attached character reference sheet, generate a photorealistic image while preserving the character's identity exactly.
-
-Character from the attached reference sheet is sitting by the window of a cozy café, reading a book while holding a cup of coffee.
-
-LOCATION
-A warm and inviting café in SoHo, New York. Large side window overlooking the street, wooden table, soft natural décor, subtle background activity, cozy atmosphere.
-
-COMPOSITION
-Medium Shot
-
-CAMERA
-Sony A7R V, 85mm portrait lens, f/1.8
-
-LIGHTING
-Window Light, Natural Daylight
-
-EXPRESSION & BODY LANGUAGE
-Relaxed natural posture. Sitting comfortably by the window with shoulders relaxed. Looking down at the book or out the window, never looking at the camera. Soft peaceful expression with a subtle genuine smile.
-
-HAIRSTYLE
-Keep exactly as shown in the reference sheet.
-
-WARDROBE
-Keep exactly the outfit shown in the reference sheet.
-
-DEPTH OF FIELD (choose an option)
-Very Shallow Depth of Field, Shallow Depth of Field, Moderate Depth of Field, Deep Focus, Everything in Sharp Focus, Cinematic Background Blur, Strong Bokeh, Soft Bokeh, Subject Isolation.
-
-COLOR GRADING (choose an option)
-Kodak Portra 400, Kodak Gold 200, Kodak Vision3, Fujifilm Pro 400H, Fujifilm Velvia, Cinematic Teal & Orange, Warm Natural Tones, Cool Desaturated Look, Moody Film Look, Neutral Editorial, High Contrast Black & White.
-
-QUALITY
-Ultra photorealistic, editorial photography, premium commercial quality, natural skin texture, realistic lighting, realistic hair strands, sharp eyes, physically accurate materials, high detail, professional color grading.
+[Ultra photorealistic, editorial photography, premium commercial quality, natural skin texture, realistic lighting, realistic hair strands, sharp eyes, physically accurate materials, high detail, professional color grading]
 
 PRESERVE
 Maintain facial identity, facial proportions, hairstyle, body proportions, skin tone, eye color, distinctive facial features, age appearance and overall appearance exactly as shown in the reference sheet.
@@ -201,15 +135,11 @@ Do not alter the character's identity.`;
    ========================================= */
 
 export const promptBuilder = `Use the PYROS Express Image Prompt Template to create a complete image-generation prompt based on the photo idea I provide.
-
 I will send you the idea in my next message.
-
 Only write the image-generation prompt. Never generate or create an image.
-
 Reply only: “OK” and wait for my idea.
 
 PYROS Express Image Prompt Template
-
 ${expressImagePrompt}`;
 
 /* =========================================

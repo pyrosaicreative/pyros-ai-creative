@@ -40,7 +40,10 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
 <div class="journal-grid">
   {
     articles.map((article) => {
-      const articlePath = `/articles/${article.id}`;
+      const articlePath =
+  article.id === 'ai-social-media-photos'
+    ? '/articles/character-consistency/ai-social-media-photos'
+    : `/articles/${article.id}`;
       const articleUrl = new URL(
         articlePath,
         Astro.site ?? Astro.url.origin

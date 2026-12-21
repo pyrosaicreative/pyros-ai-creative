@@ -1,0 +1,676 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import {
+  profilePicturePrompt,
+  expressImagePrompt,
+  cafeScenePrompt,
+  promptBuilder,
+  santoriniExamplePrompt,
+  flowUrl,
+  cinematicUrl,
+} from '~/data/expressWorkflow';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+import '~/assets/styles/express-workflow.css';
+
+const baseUrl = '/articles/character-consistency';
+const expressUrl = `${baseUrl}/express-workflow`;
+const imagePath = '/images/articles/character-consistency/ai-social-media-photos';
+
+const title = 'Professional Photo Prompts for Social Media';
+
+const description =
+  'Create professional profile pictures, generate realistic lifestyle images, and streamline your social media photo production with reusable AI prompts and automated workflows.';
+
+const sections = [
+  {
+    id: 'before-you-begin',
+    title: 'Before You Begin',
+  },
+  {
+    id: 'professional-profile-picture',
+    title: 'Professional Profile Pictures',
+  },
+  {
+    id: 'prompt-builder',
+    title: 'Automate Photo Production',
+  },
+  {
+    id: 'automation-workflow',
+    title: 'Step-by-Step Automation',
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: {
+      type: 'article',
+      images: [
+        { url: `${imagePath}/hero-social-media.jpg` },
+      ],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page social-media-photos-page">
+
+    <!-- HERO -->
+
+    <PageHero
+      title={title}
+      kicker="AI Filmmaking · Character Consistency"
+      description={description}
+      image={`${imagePath}/hero-social-media.jpg`}
+    />
+
+    <!-- ARTICLE READING GRID -->
+
+    <div class="wrap journal-reading-grid">
+
+      <!-- TABLE OF CONTENTS -->
+
+      <aside class="journal-aside">
+
+        <div class="journal-toc">
+
+          <h2>In this article</h2>
+
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+
+        </div>
+
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+
+          <!-- INTRODUCTION -->
+
+          <section
+            id="before-you-begin"
+            class="express-section"
+          >
+
+            <div class="article-section-heading">
+
+              <div class="shot-section-label">
+                Practical Applications
+              </div>
+
+              <ArticleShare title={title} />
+
+            </div>
+
+            <h2>Before You Begin</h2>
+
+            <p>
+              Creating professional AI photos for social media
+              becomes much easier when you have a reusable
+              visual reference for your character.
+            </p>
+
+            <p>
+              Whether you're developing an AI influencer,
+              creating an AI actor's portfolio, building a
+              personal brand or producing commercial content,
+              character consistency helps maintain a recognizable
+              visual identity across different images.
+            </p>
+
+            <p>
+  In this guide, you'll learn how to create professional
+  profile pictures, generate lifestyle photography
+  and automate the process of writing detailed
+  image-generation prompts using an LLM such as
+  Claude or ChatGPT.
+</p>
+
+            <div class="express-source-box">
+
+              <h4>What You'll Need</h4>
+
+              <ul class="express-checklist">
+  <li>A Character Reference Sheet</li>
+  <li>An AI image generator that supports reference images</li>
+  <li>An LLM such as Claude or ChatGPT for automated prompt creation</li>
+</ul>
+
+            </div>
+
+            <p>
+  If you haven't created your Character Reference Sheet yet,
+  explore our
+  <a href={baseUrl}>
+    Character Consistency Workflows
+  </a>
+  and choose the workflow that best suits your creative needs.
+</p>
+
+           <div class="related-workflows-grid">
+          <a
+            class="shot-card express-next-card"
+            href={expressUrl}
+          >
+
+            <div class="shot-card-image">
+
+              <img
+                src="/images/articles/character-consistency/express-reference-sheet.png"
+                alt="Express Character Reference Sheet"
+                loading="lazy"
+              />
+
+            </div>
+
+            <div class="shot-card-body">
+
+              <div class="shot-section-label">
+                Speed & Simplicity
+              </div>
+
+              <h3>Express Workflow</h3>
+
+              <p>
+                Create a reusable Character Reference Sheet
+                from a single image.
+              </p>
+
+              <span class="shot-card-link">
+                Explore Workflow →
+              </span>
+
+            </div>
+
+          </a>
+
+          <a
+            class="shot-card express-next-card"
+            href={cinematicUrl}
+          >
+
+            <div class="shot-card-image">
+
+              <img
+                src="/images/articles/character-consistency/cinematic-reference-sheet.jpg"
+                alt="Cinematic Character Reference Sheet"
+                loading="lazy"
+              />
+
+            </div>
+
+            <div class="shot-card-body">
+
+              <div class="shot-section-label">
+                Precision & Control
+              </div>
+
+              <h3>Cinematic Workflow</h3>
+
+              <p>
+                Advanced character reference sheets for
+                complex character designs and cinematic
+                productions.
+              </p>
+
+              <span class="shot-card-link">
+                Explore Workflow →
+              </span>
+
+            </div>
+
+          </a>
+          </div>
+
+          </section>
+
+          <!-- PROFESSIONAL PROFILE PICTURE -->
+
+          <section
+            id="professional-profile-picture"
+            class="express-section"
+          >
+
+            <div class="shot-section-label">
+              Practical Application 01
+            </div>
+
+            <h2>Create a Professional AI Profile Picture</h2>
+
+            <p>
+              A professional profile picture is one of the most
+              common applications of the Express Character
+              Reference Sheet.
+            </p>
+
+            <p>
+              Whether you're creating an AI actor, AI influencer,
+              business profile, casting portfolio, website or
+              commercial campaign, the following prompt is
+              designed to generate clean, natural-looking portraits
+              while preserving your character's identity.
+            </p>
+
+            <p class="express-compact-setting">
+              <strong>Recommended aspect ratio:</strong> 1:1
+            </p>
+
+            <div class="express-source-box">
+
+              <h4>Customize Your Portrait</h4>
+
+              <ul class="express-checklist">
+  <li>Customize the hairstyle and hair color</li>
+  <li>Choose the outfit and visible accessories</li>
+  <li>Define the makeup look or specify no makeup</li>
+  <li>Attach your Character Reference Sheet</li>
+  <li>Describe the location and a recognizable background detail</li>
+</ul>
+
+            </div>
+
+            <p>
+              Customize only the placeholders. The remaining
+              prompt is designed to maintain character consistency
+              and produce natural editorial-style portraits.
+            </p>
+
+            <div class="express-compact-prompt">
+
+              <PromptBox
+                title="Professional Profile Picture Prompt"
+                prompt={profilePicturePrompt}
+              />
+
+            </div>
+
+            <h3>Example Results</h3>
+
+<div class="professional-profile-grid">
+
+  <figure class="express-reference-result">
+
+    <img
+      src={`${imagePath}/professional-profile-01.jpg`}
+      alt="Professional AI-generated profile picture"
+      width="1024"
+      height="1024"
+      loading="lazy"
+    />
+
+    <figcaption>
+      Original character appearance.
+    </figcaption>
+
+  </figure>
+
+  <figure class="express-reference-result">
+
+    <img
+      src={`${imagePath}/professional-profile-02.jpg`}
+      alt="Customized professional AI profile picture"
+      width="1024"
+      height="1024"
+      loading="lazy"
+    />
+
+    <figcaption>
+      Customized hair, outfit, makeup and location.
+    </figcaption>
+
+  </figure>
+
+</div>
+
+          </section>
+
+          <!-- PROMPT BUILDER -->
+
+          <section
+            id="prompt-builder"
+            class="express-section"
+          >
+
+            <div class="shot-section-label">
+              Practical Application 03
+            </div>
+
+            <h2>How to Automate AI Photo Production for Social Media</h2>
+
+            <p>
+  Instead of manually filling in the Express Image
+  Prompt Template every time you want to create
+  a new photo, you can automate the prompt-writing
+  process using a Large Language Model (LLM).
+  This allows you to produce social media content
+  faster while maintaining creative control and
+  character consistency.
+</p>
+
+            <p>
+              The PYROS Express Image Prompt Builder transforms
+              a simple photo idea into a detailed image-generation
+              prompt based on the reusable Express template.
+            </p>
+
+            <div class="express-source-box">
+
+              <h4>You Only Need Three Things</h4>
+
+              <ul class="express-checklist">
+                <li>Idea / Action</li>
+                <li>Location</li>
+                <li>Wardrobe</li>
+              </ul>
+
+            </div>
+
+            <p>
+              Claude can use this information to select suitable
+              composition, camera settings, lighting, facial
+              expression, body language, depth of field and
+              color grading for your scene.
+            </p>
+
+            <p>
+              The reference sheet remains the visual source of
+              character identity, while the generated prompt
+              defines the new image.
+            </p>
+
+          </section>
+
+          <!-- AUTOMATION WORKFLOW -->
+
+          <section
+            id="automation-workflow"
+            class="express-section"
+          >
+
+            <div class="shot-section-label">
+              Step-by-Step Workflow
+            </div>
+
+            <h2>How to Use the Express Image Prompt Builder</h2>
+
+            <div class="express-steps">
+
+              <!-- STEP 1 -->
+
+              <div class="express-step">
+
+                <span class="express-step-number">01</span>
+
+                <div class="express-step-content">
+
+                  <h3>Choose and Set Up Your LLM</h3>
+
+<p>
+  Open a new conversation in
+  <a
+    href="https://claude.ai"
+    target="_blank"
+    rel="noopener noreferrer"
+  >Claude</a>,
+  <a
+    href="https://chatgpt.com"
+    target="_blank"
+    rel="noopener noreferrer"
+  >ChatGPT</a>,
+  or another LLM of your choice.
+</p>
+
+<p>
+  <strong>Recommendation:</strong> Claude is my preferred
+  choice for this workflow because it focuses on writing
+  the image-generation prompt rather than generating
+  the photograph itself. ChatGPT also works, but it may
+  occasionally generate an image instead of returning
+  the requested prompt.
+</p>
+
+                  <p>
+                    Copy the PYROS Express Image Prompt Builder
+                    below and paste it into the conversation.
+                  </p>
+
+                  <div class="express-compact-prompt">
+
+                    <PromptBox
+                      title="PYROS Express Image Prompt Builder"
+                      prompt={promptBuilder}
+                    />
+
+                  </div>
+
+                  <p>
+                    Claude is instructed to reply "OK" and
+                    wait for your image idea.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <!-- STEP 2 -->
+
+              <div class="express-step">
+
+                <span class="express-step-number">02</span>
+
+                <div class="express-step-content">
+
+                  <h3>Describe Your Image Idea</h3>
+
+                  <p>
+                    Describe your next photo using three
+                    simple sections.
+                  </p>
+
+                  <div class="express-source-box">
+
+                    <h4>Image Idea Structure</h4>
+
+                    <ul class="express-checklist">
+                      <li>
+                        <strong>Idea / Action:</strong>
+                        What is the character doing?
+                      </li>
+                      <li>
+                        <strong>Location:</strong>
+                        Where does the scene take place?
+                      </li>
+                      <li>
+                        <strong>Wardrobe:</strong>
+                        What is the character wearing?
+                      </li>
+                    </ul>
+
+                  </div>
+
+                  <p>
+                    You don't need to specify camera settings,
+                    lighting, composition or other technical
+                    details unless you want direct control
+                    over those choices.
+                  </p>
+
+                  <h4>Example — Santorini Lifestyle Photo</h4>
+
+                  <div class="express-compact-prompt">
+
+                    <PromptBox
+                      title="Santorini Image Idea"
+                      prompt={santoriniExamplePrompt}
+                    />
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- STEP 3 -->
+
+              <div class="express-step">
+
+                <span class="express-step-number">03</span>
+
+                <div class="express-step-content">
+
+                  <h3>Let Claude Build the Prompt</h3>
+
+                  <p>
+                    Claude will transform your idea into a
+                    complete image-generation prompt using
+                    the PYROS Express Image Prompt Template.
+                  </p>
+
+                  <p>
+                    Review the generated prompt to make sure
+                    it reflects your original idea and includes
+                    the creative details you want to preserve.
+                  </p>
+
+                  <p>
+                    You can continue using the same conversation
+                    to create new prompts for different photos.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <!-- STEP 4 -->
+
+              <div class="express-step">
+
+                <span class="express-step-number">04</span>
+
+                <div class="express-step-content">
+
+                  <h3>Copy the Prompt to Your Image Generator</h3>
+
+                  <p>
+                    Copy the complete prompt generated by
+                    Claude and paste it into
+                    <a
+                      href={flowUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Google Flow</a>
+                    or another AI image generator that supports
+                    reference images.
+                  </p>
+
+                  <div class="express-source-box">
+
+                    <h4>Recommended Aspect Ratios</h4>
+
+                    <ul class="express-checklist">
+                      <li>1:1 — Profile pictures and square posts</li>
+                      <li>4:5 — Portrait-oriented social media posts</li>
+                      <li>9:16 — Stories and vertical content</li>
+                      <li>16:9 — Landscape images and banners</li>
+                    </ul>
+
+                  </div>
+
+                  <p>
+                    Select the aspect ratio according to the
+                    intended use of your image and the options
+                    available in your chosen AI model.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <!-- STEP 5 -->
+
+              <div class="express-step">
+
+                <span class="express-step-number">05</span>
+
+                <div class="express-step-content">
+
+                  <h3>Attach Your Character Reference Sheet</h3>
+
+                  <p>
+  Attach or tag your Character Reference Sheet in the image generator
+  and generate the photo using your new prompt.
+</p>
+
+<p>
+  Review the result to ensure facial identity, character consistency
+  and photographic quality are maintained.
+</p>
+
+                  <figure class="express-reference-result">
+
+                    <img
+                      src={`${imagePath}/santorini-lifestyle.jpg`}
+                      alt="AI-generated lifestyle photo of a consistent character in Santorini"
+                      loading="lazy"
+                    />
+
+                    <figcaption>
+                      Santorini lifestyle photo created using the PYROS Express Image Prompt Builder.
+                    </figcaption>
+
+                  </figure>
+
+                  <p>
+                    Repeat this process whenever you need
+                    new social media photos featuring the
+                    same character.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- END JOURNAL PROSE -->
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <a class="journal-back" href={baseUrl}>
+          ← Back to All Character Consistency Workflows
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

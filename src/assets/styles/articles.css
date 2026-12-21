@@ -24,7 +24,8 @@
 .pyros-site .journal-card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  position: relative;
+  overflow: visible;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -96,7 +97,8 @@
 .pyros-site .journal-card-meta {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
   color: var(--muted);
   font-size: 11px;
@@ -201,15 +203,17 @@
   color: var(--text);
   margin: 1.2em 0 0.5em;
 }
-.pyros-site .journal-prose a {
+.pyros-site .journal-prose a:where(:not(.shot-card)) {
   color: #ef8585;
   text-decoration: underline;
 }
 .pyros-site .journal-prose img {
+  display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
   border-radius: 5px;
-  margin: 20px 0;
+  margin: 28px auto 36px;
 }
 .pyros-site .journal-prose ul,
 .pyros-site .journal-prose ol {
@@ -288,12 +292,6 @@
   }
 }
 
-.pyros-site .journal-prose img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 28px auto 36px;
-}
 .pyros-site .journal-video {
   aspect-ratio: 16/9;
   width: 100%;
@@ -313,18 +311,8 @@
    JOURNAL CARD SHARE
 ======================================== */
 
-.pyros-site .journal-card {
-  position: relative;
-  overflow: visible;
-}
-
 .pyros-site .journal-card > .journal-cover {
   border-radius: 6px 6px 0 0;
-}
-
-.pyros-site .journal-card-meta {
-  align-items: center;
-  flex-wrap: nowrap;
 }
 
 .pyros-site .journal-card-link {
