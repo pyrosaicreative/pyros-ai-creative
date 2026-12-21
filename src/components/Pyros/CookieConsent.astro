@@ -50,30 +50,31 @@
 
       const measurementId = 'G-BZ1LQDY4Z5';
 
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-
-      document.head.appendChild(script);
-
       window.dataLayer = window.dataLayer || [];
 
-      function gtag(...args) {
-        window.dataLayer.push(args);
-      }
+      window.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
 
-      window.gtag = gtag;
-
-      gtag('js', new Date());
-
-      gtag('consent', 'default', {
+      window.gtag('consent', 'default', {
         analytics_storage: 'granted',
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
 
-      gtag('config', measurementId);
+      window.gtag('js', new Date());
+
+      window.gtag('config', measurementId, {
+        send_page_view: true,
+      });
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+
+      document.head.appendChild(script);
     }
 
     function initialiseCookieConsent() {
