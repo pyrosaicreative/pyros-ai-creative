@@ -1,0 +1,540 @@
+
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import '~/assets/styles/express-workflow.css';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import {
+  imagePath,
+  flowUrl,
+  cinematicUrl,
+  referenceSheetPrompt,
+} from '~/data/expressWorkflow';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+
+const baseUrl = '/articles/character-consistency';
+
+const sections = [
+  {
+    id: 'express-workflow',
+    title: 'The Express Workflow'
+  },
+  {
+    id: 'reference-sheet-prompt',
+    title: 'Character Reference Sheet Prompt'
+  },
+  {
+    id: 'reference-sheet-example',
+    title: 'Results Across Different AI Models'
+  },
+  {
+    id: 'whats-next',
+    title: "What's Next?"
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title: 'Express Character Consistency Workflow — Complete AI Image Guide',
+    description:
+      'Learn how to create a reusable Express Character Reference Sheet from a single image. Explore step-by-step instructions, practical examples and free AI image prompts.',
+    openGraph: {
+      type: 'article',
+      images: [
+        { url: `${imagePath}/hero-express-elena.png` },
+      ],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page">
+
+    <!-- HERO -->
+
+    <PageHero
+      title="Express Character Consistency Workflow"
+      kicker="AI Filmmaking · Character Consistency"
+      description="Create a reusable Character Reference Sheet from a single image and generate consistent AI characters across different scenes, poses and environments."
+      image={`${imagePath}/hero-express-elena.png`}
+    />
+
+    <!-- ARTICLE READING GRID -->
+
+    <div class="wrap journal-reading-grid">
+
+      <!-- TABLE OF CONTENTS -->
+
+      <aside class="journal-aside">
+
+        <div class="journal-toc">
+
+          <h2>In this article</h2>
+
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+
+        </div>
+
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+
+          <!-- EXPRESS WORKFLOW -->
+
+          <section
+            id="express-workflow"
+            class="express-section"
+          >
+
+            <div class="article-section-heading">
+  <div class="shot-section-label">Step-by-Step Workflow</div>
+
+  <ArticleShare title="Express Character Consistency Workflow" />
+</div>
+
+            <h2>The Express Workflow</h2>
+
+            
+<p>
+  Create a reusable Express Character Reference Sheet from a
+  single image using one optimized prompt, designed for speed,
+  simplicity and consistent character identity across different
+  scenes.
+</p>
+
+<!-- VIDEO TUTORIAL -->
+
+<div class="express-tutorial">
+
+  <div class="express-tutorial-info">
+
+    <h3>Video Tutorial</h3>
+
+    <p>
+      Watch the original tutorial for a practical
+      demonstration of the Express Workflow.
+    </p>
+
+    <p class="express-tutorial-note">
+      Published August 15, 2026. Some information and
+      prompts have since been updated in this guide,
+      but the core workflow remains unchanged.
+    </p>
+
+  </div>
+
+  <div class="journal-video">
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/wV-SNlnsONI"
+      title="Express Character Consistency Workflow Tutorial"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+
+  </div>
+
+</div>
+
+<!-- WORKFLOW STEPS -->
+
+<div class="express-steps">
+
+
+              
+
+<!-- STEP 1 -->
+
+<div class="express-step">
+
+  <span class="express-step-number">01</span>
+
+  <div class="express-step-content">
+
+    <h3>Choose an Image Generator</h3>
+
+    <p>
+      Choose an AI image generator that supports reference images.
+      For the best results, use the latest available model.
+    </p>
+
+    <div class="express-platforms">
+
+      <div class="express-platform-row">
+
+        <span class="express-platform-label">FREE</span>
+
+        <a
+          href={flowUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Google Flow</a>
+
+        <span class="express-platform-model">
+          Nano Banana
+        </span>
+
+      </div>
+
+      <div class="express-platform-row">
+
+        <span class="express-platform-label">FREE</span>
+
+        <a
+          href="https://chatgpt.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >ChatGPT</a>
+
+        <span class="express-platform-model">
+          GPT Image
+        </span>
+
+      </div>
+
+      <div class="express-platform-row">
+
+        <span class="express-platform-label">PAID</span>
+
+        <a
+          href="https://higgsfield.ai?fpr=pyrosaicreative"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+        >Higgsfield</a>
+
+        <span class="express-platform-model">
+          Seedream / Muse 2
+        </span>
+
+      </div>
+
+    </div>
+
+  <p class="express-affiliate-note">
+  Disclosure: The Higgsfield link is an affiliate link.
+  We may earn a commission if you make a purchase through it,
+  at no additional cost to you.
+</p>
+
+    <p class="express-compact-setting">
+      <strong>For greater photorealism:</strong>
+      try Seedream or Muse 2.
+    </p>
+
+  </div>
+
+</div>
+
+
+
+              
+<!-- STEP 2 -->
+
+<div class="express-step">
+
+  <span class="express-step-number">02</span>
+
+  <div class="express-step-content">
+
+    <h3>Upload Your Image</h3>
+
+    <p>
+      Upload a high-quality image of your character
+      and attach it as the identity reference.
+    </p>
+
+    <div class="express-source-box">
+
+      <h4>For Best Results</h4>
+
+      <ul class="express-checklist">
+  <li>Neutral facial expression</li>
+  <li>Face clearly visible</li>
+  <li>Good lighting</li>
+  <li>Clean background</li>
+  <li>High resolution</li>
+  <li>Aspect ratio: 3:4 or 4:5</li>
+</ul>
+
+    </div>
+
+    <div class="express-source-examples">
+
+      <img
+        src={`${imagePath}/source-example-01.png`}
+        alt="Example of a realistic character source portrait"
+        width="600"
+        height="800"
+        loading="lazy"
+      />
+
+      <img
+        src={`${imagePath}/source-example-02.png`}
+        alt="Example of a stylized character source portrait"
+        width="600"
+        height="800"
+        loading="lazy"
+      />
+
+      <img
+        src={`${imagePath}/source-example-03.png`}
+        alt="Example of a cinematic character source portrait"
+        width="600"
+        height="800"
+        loading="lazy"
+      />
+
+    </div>
+
+    <p class="express-source-caption">
+      Examples of suitable character source images.
+    </p>
+
+  </div>
+
+</div>
+
+  <!-- STEP 3 -->
+
+<div class="express-step" id="reference-sheet-prompt">
+
+  <span class="express-step-number">03</span>
+
+  <div class="express-step-content">
+
+    <h3>Generate the Reference Sheet</h3>
+
+    <p>
+      Attach or tag your uploaded character image as the
+      reference, paste the prompt below, and generate
+      your Character Reference Sheet.
+    </p>
+
+    <p class="express-compact-setting">
+      <strong>Recommended aspect ratio:</strong> 16:9
+    </p>
+
+    <div class="express-compact-prompt">
+
+      <PromptBox
+        title="Express Character Reference Sheet Prompt"
+        prompt={referenceSheetPrompt}
+      />
+
+    </div>
+
+    <!-- REFERENCE SHEET RESULTS -->
+
+    <div id="reference-sheet-example">
+
+      <h4>Results Across Different AI Models</h4>
+
+      <p>
+        The updated prompt is designed to improve facial
+        fidelity, natural skin texture, and overall
+        character consistency across different AI models.
+      </p>
+
+      <figure class="express-reference-result">
+
+        <img
+          src="/images/articles/character-consistency/express-reference-sheet-b.jpg"
+          alt="Express Character Reference Sheet generated with Nano Banana 3"
+          width="1280"
+          height="720"
+          loading="lazy"
+        />
+
+        <figcaption>
+          Generated with Nano Banana 3
+        </figcaption>
+
+      </figure>
+
+      <figure class="express-reference-result">
+
+        <img
+          src="/images/articles/character-consistency/express-reference-sheet.png"
+          alt="Express Character Reference Sheet generated with Seedream 5.5"
+          width="1280"
+          height="720"
+          loading="lazy"
+        />
+
+        <figcaption>
+          Generated with Seedream 5.5
+        </figcaption>
+
+      </figure>
+
+    </div>
+
+  </div>
+
+</div>
+
+              <!-- STEP 4 -->
+
+<div class="express-step">
+
+  <span class="express-step-number">04</span>
+
+  <div class="express-step-content">
+
+    <h3>Save and Reuse Your Reference Sheet</h3>
+
+    <p>
+      Download your generated Express Character Reference
+      Sheet at the highest available resolution and save it
+      as your master character reference.
+    </p>
+
+    <p>
+      Attach or tag this reference sheet whenever you
+      generate new images of your character. It provides
+      a consistent visual foundation while allowing you
+      to change poses, outfits, locations, lighting,
+      and compositions.
+    </p>
+
+    <p>
+      Your Express Character Reference Sheet is now ready
+      to use across different creative projects.
+    </p>
+
+    </div>
+
+</div>
+
+            </div>
+
+          </section>
+
+          <!-- WHAT'S NEXT -->
+
+          <section
+            id="whats-next"
+            class="express-section"
+          >
+
+            <div class="shot-section-label">
+              Put Your Character to Work
+            </div>
+
+            <h2>What's Next?</h2>
+
+            <p>
+              You've successfully created your Express Character
+              Reference Sheet. You now have a reusable visual
+              reference for generating consistent AI characters
+              across different creative projects.
+            </p>
+
+            <p>
+              Discover how to apply the Express Workflow
+              to different creative scenarios through our
+              dedicated practical guides.
+            </p>
+
+            <!-- RELATED GUIDES -->
+
+            <!-- Add related article cards here -->
+
+          </section>
+
+        </div>
+
+        <!-- END JOURNAL PROSE -->
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <!-- CONTINUE LEARNING -->
+
+        <section class="express-section express-next-section">
+
+          <div class="shot-section-label">
+            Continue Learning
+          </div>
+
+          <h2>Explore the Cinematic Workflow</h2>
+
+          <p>
+            Need greater control over complex character
+            designs, costumes, accessories and equipment?
+            Discover the PYROS Cinematic Character
+            Consistency Workflow.
+          </p>
+
+          <a
+            class="shot-card express-next-card"
+            href={cinematicUrl}
+          >
+
+            <div class="shot-card-image">
+
+              <img
+                src="/images/articles/character-consistency/cinematic-reference-sheet.jpg"
+                alt="Cinematic Character Reference Sheet"
+                loading="lazy"
+              />
+
+            </div>
+
+            <div class="shot-card-body">
+
+              <div class="shot-section-label">
+                Precision & Control
+              </div>
+
+              <h3>Cinematic Workflow</h3>
+
+              <p>
+                Advanced character reference sheets for
+                complex character designs and cinematic
+                productions.
+              </p>
+
+              <span class="shot-card-link">
+                Explore Workflow →
+              </span>
+
+            </div>
+
+          </a>
+
+        </section>
+
+        <a class="journal-back" href={baseUrl}>
+          ← Back to All Character Consistency Workflows
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

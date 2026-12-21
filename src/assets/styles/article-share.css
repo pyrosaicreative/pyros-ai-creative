@@ -1,0 +1,91 @@
+
+.pyros-site .article-share {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 12px;
+  border: none;
+}
+
+.pyros-site .article-share-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pyros-site .article-share-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pyros-site .article-share .article-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #D4B483;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.pyros-site .article-share-button svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pyros-site .article-share .article-share-button:hover,
+.pyros-site .article-share .article-share-button.is-copied {
+  color: #F0D8B0;
+  background: rgba(212, 180, 131, 0.08);
+}
+
+.pyros-site .article-share-button:focus-visible {
+  outline: 2px solid #D4B483;
+  outline-offset: 3px;
+}
+
+.pyros-site .article-share-copy {
+  font-family: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pyros-site .article-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.pyros-site .article-section-heading .shot-section-label {
+  margin: 0;
+}
+
+.pyros-site .article-section-heading .article-share {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .pyros-site .article-section-heading {
+    align-items: flex-start;
+  }
+
+  .pyros-site .article-section-heading .article-share {
+    justify-content: flex-start;
+  }
+}

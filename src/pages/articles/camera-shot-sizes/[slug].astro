@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 
 import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
 
@@ -46,7 +47,11 @@ const article = /^[aeiou]/i.test(shot.name) ? 'an' : 'a';
         {shot.name}
       </div>
 
-      <div class="shot-section-label">Film Language</div>
+      <div class="article-section-heading">
+  <div class="shot-section-label">Film Language</div>
+
+  <ArticleShare title={`${shot.name} (${shot.abbreviation}): Definition and Cinematic Examples`} />
+</div>
 
       <h1>
         {shot.name}

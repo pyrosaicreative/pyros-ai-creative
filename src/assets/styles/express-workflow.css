@@ -1,0 +1,1131 @@
+
+/* =========================================
+   PYROS AI CREATIVE
+   EXPRESS CHARACTER CONSISTENCY WORKFLOW
+   ========================================= */
+
+
+/* =========================================
+   PAGE LAYOUT
+   ========================================= */
+
+.pyros-site .express-workflow-page {
+  padding-bottom: 90px;
+}
+
+.pyros-site .express-guide-navigation {
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.pyros-site .express-guide-navigation .journal-back {
+  margin-top: 0;
+}
+
+.pyros-site .express-guide-main {
+  min-width: 0;
+}
+
+
+/* =========================================
+   TABLE OF CONTENTS
+   Preserve existing journal styling
+   ========================================= */
+
+.pyros-site .express-workflow-page .journal-toc h2 {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.pyros-site .express-workflow-page .journal-toc {
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+
+/* =========================================
+   GUIDE SECTIONS
+   ========================================= */
+
+.pyros-site .express-section {
+  padding: 38px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+
+.pyros-site .express-guide-main .journal-prose > .express-section:first-child {
+  padding-top: 0;
+}
+
+.pyros-site .express-section > .shot-section-label {
+  margin-bottom: 10px;
+}
+
+.pyros-site .express-section > h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 22px;
+}
+
+.pyros-site .express-section h3 {
+  line-height: 1.35;
+}
+
+.pyros-site .express-section h4 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+
+.pyros-site .express-section > p:last-child {
+  margin-bottom: 0;
+}
+
+.pyros-site .express-section .btn {
+  display: inline-flex;
+  text-decoration: none;
+  margin: 4px 0 20px;
+}
+
+
+/* =========================================
+   CHECKLIST
+   ========================================= */
+
+.pyros-site .express-section .express-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.pyros-site .express-checklist li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+}
+
+.pyros-site .express-checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold, #b08a57);
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PYROS TIP BOX
+   ========================================= */
+
+.pyros-site .express-tip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold, #b08a57);
+  border-radius: 0 5px 5px 0;
+  padding: 20px 24px;
+  margin: 26px 0;
+}
+
+.pyros-site .express-tip strong {
+  display: block;
+  color: var(--gold, #b08a57);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.pyros-site .express-tip p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+.pyros-site .express-tip p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   WORKFLOW STEPS
+   ========================================= */
+
+.pyros-site .express-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 30px;
+}
+
+.pyros-site .express-step {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pyros-site .express-step:first-child {
+  padding-top: 10px;
+}
+
+.pyros-site .express-step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pyros-site .express-step-number {
+  display: block;
+  color: var(--gold, #b08a57);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pyros-site .express-step-content {
+  min-width: 0;
+}
+
+.pyros-site .express-step-content > h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.pyros-site .express-step-content > p:last-child {
+  margin-bottom: 0;
+}
+
+.pyros-site .express-step-content .express-tip:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   PROMPT BOX INTEGRATION
+   ========================================= */
+
+.pyros-site .express-workflow-page .prompt-heading h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.pyros-site .express-workflow-page .pyros-prompt-box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* =========================================
+   REFERENCE SHEET COMPARISON
+   ========================================= */
+
+.pyros-site .express-reference-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 18px;
+  margin: 30px 0 10px;
+}
+
+.pyros-site .express-reference-comparison figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.pyros-site .express-reference-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.pyros-site .express-reference-comparison figcaption {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   EXAMPLE IMAGES
+   ========================================= */
+
+.pyros-site .express-example-image {
+  margin: 30px 0 10px;
+}
+
+.pyros-site .express-example-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.pyros-site .express-example-image figcaption {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.pyros-site .express-square-image {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* =========================================
+   GENERATION SETTINGS
+   ========================================= */
+
+.pyros-site .express-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+.pyros-site .express-settings span {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 14px;
+  color: var(--gold, #b08a57);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PROMPT BUILDER INPUT CARDS
+   ========================================= */
+
+.pyros-site .express-builder-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 30px;
+}
+
+.pyros-site .express-builder-inputs > div {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 20px 16px;
+}
+
+.pyros-site .express-builder-inputs span {
+  display: block;
+  color: var(--gold, #b08a57);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.pyros-site .express-builder-inputs h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.pyros-site .express-builder-inputs p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* =========================================
+   CHATGPT RESPONSE
+   ========================================= */
+
+.pyros-site .express-chat-reply {
+  display: inline-block;
+  min-width: 65px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px 24px;
+  margin: 0 0 24px;
+}
+
+
+/* =========================================
+   CONCLUSION
+   ========================================= */
+
+.pyros-site .express-final-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px 20px;
+  margin: 30px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.pyros-site .express-final-message span {
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pyros-site .express-final-message .express-final-arrow {
+  color: var(--gold, #b08a57);
+}
+
+
+/* =========================================
+   CONTINUE LEARNING
+   ========================================= */
+
+.pyros-site .express-next-section {
+  padding-top: 38px;
+}
+
+.pyros-site .express-next-section > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.pyros-site .express-next-card {
+  max-width: 100%;
+}
+
+.pyros-site .express-next-card .shot-card-image {
+  background: #080808;
+}
+
+.pyros-site .express-next-card .shot-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  margin: 0;
+}
+
+.pyros-site .express-next-card:hover img {
+  transform: none;
+}
+
+.pyros-site .express-next-card .shot-card-body {
+  padding: 24px;
+  gap: 12px;
+}
+
+.pyros-site .express-next-card h3 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.pyros-site .express-next-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.pyros-site .express-next-card .shot-card-link {
+  color: var(--gold, #b08a57);
+  font-weight: 600;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .pyros-site .express-workflow-page {
+    padding-bottom: 50px;
+  }
+
+  .pyros-site .express-guide-navigation {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+
+  .pyros-site .express-workflow-page .journal-toc {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .pyros-site .express-section {
+    padding: 28px 0;
+    scroll-margin-top: 90px;
+  }
+
+  .pyros-site .express-section > h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  .pyros-site .express-tip {
+    padding: 16px 18px;
+  }
+
+  .pyros-site .express-step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .pyros-site .express-step-number {
+    font-size: 32px;
+  }
+
+  .pyros-site .express-step-content > h3 {
+    font-size: 25px;
+  }
+
+  .pyros-site .express-reference-comparison {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pyros-site .express-reference-comparison figure:first-child {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .pyros-site .express-builder-inputs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pyros-site .express-builder-inputs > div {
+    padding: 18px;
+  }
+
+  .pyros-site .express-final-message {
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 16px;
+  }
+
+  .pyros-site .express-final-message .express-final-arrow {
+    transform: rotate(90deg);
+  }
+
+  .pyros-site .express-next-card .shot-card-body {
+    padding: 18px;
+  }
+
+  .pyros-site .express-workflow-page .prompt-heading h3 {
+    font-size: 22px;
+  }
+
+}
+@media (min-width: 1001px) {
+  .pyros-site .express-workflow-page .journal-reading-grid {
+    grid-template-columns: 220px minmax(0, 740px);
+    gap: 56px;
+    justify-content: start;
+  }
+}
+
+/* COMPACT PREPARATION SECTION */
+
+.pyros-site .express-preparation {
+  padding-bottom: 26px;
+}
+
+.pyros-site .express-preparation > h2 {
+  margin-bottom: 14px;
+}
+
+.pyros-site .express-preparation > p {
+  margin-bottom: 14px;
+}
+
+.pyros-site .express-preparation .express-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 16px 0 20px;
+}
+
+.pyros-site .express-preparation .express-checklist li {
+  font-size: 15px;
+  padding-left: 24px;
+  margin: 0;
+}
+
+.pyros-site .express-preparation-note {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.pyros-site .express-preparation-note strong {
+  color: var(--gold, #b08a57);
+}
+
+@media (max-width: 650px) {
+  .pyros-site .express-preparation .express-checklist {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   GUIDE TOP SPACING
+   ========================================= */
+
+.pyros-site .express-workflow-page .journal-reading-grid {
+  padding-top: 36px;
+}
+
+
+/* =========================================
+   SOURCE IMAGE REQUIREMENTS
+   ========================================= */
+
+.pyros-site .express-source-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.pyros-site .express-source-box h4 {
+  color: var(--gold, #b08a57);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.pyros-site .express-source-box p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.pyros-site .express-source-box .express-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 12px 0 16px;
+}
+
+.pyros-site .express-source-box .express-checklist li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.pyros-site .express-source-box .express-source-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 650px) {
+
+  .pyros-site .express-workflow-page .journal-reading-grid {
+    padding-top: 24px;
+  }
+
+  .pyros-site .express-source-box {
+    padding: 16px;
+  }
+
+  .pyros-site .express-source-box .express-checklist {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================================
+   COMPACT VIDEO TUTORIAL
+   ========================================= */
+
+.pyros-site .express-tutorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  margin: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.pyros-site .express-tutorial-info h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.pyros-site .express-tutorial-info p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.pyros-site .express-tutorial-info .express-tutorial-note {
+  color: #b08a57;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pyros-site .express-tutorial .journal-video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  margin: 0;
+}
+
+
+/* =========================================
+   COMPACT WORKFLOW STEPS
+   ========================================= */
+
+.pyros-site .express-steps {
+  margin-top: 16px;
+}
+
+.pyros-site .express-step {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px 0;
+}
+
+.pyros-site .express-step-number {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.pyros-site .express-step-content > h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.pyros-site .express-step-content > p {
+  margin-bottom: 14px;
+}
+
+
+/* =========================================
+   RECOMMENDED PLATFORMS
+   ========================================= */
+
+.pyros-site .express-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 10px;
+}
+
+.pyros-site .express-platform-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.pyros-site .express-platform-label {
+  min-width: 48px;
+  color: var(--gold, #b08a57);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.pyros-site .express-platform-row a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pyros-site .express-platform-row a:hover {
+  color: var(--gold, #b08a57);
+}
+
+.pyros-site .express-platform-separator {
+  color: var(--muted);
+}
+
+.pyros-site .express-step-content .express-affiliate-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.pyros-site .express-step-content h4 {
+  margin: 18px 0 10px;
+}
+
+.pyros-site .express-model-settings {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+.pyros-site .express-model-settings li {
+  margin-bottom: 4px;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .pyros-site .express-tutorial {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px 0;
+  }
+
+  .pyros-site .express-step {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pyros-site .express-step-number {
+    font-size: 26px;
+  }
+
+  .pyros-site .express-step-content > h3 {
+    font-size: 25px;
+  }
+
+}
+
+/* =========================================
+   COMPACT WORKFLOW STEPS
+   ========================================= */
+
+.pyros-site .express-workflow-page .express-steps {
+  margin-top: 12px;
+}
+
+.pyros-site .express-workflow-page .express-step {
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  align-items: start;
+}
+
+.pyros-site .express-workflow-page .express-step-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.pyros-site .express-workflow-page .express-step-content > h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.pyros-site .express-workflow-page .express-step-content > p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 12px;
+}
+
+
+/* =========================================
+   IMAGE GENERATOR RECOMMENDATIONS
+   ========================================= */
+
+.pyros-site .express-workflow-page .express-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0 8px;
+}
+
+.pyros-site .express-workflow-page .express-platform-row {
+  display: grid;
+  grid-template-columns: 44px 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+
+.pyros-site .express-workflow-page .express-platform-label {
+  min-width: 0;
+  color: var(--gold, #b08a57);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.pyros-site .express-workflow-page .express-platform-row a {
+  color: #D4B483;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pyros-site .express-workflow-page .express-platform-row a:hover {
+  color: #F0D8B0;
+}
+
+.pyros-site .express-workflow-page .express-platform-model {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =========================================
+   AFFILIATE DISCLOSURE
+   ========================================= */
+
+.pyros-site .express-workflow-page .express-step-content > .express-affiliate-note {
+  color: #b08a57;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 8px 0 12px;
+}
+
+
+/* =========================================
+   PHOTOREALISM RECOMMENDATION
+   ========================================= */
+
+.pyros-site .express-workflow-page .express-step-content > .express-compact-setting {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .pyros-site .express-workflow-page .express-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .pyros-site .express-workflow-page .express-step-number {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .pyros-site .express-workflow-page .express-step-content > h3 {
+    font-size: 25px;
+    line-height: 28px;
+  }
+
+  .pyros-site .express-workflow-page .express-platform-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 3px 10px;
+  }
+
+  .pyros-site .express-workflow-page .express-platform-model {
+    grid-column: 2;
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   COMPACT SOURCE IMAGE REQUIREMENTS
+   ========================================= */
+
+.pyros-site .express-workflow-page .express-source-box {
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-radius: 5px;
+}
+
+.pyros-site .express-workflow-page .express-source-box h4 {
+  color: var(--gold, #b08a57);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.pyros-site .express-workflow-page .express-source-box .express-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.pyros-site .express-workflow-page .express-source-box .express-checklist li {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* =========================================
+   SOURCE IMAGE EXAMPLES
+   ========================================= */
+
+.pyros-site .express-source-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.pyros-site .express-workflow-page .express-source-examples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.pyros-site .express-workflow-page .express-step-content > .express-source-caption {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .pyros-site .express-workflow-page .express-source-box {
+    padding: 12px;
+  }
+
+  .pyros-site .express-workflow-page .express-source-box .express-checklist {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .pyros-site .express-source-examples {
+    gap: 6px;
+  }
+
+}
+/* =========================================
+   REFERENCE SHEET GENERATION
+   ========================================= */
+
+.pyros-site .express-compact-prompt {
+  margin: 16px 0;
+}
+
+.pyros-site .express-reference-result {
+  margin: 16px 0 0;
+}
+
+.pyros-site .express-reference-result img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.pyros-site .express-reference-result figcaption {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+/* REFERENCE SHEET RESULTS */
+
+.pyros-site .express-workflow-page #reference-sheet-example {
+  margin-top: 24px;
+  scroll-margin-top: 30px;
+}
+
+.pyros-site .express-workflow-page #reference-sheet-example h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.pyros-site .express-workflow-page #reference-sheet-example > p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
+.pyros-site .express-workflow-page #reference-sheet-example
+.express-reference-result + .express-reference-result {
+  margin-top: 24px;
+}

@@ -1,0 +1,118 @@
+
+/* =========================================
+   PYROS AI CREATIVE
+   CHARACTER CONSISTENCY
+   ========================================= */
+
+/* WORKFLOW GRID */
+
+.pyros-site .character-consistency-page .character-workflow-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* REFERENCE SHEET PREVIEWS */
+
+.pyros-site .character-workflow-card .shot-card-image {
+  background: #080808;
+}
+
+.pyros-site .character-workflow-card .shot-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+}
+
+.pyros-site .character-workflow-card:hover img {
+  transform: none;
+}
+
+/* WORKFLOW CARD CONTENT */
+
+.pyros-site .character-workflow-card .shot-card-body {
+  padding: 24px;
+  gap: 12px;
+}
+
+.pyros-site .character-workflow-card h3 {
+  font-size: 32px;
+}
+
+.pyros-site .character-workflow-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+.pyros-site .character-workflow-card .shot-card-link {
+  color: var(--gold, #b08a57);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* WORKFLOW COMPARISON */
+
+.pyros-site .character-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.pyros-site .character-comparison-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.pyros-site .character-comparison-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0 0 20px;
+}
+
+.pyros-site .character-comparison-card ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.pyros-site .character-comparison-card li {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.pyros-site .character-comparison-card li::marker {
+  color: var(--gold, #b08a57);
+}
+
+.pyros-site .character-comparison-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .pyros-site .character-consistency-page .character-workflow-grid,
+  .pyros-site .character-comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pyros-site .character-workflow-card .shot-card-body,
+  .pyros-site .character-comparison-card {
+    padding: 18px;
+  }
+
+  .pyros-site .character-workflow-card h3 {
+    font-size: 28px;
+  }
+}

@@ -36,46 +36,157 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
       </div>
       <input class="search journal-search" type="search" aria-label="Search articles" placeholder="Search articles…" />
     </div>
-    <div class="journal-grid">
-      {
-        articles.map((article) => (
-          <a
-            class="journal-card"
-            data-article
-            data-category={article.data.category}
-            data-search={[article.data.title, article.data.description, article.data.category, ...article.data.tags]
-              .join(' ')
-              .toLowerCase()}
-            href={`/articles/${article.id}`}
-          >
-            {article.data.image ? (
-              <img
-                class="journal-cover"
-                src={article.data.image}
-                alt={article.data.imageAlt || ''}
-                loading="lazy"
-                width="640"
-                height="360"
-              />
-            ) : (
-              <div class="journal-cover journal-placeholder" aria-hidden="true">
-                <span>PYROS / JOURNAL</span>
-                <strong>{article.data.category}</strong>
-              </div>
-            )}
-            <div class="journal-card-body">
-              <div class="journal-category">{article.data.category}</div>
-              <h2>{article.data.title}</h2>
-              <p>{article.data.description}</p>
-              <div class="journal-card-meta">
-                {Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200))} min read{' '}
-                <span>Read article →</span>
-              </div>
+    
+<div class="journal-grid">
+  {
+    articles.map((article) => {
+      const articlePath = `/articles/${article.id}`;
+      const articleUrl = new URL(
+        articlePath,
+        Astro.site ?? Astro.url.origin
+      ).href;
+
+      const shareUrl = encodeURIComponent(articleUrl);
+      const shareTitle = encodeURIComponent(article.data.title);
+
+      return (
+        <article
+          class="journal-card"
+          data-article
+          data-category={article.data.category}
+          data-search={[
+            article.data.title,
+            article.data.description,
+            article.data.category,
+            ...article.data.tags,
+          ].join(' ').toLowerCase()}
+        >
+          {article.data.image ? (
+            <img
+              class="journal-cover"
+              src={article.data.image}
+              alt={article.data.imageAlt || ''}
+              loading="lazy"
+              width="640"
+              height="360"
+            />
+          ) : (
+            <div class="journal-cover journal-placeholder" aria-hidden="true">
+              <span>PYROS / JOURNAL</span>
+              <strong>{article.data.category}</strong>
             </div>
-          </a>
-        ))
-      }
-    </div>
+          )}
+
+          <div class="journal-card-body">
+
+            <div class="journal-category">
+              {article.data.category}
+            </div>
+
+            <h2>{article.data.title}</h2>
+
+            <p>{article.data.description}</p>
+
+            <div class="journal-card-meta">
+
+              <div class="journal-reading-time">
+                {Math.max(
+                  1,
+                  Math.ceil((article.body || '').split(/\s+/).length / 200)
+                )} min read
+              </div>
+
+              <!-- SHARE BUTTON -->
+
+              <div class="journal-share">
+
+                <button
+                  type="button"
+                  class="journal-share-toggle"
+                  aria-label={`Share ${article.data.title}`}
+                  aria-expanded="false"
+                  title="Share article"
+                  data-share-toggle
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <path d="m8.7 13.5 6.6 4" />
+                    <path d="m15.3 6.5-6.6 4" />
+                  </svg>
+                </button>
+
+                <div class="journal-share-menu" data-share-menu hidden>
+
+                  <div class="journal-share-heading">
+                    Share article
+                  </div>
+
+                  <a
+                    href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Share on X
+                  </a>
+
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Facebook
+                  </a>
+
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+
+                  <button
+                    type="button"
+                    class="journal-share-copy"
+                    data-copy-url={articleUrl}
+                  >
+                    Copy link
+                  </button>
+
+                </div>
+
+              </div>
+
+              <!-- ARTICLE LINK -->
+
+              <a class="journal-card-link" href={articlePath}
+                aria-label={`Read article: ${article.data.title}`}>
+                Read article →
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+      );
+    })
+  }
+</div>
+
     <p data-empty hidden role="status">No articles match your search.</p>
   </section>
 </Layout>
@@ -113,6 +224,98 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
     search?.addEventListener('input', filter);
     filter();
   }
+  
+  function closeShareMenus() {
+    document.querySelectorAll<HTMLElement>('[data-share-menu]')
+      .forEach((menu) => {
+        menu.hidden = true;
+      });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-share-toggle]')
+      .forEach((button) => {
+        button.setAttribute('aria-expanded', 'false');
+      });
+  }
+
+  function initJournalShare() {
+    const root = document.querySelector<HTMLElement>('[data-journal]');
+
+    if (!root || root.dataset.shareReady) return;
+
+    root.dataset.shareReady = 'true';
+
+    root.querySelectorAll<HTMLButtonElement>('[data-share-toggle]')
+      .forEach((button) => {
+        button.addEventListener('click', () => {
+          const menu = button.parentElement
+            ?.querySelector<HTMLElement>('[data-share-menu]');
+
+          if (!menu) return;
+
+          const wasOpen = !menu.hidden;
+
+          closeShareMenus();
+
+          if (!wasOpen) {
+            menu.hidden = false;
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-url]')
+      .forEach((button) => {
+        button.addEventListener('click', async () => {
+          const url = button.dataset.copyUrl;
+
+          if (!url) return;
+
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = 'Link copied!';
+          } catch {
+            button.textContent = 'Copy failed';
+          }
+
+          window.setTimeout(() => {
+            button.textContent = 'Copy link';
+          }, 2000);
+        });
+      });
+
+    root.querySelectorAll('button[data-category], input[type="search"]')
+      .forEach((element) => {
+        element.addEventListener('click', closeShareMenus);
+        element.addEventListener('input', closeShareMenus);
+      });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      !event.target.closest('.journal-share')
+    ) {
+      closeShareMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const activeToggle = document.querySelector<HTMLButtonElement>(
+        '[data-share-toggle][aria-expanded="true"]'
+      );
+
+      closeShareMenus();
+      activeToggle?.focus();
+    }
+  });
+
   initJournal();
-  document.addEventListener('astro:page-load', initJournal);
+  initJournalShare();
+
+  document.addEventListener('astro:page-load', () => {
+    initJournal();
+    initJournalShare();
+  });
 </script>
+

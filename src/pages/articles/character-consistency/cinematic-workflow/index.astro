@@ -1,0 +1,298 @@
+---
+export const prerender = true;
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+import '~/assets/styles/express-workflow.css';
+import { imagePath, baseUrl, expressUrl, characterCreationPrompt, referenceSheetPrompt } from '~/data/cinematicWorkflow';
+const sections = [
+  { id: 'cinematic-workflow', title: 'The Cinematic Workflow' },
+  { id: 'character-creation-prompt', title: 'Character Creation Prompt' },
+  { id: 'reference-sheet-prompt', title: 'Character Reference Sheet Prompt' },
+  { id: 'reference-sheet-examples', title: 'Cinematic Results' },
+  { id: 'whats-next', title: "What's Next?" },
+];
+---
+<Layout metadata={{
+  title: 'Cinematic Character Consistency Workflow — Complete AI Filmmaking Guide',
+  description: 'Create photorealistic AI characters with realistic skin textures, consistent costumes, detailed accessories and greater visual control for cinematic productions.',
+  openGraph: { type: 'article', images: [{ url: `${imagePath}/hero-cinematic-workflow.png` }] },
+}}>
+  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page">
+    <PageHero title="Cinematic Character Consistency Workflow" kicker="AI Filmmaking · Character Consistency" description="Create photorealistic AI characters with realistic skin textures, consistent costumes and detailed visual references designed for cinematic productions." image={`${imagePath}/hero-cinematic-workflow.png`} />
+    <div class="wrap journal-reading-grid">
+      <aside class="journal-aside">
+        <div class="journal-toc">
+          <h2>In this article</h2>
+          <ol>{sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+        </div>
+      </aside>
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+        <div class="journal-prose">
+          <section id="cinematic-workflow" class="express-section">
+            <div class="article-section-heading">
+              <div class="shot-section-label">Step-by-Step Workflow</div>
+              <ArticleShare title="Cinematic Character Consistency Workflow" />
+            </div>
+            <h2>The Cinematic Workflow</h2>
+            <p>Create a detailed Cinematic Character Reference Sheet designed to preserve facial identity, realistic skin textures, costumes, accessories and distinctive visual details across different cinematic scenes.</p>
+            <div class="express-tutorial">
+              <div class="express-tutorial-info">
+                <h3>Watch the Video Tutorial</h3>
+                <p>Watch the complete Cinematic Character Consistency Workflow in action and discover how to create detailed character reference sheets for cinematic AI productions.</p>
+                <p class="express-tutorial-note">Published November 11, 2026. Some information and prompts have since been updated in this guide, but the core workflow remains unchanged.</p>
+              </div>
+              <div class="journal-video">
+                <iframe src="https://www.youtube-nocookie.com/embed/qyssZCR21CE" title="Cinematic Character Consistency Workflow" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="express-steps">
+              <div class="express-step">
+                <span class="express-step-number">01</span>
+                <div class="express-step-content">
+                  <h3>Choose the Right AI Model</h3>
+                  <p>You can use any AI image generator that supports reference images. Different models produce different visual characteristics, so choose the one that best matches your creative vision.</p>
+                  <p>For cinematic productions, pay particular attention to natural skin texture, facial details, material realism and overall photographic quality.</p>
+                  <div class="express-source-box">
+                    <h4>AI Models to Explore</h4>
+                    <p><strong>Nano Banana:</strong> Nano Banana 2.1 was used in the original video tutorial for its natural facial details and realistic human appearance.</p>
+                    <p><strong>GPT Image:</strong> In our experience, it can produce a more polished appearance that may feel less natural when aiming for photorealism.</p>
+                    <p><strong>Seedream:</strong> Currently our preferred choice for photorealistic characters, natural skin textures and authentic photographic details.</p>
+                  </div>
+                  <p>AI models evolve rapidly. Experiment with the latest available versions and evaluate their results based on your specific production needs.</p>
+                </div>
+              </div>
+              <div class="express-step" id="character-creation-prompt">
+                <span class="express-step-number">02</span>
+                <div class="express-step-content">
+                  <h3>Create or Upload Your Character</h3>
+                  <p>Create a new character using the prompt template below, or upload an existing character image.</p>
+                  <div class="express-source-box">
+                    <h4>For Best Results</h4>
+                    <ul class="express-checklist">
+                      <li>Front-facing portrait</li><li>Neutral facial expression</li><li>Close-up or medium close-up</li><li>Face clearly visible</li><li>Recommended aspect ratio: 3:4</li>
+                    </ul>
+                  </div>
+                  <div class="express-compact-prompt"><PromptBox title="Character Creation Prompt Template" prompt={characterCreationPrompt} /></div>
+                </div>
+              </div>
+              <div class="express-step" id="reference-sheet-prompt">
+                <span class="express-step-number">03</span>
+                <div class="express-step-content">
+                  <h3>Generate the Cinematic Reference Sheet</h3>
+                  <p>Upload your character image as @image1. Copy the prompt below and customize the HAIR and OUTFIT sections before generating your reference sheet.</p>
+                  <div class="express-source-box">
+                    <h4>Hair — Choose Your Option</h4>
+                    <ul><li>Keep the original hairstyle and color from @image1.</li><li>Describe a new hairstyle, length, texture and color.</li><li>Attach additional references for hairstyle or hair color.</li></ul>
+                    <h4>Outfit — Choose Your Option</h4>
+                    <ul><li>Describe the complete outfit, footwear, materials and accessories.</li><li>Upload a complete outfit reference.</li><li>Upload separate references for the top, bottom and footwear.</li></ul>
+                  </div>
+                  <p>Always keep @image1 as the character identity reference. Update additional image tags to match your uploaded references. If your generator uses a different reference system, adapt the tags accordingly.</p>
+                  <p class="express-compact-setting"><strong>Recommended aspect ratio:</strong> 16:9</p>
+                  <p class="express-compact-setting"><strong>Recommended resolution:</strong> 2K or higher</p>
+                  <div class="express-compact-prompt"><PromptBox title="Cinematic Character Reference Sheet Prompt" prompt={referenceSheetPrompt} /></div>
+                </div>
+              </div>
+              <div class="express-step">
+                <span class="express-step-number">04</span>
+                <div class="express-step-content">
+                  <h3>Save and Reuse Your Reference Sheet</h3>
+                  <p>Download your generated Cinematic Character Reference Sheet at the highest available resolution and save it as your master character reference.</p>
+                  <p>Use this reference when generating new cinematic scenes. Check facial identity, body proportions, outfit details and distinctive features in each result.</p>
+                  <p>For cinematic video generation, we recommend 1080p or higher to help preserve fine visual details. Resolution alone does not guarantee realism.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+       
+<!-- CINEMATIC RESULTS -->
+
+<section id="reference-sheet-examples" class="express-section">
+
+  <div class="shot-section-label">Character Examples</div>
+
+  <h2>Cinematic Results</h2>
+
+  <p>
+    Explore four different character designs that demonstrate
+    the versatility of the Cinematic Workflow, from photorealistic
+    actors to complex fantasy characters.
+  </p>
+
+  <!-- FEMALE LEAD -->
+
+  <h3>Female Lead</h3>
+
+  <p>
+    Natural skin textures, photorealistic facial details
+    and consistent character identity.
+  </p>
+
+  <figure class="express-reference-result">
+    <img
+      src={`${imagePath}/female-lead-reference-sheet.jpg`}
+      alt="Female Lead Cinematic Character Reference Sheet"
+      width="1280"
+      height="720"
+      loading="lazy"
+    />
+    <figcaption>
+      Female Lead — Cinematic Character Reference Sheet
+    </figcaption>
+  </figure>
+
+  <!-- ROMAN WARRIOR -->
+
+  <h3>Roman Warrior</h3>
+
+  <p>
+    Detailed armor, realistic metal and leather materials,
+    and distinctive facial scars.
+  </p>
+
+  <figure class="express-reference-result">
+    <img
+      src={`${imagePath}/roman-warrior-reference-sheet.jpg`}
+      alt="Roman Warrior Cinematic Character Reference Sheet"
+      width="1280"
+      height="720"
+      loading="lazy"
+    />
+    <figcaption>
+      Roman Warrior — Cinematic Character Reference Sheet
+    </figcaption>
+  </figure>
+
+  <!-- THE THIEF -->
+
+  <h3>The Thief</h3>
+
+  <p>
+    Consistent tattoos, distinctive facial features
+    and detailed contemporary clothing.
+  </p>
+
+  <figure class="express-reference-result">
+    <img
+      src={`${imagePath}/thief-reference-sheet.jpg`}
+      alt="The Thief Cinematic Character Reference Sheet"
+      width="1280"
+      height="720"
+      loading="lazy"
+    />
+    <figcaption>
+      The Thief — Cinematic Character Reference Sheet
+    </figcaption>
+  </figure>
+
+  <!-- THE HYBRID -->
+
+  <h3>The Hybrid</h3>
+
+  <p>
+    Complex character anatomy, asymmetrical facial features
+    and detailed biomechanical materials.
+  </p>
+
+  <figure class="express-reference-result">
+    <img
+      src={`${imagePath}/hybrid-reference-sheet.jpg`}
+      alt="The Hybrid Cinematic Character Reference Sheet"
+      width="1280"
+      height="720"
+      loading="lazy"
+    />
+    <figcaption>
+      The Hybrid — Cinematic Character Reference Sheet
+    </figcaption>
+  </figure>
+
+
+</section>
+
+<!-- WHAT'S NEXT -->
+
+<section id="whats-next" class="express-section">
+
+  <div class="shot-section-label">Put Your Character to Work</div>
+
+  <h2>What's Next?</h2>
+
+  <p>
+    You've successfully created your Cinematic Character
+    Reference Sheet. You now have a detailed visual foundation
+    for generating consistent characters across cinematic
+    scenes and productions.
+  </p>
+
+  <p>
+    Explore how to apply the Cinematic Workflow to different
+    creative scenarios through our upcoming practical guides.
+  </p>
+
+  <!-- RELATED GUIDES -->
+
+</section>
+
+</div>
+
+<!-- END JOURNAL PROSE -->
+
+<div data-ad-slot="article-after" hidden></div>
+
+<!-- CONTINUE LEARNING -->
+
+<section class="express-section express-next-section">
+
+  <div class="shot-section-label">Continue Learning</div>
+
+  <h2>Explore the Express Workflow</h2>
+
+  <p>
+    Looking for a faster and simpler approach to character
+    consistency? Discover the PYROS Express Character
+    Consistency Workflow.
+  </p>
+
+  <a class="shot-card express-next-card" href={expressUrl}>
+
+    <div class="shot-card-image">
+      <img
+        src="/images/articles/character-consistency/express-reference-sheet.png"
+        alt="Express Character Reference Sheet"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="shot-card-body">
+
+      <div class="shot-section-label">Speed & Simplicity</div>
+
+      <h3>Express Workflow</h3>
+
+      <p>
+        Create reusable character reference sheets with
+        a faster and more flexible workflow.
+      </p>
+
+      <span class="shot-card-link">Explore Workflow →</span>
+
+    </div>
+
+  </a>
+
+</section>
+
+<a class="journal-back" href={baseUrl}>
+  ← Back to All Character Consistency Workflows
+</a>
+
+      </div>
+    </div>
+  </div>
+</Layout>

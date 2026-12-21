@@ -1,0 +1,177 @@
+
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+
+const imagePath = '/images/articles/character-consistency';
+const baseUrl = '/articles/character-consistency';
+
+const workflows = [
+  {
+    name: 'Express Workflow',
+    label: 'Speed & Simplicity',
+    slug: 'express-workflow',
+    image: 'express-reference-sheet.png',
+    imageAlt: 'Character Reference Sheet created using the PYROS Express Workflow',
+    description:
+      'Create a professional Character Reference Sheet from a single image and generate consistent AI characters across different scenes, outfits and environments.',
+  },
+  {
+    name: 'Cinematic Workflow',
+    label: 'Precision & Control',
+    slug: 'cinematic-workflow',
+    image: 'cinematic-reference-sheet.jpg',
+    imageAlt: 'Advanced Character Reference Sheet created using the PYROS Cinematic Workflow',
+    description:
+      'Build detailed Character Reference Sheets for complex character designs, costumes, accessories and cinematic productions.',
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title: 'Character Consistency in AI Filmmaking: Express and Cinematic Workflows',
+    description:
+      'Learn how to create consistent AI characters using the PYROS Express and Cinematic Workflows. Discover which approach best suits your character and production needs.',
+    openGraph: {
+      type: 'article',
+      images: [{ url: `${imagePath}/hero-character-consistency.png` }],
+    },
+  }}
+>
+  <div class="shot-sizes-page character-consistency-page">
+
+    <!-- HERO -->
+
+    <PageHero
+  title="Character Consistency in AI Filmmaking"
+  kicker="AI Filmmaking · Character Consistency"
+  description="Learn how to create consistent AI characters using two dedicated workflows designed for different levels of visual complexity and creative control."
+  image={`${imagePath}/hero-character-consistency.png`}
+/>
+
+    <!-- AD SLOT: BEFORE CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-before" hidden></div>
+
+
+    <section class="wrap shot-library">
+      <div class="article-section-heading">
+  <div class="shot-section-label">The Workflows</div>
+
+  <ArticleShare title="Character Consistency in AI Filmmaking" />
+</div>
+
+      <h2>Choose Your Workflow</h2>
+
+      <p class="shot-section-description">
+        Explore both workflows and discover how to build a Character Reference
+        Sheet that meets your creative and production needs.
+      </p>
+
+      <div class="shot-card-grid character-workflow-grid">
+        {
+          workflows.map((workflow) => (
+            <a
+              class="shot-card character-workflow-card"
+              href={`${baseUrl}/${workflow.slug}`}
+            >
+              <div class="shot-card-image">
+                <img
+                  src={`${imagePath}/${workflow.image}`}
+                  alt={workflow.imageAlt}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="shot-card-body">
+                <div class="shot-section-label">{workflow.label}</div>
+
+                <h3>{workflow.name}</h3>
+
+                <p>{workflow.description}</p>
+
+                <span class="shot-card-link">Explore Workflow →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- WORKFLOW COMPARISON -->
+
+    <section class="wrap shot-introduction">
+      <div class="shot-section-label">Making the Right Choice</div>
+
+      <h2>Which Workflow Should You Choose?</h2>
+
+      <p>
+        Choosing the right workflow depends on what needs to remain consistent
+        throughout your story. A recognizable facial identity and a complex
+        character design require different approaches.
+      </p>
+
+      <div class="character-comparison-grid">
+
+        <div class="character-comparison-card">
+          <h3>Choose the Express Workflow when:</h3>
+
+          <ul>
+            <li>Facial identity is your main priority.</li>
+            <li>Your character has a relatively simple visual design.</li>
+            <li>Outfits can change between scenes.</li>
+            <li>You need flexibility across poses and environments.</li>
+            <li>You want a fast and practical production workflow.</li>
+          </ul>
+        </div>
+
+        <div class="character-comparison-card">
+          <h3>Choose the Cinematic Workflow when:</h3>
+
+          <ul>
+            <li>Costume is an essential part of the character's identity.</li>
+            <li>Accessories and equipment must remain consistent.</li>
+            <li>Your character has a complex visual design.</li>
+            <li>Specific visual details are important to the story.</li>
+            <li>Your production requires greater visual control.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+
+    <section class="wrap shot-introduction">
+      <div class="shot-section-label">The PYROS Approach</div>
+
+      <h2>Two Workflows. One Creative Goal.</h2>
+
+      <p>
+        Both workflows share the same objective: helping you create recognizable,
+        consistent characters that support your visual storytelling.
+      </p>
+
+      <p>
+        Start with the Express Workflow when identity and flexibility are your
+        priorities. Choose the Cinematic Workflow when the character's complete
+        visual design needs to remain consistent throughout the production.
+      </p>
+    </section>
+
+    <!-- AD SLOT: AFTER CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-after" hidden></div>
+
+  </div>
+</Layout>

@@ -1,0 +1,229 @@
+
+---
+interface Props {
+  title: string;
+  prompt: string;
+}
+
+const { title, prompt } = Astro.props;
+
+const segments = prompt.split(/(\[[^\]\n]+\])/g);
+---
+
+<div class="pyros-prompt-box">
+  <div class="prompt-header">
+    <div class="prompt-heading">
+      <span class="prompt-kicker">PYROS PROMPT</span>
+      <h3>{title}</h3>
+    </div>
+
+    <button
+      type="button"
+      class="prompt-copy-button"
+      aria-label={`Copy ${title}`}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="8" y="8" width="12" height="12" rx="2" />
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+      </svg>
+
+      <span class="prompt-copy-label" aria-live="polite">
+        Copy Prompt
+      </span>
+    </button>
+  </div>
+
+  <div class="prompt-content" tabindex="0">
+    <pre class="prompt-text">{
+      segments.map((segment) =>
+        segment.startsWith('[') && segment.endsWith(']') ? (
+          <span class="prompt-placeholder">{segment}</span>
+        ) : (
+          segment
+        )
+      )
+    }</pre>
+  </div>
+
+  <textarea class="prompt-source" hidden>{prompt}</textarea>
+</div>
+
+<script>
+  function initializePromptBoxes() {
+    document.querySelectorAll<HTMLButtonElement>(
+      '.prompt-copy-button'
+    ).forEach((button) => {
+      if (button.dataset.initialized) return;
+
+      button.dataset.initialized = 'true';
+
+      button.addEventListener('click', async () => {
+        const box = button.closest('.pyros-prompt-box');
+
+        const source = box?.querySelector<HTMLTextAreaElement>(
+          '.prompt-source'
+        );
+
+        const label = button.querySelector(
+          '.prompt-copy-label'
+        );
+
+        if (!source || !label) return;
+
+        try {
+          await navigator.clipboard.writeText(source.value);
+
+          label.textContent = 'Copied!';
+          button.classList.add('is-copied');
+        } catch {
+          label.textContent = 'Copy failed';
+        }
+
+        window.setTimeout(() => {
+          label.textContent = 'Copy Prompt';
+          button.classList.remove('is-copied');
+        }, 2000);
+      });
+    });
+  }
+
+  initializePromptBoxes();
+
+  document.addEventListener(
+    'astro:page-load',
+    initializePromptBoxes
+  );
+</script>
+
+<style>
+  .pyros-prompt-box {
+    width: 100%;
+    margin: 24px 0 32px;
+    background: var(--panel, #151517);
+    border: 1px solid var(--line, #303033);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line, #303033);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .prompt-heading {
+    min-width: 0;
+  }
+
+  .prompt-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gold, #b08a57);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  .prompt-heading h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text, #f1f1f1);
+    margin: 0;
+  }
+
+  .prompt-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid var(--line, #303033);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text, #f1f1f1);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .prompt-copy-button:hover,
+  .prompt-copy-button.is-copied {
+    color: var(--gold, #b08a57);
+    border-color: var(--gold, #b08a57);
+  }
+
+  .prompt-content {
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #514638 transparent;
+  }
+
+  .prompt-text {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #d5d3d1;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+
+  .prompt-placeholder {
+    color: var(--gold-hover, #c6a16a);
+    font-weight: 600;
+  }
+
+  .prompt-source {
+    display: none;
+  }
+
+  @media (max-width: 650px) {
+    .prompt-header {
+      padding: 16px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .prompt-heading h3 {
+      font-size: 22px;
+    }
+
+    .prompt-content {
+      max-height: 380px;
+      padding: 16px;
+    }
+
+    .prompt-text {
+      font-size: 13px;
+    }
+  }
+</style>

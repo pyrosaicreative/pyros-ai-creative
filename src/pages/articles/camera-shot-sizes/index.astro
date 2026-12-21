@@ -3,6 +3,7 @@ export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/Redesign/PageHero.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
 
 import '~/assets/styles/articles.css';
@@ -37,7 +38,14 @@ import '~/assets/styles/shot-sizes.css';
     <!-- SHOT SIZE LIBRARY -->
 
     <section class="wrap shot-library">
-      <div class="shot-section-label">The Shot Size Library</div>
+
+  <div class="article-section-heading">
+
+    <div class="shot-section-label">The Shot Size Library</div>
+
+    <ArticleShare title="9 Camera Shot Sizes Explained: When and How to Use Them" />
+
+  </div>
 
       <h2>Explore the 9 Camera Shot Sizes</h2>
 
