@@ -330,7 +330,7 @@
 }
 
 .pyros-site .journal-card-link:focus-visible::after {
-  outline: 2px solid #D4B483;
+  outline: 2px solid #d4b483;
   outline-offset: 3px;
 }
 
@@ -354,19 +354,17 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #D4B483;
+  color: #d4b483;
   cursor: pointer;
   transition: color 0.2s;
 }
 
 .pyros-site .journal-share-toggle:hover,
-.pyros-site .journal-share-toggle[aria-expanded="true"] {
-  color: #F0D8B0;
+.pyros-site .journal-share-toggle[aria-expanded='true'] {
+  color: #f0d8b0;
 }
 
-.pyros-site .journal-card:has(
-  .journal-share-toggle[aria-expanded="true"]
-) {
+.pyros-site .journal-card:has(.journal-share-toggle[aria-expanded='true']) {
   z-index: 10;
 }
 
@@ -390,7 +388,7 @@
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #D4B483;
+  color: #d4b483;
 }
 
 .pyros-site .journal-share-menu a,
@@ -406,13 +404,15 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .pyros-site .journal-share-menu a:hover,
 .pyros-site .journal-share-copy:hover {
   background: rgba(212, 180, 131, 0.08);
-  color: #D4B483;
+  color: #d4b483;
 }
 
 .pyros-site .journal-share-copy {

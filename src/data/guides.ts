@@ -9,7 +9,7 @@ export interface Guide {
   pages: number;
   type: GuideType;
   price?: string;
-   tutorialUrl?: string;
+  tutorialUrl?: string;
   shopUrl?: string;
   onlineUrl?: string;
 }

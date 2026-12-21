@@ -12,10 +12,10 @@ const { guide } = Astro.props;
   <div class="guide-cover">
     {
       guide.onlineUrl ? (
-  <a href={guide.onlineUrl} aria-label={`Read ${guide.title}`}>
-    <img src={guide.cover} alt={guide.title} loading="lazy" />
-  </a>
-) : guide.type === 'free' ? (
+        <a href={guide.onlineUrl} aria-label={`Read ${guide.title}`}>
+          <img src={guide.cover} alt={guide.title} loading="lazy" />
+        </a>
+      ) : guide.type === 'free' ? (
         <button
           type="button"
           data-guide-access
@@ -37,12 +37,8 @@ const { guide } = Astro.props;
 
   <div class="integrated-guide-info">
     <span class={`badge ${guide.type}`}>
-  {
-    guide.onlineUrl
-      ? `${guide.type} · ONLINE GUIDE`
-      : `${guide.type} · PDF · ${guide.pages} pages`
-  }
-</span>
+      {guide.onlineUrl ? `${guide.type} · ONLINE GUIDE` : `${guide.type} · PDF · ${guide.pages} pages`}
+    </span>
 
     <h2>
       {guide.title}
@@ -57,14 +53,14 @@ const { guide } = Astro.props;
     </div>
 
     {
-  guide.onlineUrl ? (
-    <a class="btn" href={guide.onlineUrl}>
-      Read guide <span>→</span>
-    </a>
-  ) : guide.type === 'free' ? (
-    <button class="btn" type="button" data-guide-access data-guide-id={guide.id} data-shop-url={guide.shopUrl}>
-      Get guide <span>↗</span>
-    </button>
+      guide.onlineUrl ? (
+        <a class="btn" href={guide.onlineUrl}>
+          Read guide <span>→</span>
+        </a>
+      ) : guide.type === 'free' ? (
+        <button class="btn" type="button" data-guide-access data-guide-id={guide.id} data-shop-url={guide.shopUrl}>
+          Get guide <span>↗</span>
+        </button>
       ) : guide.shopUrl ? (
         <a class="btn" href={guide.shopUrl} target="_blank" rel="noopener noreferrer">
           Buy guide · {guide.price} <span>↗</span>

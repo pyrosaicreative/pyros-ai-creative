@@ -1,4 +1,3 @@
-
 ---
 export const prerender = true;
 
@@ -15,11 +14,8 @@ export async function getStaticPaths() {
     await getCollection(
       'articles',
       ({ data, id }) =>
-  !data.draft &&
-  id !== 'camera-shot-sizes' &&
-  id !== 'character-consistency' &&
-  id !== 'ai-social-media-photos'
-)
+        !data.draft && id !== 'camera-shot-sizes' && id !== 'character-consistency' && id !== 'ai-social-media-photos'
+    )
   ).map((article) => ({
     params: { slug: article.id },
     props: { article },
@@ -34,27 +30,18 @@ const { data } = article;
 
 const { Content, headings } = await render(article);
 
-const sections = headings.filter(
-  (h) => h.depth === 2 || h.depth === 3
-);
+const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
-const related = (
-  await getCollection('articles', ({ data }) => !data.draft)
-)
+const related = (await getCollection('articles', ({ data }) => !data.draft))
   .filter((a) => a.id !== article.id)
   .sort(
     (a, b) =>
-      Number(b.data.category === data.category) -
-        Number(a.data.category === data.category) ||
-      b.data.publishDate.getTime() -
-        a.data.publishDate.getTime()
+      Number(b.data.category === data.category) - Number(a.data.category === data.category) ||
+      b.data.publishDate.getTime() - a.data.publishDate.getTime()
   )
   .slice(0, 3);
 
-const readingTime = Math.max(
-  1,
-  Math.ceil((article.body || '').split(/\s+/).length / 200)
-);
+const readingTime = Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200));
 
 const date = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long',
@@ -68,13 +55,10 @@ const date = new Intl.DateTimeFormat('en-US', {
     description: data.description,
     openGraph: {
       type: 'article',
-      ...(data.image
-        ? { images: [{ url: data.image }] }
-        : {}),
+      ...(data.image ? { images: [{ url: data.image }] } : {}),
     },
   }}
 >
-
   <!-- ARTICLE HERO -->
 
   <PageHero
@@ -87,46 +71,31 @@ const date = new Intl.DateTimeFormat('en-US', {
   <!-- ARTICLE CONTENT -->
 
   <article class="journal-article wrap journal-hero-article">
-
     <div class="journal-reading-grid">
-
       <!-- SIDEBAR -->
 
-      
-<aside class="journal-aside">
-  {
-    sections.length > 0 && (
-      <div
-        class="journal-toc"
-        role="navigation"
-        aria-label="Article contents"
-      >
-        <ol>
-          {sections.map((h) => (
-            <li
-              class:list={[
-                { 'journal-subheading': h.depth === 3 },
-              ]}
-            >
-              <a href={`#${h.slug}`}>
-                {h.text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    )
-  }
-</aside>
+      <aside class="journal-aside">
+        {
+          sections.length > 0 && (
+            <div class="journal-toc" role="navigation" aria-label="Article contents">
+              <ol>
+                {sections.map((h) => (
+                  <li class:list={[{ 'journal-subheading': h.depth === 3 }]}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )
+        }
+      </aside>
 
       <!-- MAIN CONTENT -->
 
       <div class="journal-main">
-
         <!-- AUTHOR AND SOCIAL SHARE -->
 
         <div class="journal-article-toolbar">
-
           <div class="journal-byline">
             By {data.author} ·
             <time datetime={data.publishDate.toISOString()}>
@@ -136,7 +105,6 @@ const date = new Intl.DateTimeFormat('en-US', {
           </div>
 
           <ArticleShare title={data.title} />
-
         </div>
 
         <!-- ADVERTISEMENT BEFORE ARTICLE -->
@@ -156,22 +124,13 @@ const date = new Intl.DateTimeFormat('en-US', {
         <!-- COURSE PROMOTION -->
 
         <div class="journal-course">
-
-          <div class="journal-category">
-            Keep learning
-          </div>
+          <div class="journal-category">Keep learning</div>
 
           <h2>Learn AI Filmmaking. Build AI Stories.</h2>
 
-          <p>
-            Explore our filmmaking lessons and put cinematic
-            language into practice.
-          </p>
+          <p>Explore our filmmaking lessons and put cinematic language into practice.</p>
 
-          <a class="btn" href="/courses/ai-filmmaking-basics">
-            Explore the course →
-          </a>
-
+          <a class="btn" href="/courses/ai-filmmaking-basics"> Explore the course → </a>
         </div>
 
         <!-- RELATED ARTICLES -->
@@ -179,29 +138,19 @@ const date = new Intl.DateTimeFormat('en-US', {
         {
           related.length > 0 && (
             <section class="journal-related">
-
               <h2>Related articles</h2>
 
               {related.map((a) => (
-                <a href={`/articles/${a.id}`}>
-                  {a.data.title} →
-                </a>
+                <a href={`/articles/${a.id}`}>{a.data.title} →</a>
               ))}
-
             </section>
           )
         }
 
         <!-- BACK TO ARTICLES -->
 
-        <a class="journal-back" href="/articles">
-          ← Back to all articles
-        </a>
-
+        <a class="journal-back" href="/articles"> ← Back to all articles </a>
       </div>
-
     </div>
-
   </article>
-
 </Layout>

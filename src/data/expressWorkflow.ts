@@ -1,4 +1,3 @@
-
 /* =========================================
    PYROS AI CREATIVE
    EXPRESS CHARACTER CONSISTENCY WORKFLOW
@@ -8,11 +7,9 @@ export const imagePath = '/images/articles/character-consistency/express-workflo
 
 export const flowUrl = 'https://labs.google/fx/tools/flow';
 
-export const tutorialUrl =
-  '/tutorials/character-consistency-express-image-workflow';
+export const tutorialUrl = '/tutorials/character-consistency-express-image-workflow';
 
-export const cinematicUrl =
-  '/articles/character-consistency/cinematic-workflow';
+export const cinematicUrl = '/articles/character-consistency/cinematic-workflow';
 
 /* =========================================
    CHARACTER REFERENCE SHEET PROMPT

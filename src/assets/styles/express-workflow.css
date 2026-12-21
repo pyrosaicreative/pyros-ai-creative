@@ -454,7 +454,6 @@
    ========================================= */
 
 @media (max-width: 650px) {
-
   .pyros-site .express-workflow-page {
     padding-bottom: 50px;
   }
@@ -533,7 +532,6 @@
   .pyros-site .express-workflow-page .prompt-heading h3 {
     font-size: 22px;
   }
-
 }
 @media (min-width: 1001px) {
   .pyros-site .express-workflow-page .journal-reading-grid {
@@ -643,7 +641,6 @@
 }
 
 @media (max-width: 650px) {
-
   .pyros-site .express-workflow-page .journal-reading-grid {
     padding-top: 24px;
   }
@@ -655,7 +652,6 @@
   .pyros-site .express-source-box .express-checklist {
     grid-template-columns: 1fr;
   }
-
 }
 
 /* =========================================
@@ -796,7 +792,6 @@
    ========================================= */
 
 @media (max-width: 650px) {
-
   .pyros-site .express-tutorial {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -815,7 +810,6 @@
   .pyros-site .express-step-content > h3 {
     font-size: 25px;
   }
-
 }
 
 /* =========================================
@@ -888,14 +882,14 @@
 }
 
 .pyros-site .express-workflow-page .express-platform-row a {
-  color: #D4B483;
+  color: #d4b483;
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .pyros-site .express-workflow-page .express-platform-row a:hover {
-  color: #F0D8B0;
+  color: #f0d8b0;
 }
 
 .pyros-site .express-workflow-page .express-platform-model {
@@ -930,7 +924,6 @@
    ========================================= */
 
 @media (max-width: 650px) {
-
   .pyros-site .express-workflow-page .express-step {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 10px;
@@ -956,7 +949,6 @@
     grid-column: 2;
     font-size: 12px;
   }
-
 }
 
 /* =========================================
@@ -1025,7 +1017,6 @@
 /* MOBILE */
 
 @media (max-width: 650px) {
-
   .pyros-site .express-workflow-page .express-source-box {
     padding: 12px;
   }
@@ -1038,7 +1029,6 @@
   .pyros-site .express-source-examples {
     gap: 6px;
   }
-
 }
 /* =========================================
    REFERENCE SHEET GENERATION
@@ -1089,21 +1079,20 @@
   margin: 0 0 16px;
 }
 
-.pyros-site .express-workflow-page #reference-sheet-example
-.express-reference-result + .express-reference-result {
+.pyros-site .express-workflow-page #reference-sheet-example .express-reference-result + .express-reference-result {
   margin-top: 24px;
 }
 /* Social Media Photos — Article Links */
 
 .pyros-site .social-media-photos-page .journal-prose p a {
-  color: #D4B483;
+  color: #d4b483;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
 .pyros-site .social-media-photos-page .journal-prose p a:hover {
-  color: #F0D8B0;
+  color: #f0d8b0;
 }
 /* Professional Profile Pictures — Side-by-Side */
 
