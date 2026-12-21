@@ -9,8 +9,9 @@ export interface Guide {
   pages: number;
   type: GuideType;
   price?: string;
-  tutorialUrl?: string;
+   tutorialUrl?: string;
   shopUrl?: string;
+  onlineUrl?: string;
 }
 
 export const guides: Guide[] = [
@@ -24,7 +25,7 @@ export const guides: Guide[] = [
     pages: 24,
     type: 'free',
     tutorialUrl: '/tutorials/character-consistency-express-image-workflow/',
-    shopUrl: 'https://shop.pyrosaicreative.com/products/character-consistency-guide-express-image-workflow',
+    onlineUrl: '/articles/character-consistency/express-workflow',
   },
 
   {
