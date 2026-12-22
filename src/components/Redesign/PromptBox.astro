@@ -94,8 +94,8 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
   .pyros-prompt-box {
     width: 100%;
     margin: 24px 0 32px;
-    background: var(--panel, #151517);
-    border: 1px solid var(--line, #303033);
+    background: #151517;
+    border: 1px solid #65784e;
     border-radius: 6px;
     overflow: hidden;
   }
@@ -106,8 +106,8 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
     justify-content: space-between;
     gap: 20px;
     padding: 20px 24px;
-    border-bottom: 1px solid var(--line, #303033);
-    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid #65784e;
+    background: #465638;
   }
 
   .prompt-heading {
@@ -117,7 +117,7 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
   .prompt-kicker {
     display: block;
     margin-bottom: 6px;
-    color: var(--gold, #b08a57);
+    color: #dce5d2;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.8px;
@@ -129,7 +129,7 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
     font-size: 24px;
     font-weight: 600;
     line-height: 1.2;
-    color: var(--text, #f1f1f1);
+    color: #ffffff;
     margin: 0;
   }
 
@@ -141,22 +141,28 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
     gap: 8px;
     min-height: 38px;
     padding: 9px 14px;
-    border: 1px solid var(--line, #303033);
+    border: 1px solid #151517;
     border-radius: 4px;
-    background: transparent;
-    color: var(--text, #f1f1f1);
+    background: #151517;
+    color: #ffffff;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     transition:
+      background 0.2s ease,
       border-color 0.2s ease,
       color 0.2s ease;
   }
 
-  .prompt-copy-button:hover,
+  .prompt-copy-button:hover {
+    background: #303030;
+    border-color: #303030;
+    color: #a8bd8d;
+  }
+
   .prompt-copy-button.is-copied {
-    color: var(--gold, #b08a57);
-    border-color: var(--gold, #b08a57);
+    color: #a8bd8d;
+    border-color: #151517;
   }
 
   .prompt-content {
@@ -164,7 +170,7 @@ const segments = prompt.split(/(\[[^\]\n]+\])/g);
     overflow-y: auto;
     padding: 24px;
     scrollbar-width: thin;
-    scrollbar-color: #514638 transparent;
+    scrollbar-color: #65784e transparent;
   }
 
   .prompt-text {

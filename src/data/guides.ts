@@ -98,12 +98,12 @@ export const guides: Guide[] = [
     title: 'Character Consistency Guide',
     workflow: 'CINEMATIC WORKFLOW',
     description:
-      'Create photorealistic AI characters with realistic skin, consistent outfits, and cinematic detail. Build professional multi-view character reference sheets and bring your characters to life across cinematic scenes.',
+      'Create photorealistic AI characters with realistic skin, consistent outfits and cinematic detail. Build professional Character Reference Sheets and explore 14 cinematic video prompts with 16 practical video examples.',
     cover: '/images/ai-guides/character-consistency-cinematic-workflow.png',
     pages: 37,
     type: 'free',
     tutorialUrl: '/tutorials/character-consistency-cinematic-workflow/',
-    shopUrl: 'https://shop.pyrosaicreative.com/products/character-consistency-guide-cinematic-workflow',
+    onlineUrl: '/articles/character-consistency/cinematic-workflow',
   },
 
   {
