@@ -1,0 +1,198 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+import '~/assets/styles/express-workflow.css';
+
+import { imagePath, groupScenePrompt } from '~/data/cinematicWorkflow';
+
+const workflowUrl = '/articles/character-consistency/cinematic-workflow';
+
+const rumbleUrl = 'https://rumble.com/v7kc9zm-ai-cinematic-character-consistency-group-scene.html';
+
+const rumbleEmbedUrl = 'https://rumble.com/embed/v7i5ybi/?pub=4qf7fe';
+
+const references = [
+  {
+    tag: '@Image1',
+    name: 'Female Lead',
+    image: 'female-lead-reference-sheet.jpg',
+  },
+  {
+    tag: '@Image2',
+    name: 'The Hybrid',
+    image: 'hybrid-reference-sheet.jpg',
+  },
+  {
+    tag: '@Image3',
+    name: 'Roman Warrior',
+    image: 'roman-warrior-reference-sheet.jpg',
+  },
+  {
+    tag: '@Image4',
+    name: 'The Thief',
+    image: 'thief-reference-sheet.jpg',
+  },
+];
+
+const sections = [
+  { id: 'cinematic-result', title: 'Cinematic Result' },
+  { id: 'character-references', title: 'Character References' },
+  { id: 'video-prompt', title: 'Video Prompt' },
+];
+---
+
+<Layout
+  metadata={{
+    title: 'Group Scene — AI Cinematic Character Consistency',
+    description:
+      'Learn how to maintain four distinct AI characters within the same cinematic video using Character Reference Sheets and a single video prompt.',
+    openGraph: {
+      type: 'article',
+      images: [{ url: `${imagePath}/hero-cinematic-workflow.png` }],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page">
+    <PageHero
+      title="Group Scene"
+      kicker="Cinematic Workflow · Video Prompt Library"
+      description="Bring four distinct characters into a single cinematic scene while preserving their individual identities, costumes and visual details."
+      image={`${imagePath}/hero-cinematic-workflow.png`}
+    />
+
+    <div class="wrap journal-reading-grid">
+      <aside class="journal-aside">
+        <nav class="journal-toc" aria-label="Article contents">
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <!-- CINEMATIC RESULT -->
+
+          <section id="cinematic-result" class="express-section">
+            <div class="article-section-heading">
+              <div class="shot-section-label">Multi-Character Consistency</div>
+
+              <ArticleShare title="Group Scene — AI Cinematic Character Consistency" />
+            </div>
+
+            <h2>Cinematic Result</h2>
+
+            <p>
+              Four characters with different facial features, costumes and visual identities walk together in a single
+              continuous cinematic shot. Each character is controlled using a separate Character Reference Sheet.
+            </p>
+
+            <div class="express-source-box">
+              <h4>Generation Settings</h4>
+
+              <p>
+                <strong>Video model:</strong> Omni 1.2 Flash
+              </p>
+
+              <p>
+                <strong>Resolution:</strong> 1080p · <strong>Ratio:</strong> 16:9 · <strong>Duration:</strong> 10 seconds
+              </p>
+            </div>
+
+            {
+              rumbleEmbedUrl ? (
+                <div class="journal-video">
+                  <iframe
+                    src={rumbleEmbedUrl}
+                    title="Group Scene — Cinematic Character Consistency"
+                    loading="lazy"
+                    allow="fullscreen; picture-in-picture"
+                    allowfullscreen
+                  />
+                </div>
+              ) : (
+                <a class="shot-text-link" href={rumbleUrl} target="_blank" rel="noopener noreferrer">
+                  Watch the Cinematic Result →
+                </a>
+              )
+            }
+          </section>
+
+          <!-- CHARACTER REFERENCES -->
+
+          <section id="character-references" class="express-section">
+            <h2>Character References</h2>
+
+            <p>
+              Attach all four Character Reference Sheets and assign each character the corresponding image tag used in
+              the video prompt.
+            </p>
+
+            <div class="professional-profile-grid">
+              {
+                references.map((reference) => (
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/${reference.image}`}
+                      alt={`${reference.name} Character Reference Sheet`}
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+
+                    <figcaption>
+                      {reference.tag} — {reference.name}
+                    </figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- VIDEO PROMPT -->
+
+          <section id="video-prompt" class="express-section">
+            <h2>Group Scene Video Prompt</h2>
+
+            <p>
+              The prompt defines each character's position, individual walking style, visual identity and shared
+              cinematic environment.
+            </p>
+
+            <div class="express-compact-prompt">
+              <PromptBox title="Group Scene — Video Prompt" prompt={groupScenePrompt} />
+            </div>
+          </section>
+        </div>
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <section class="express-section express-next-section">
+          <h2>Explore More Cinematic Prompts</h2>
+
+          <p>Discover more practical examples of character consistency and cinematic video generation.</p>
+
+          <a class="btn" href={workflowUrl + '#reference-sheet-examples'}> Back to the Cinematic Prompt Library → </a>
+        </section>
+
+        <a class="journal-back" href={workflowUrl}> ← Back to the Cinematic Workflow </a>
+      </div>
+    </div>
+  </div>
+</Layout>

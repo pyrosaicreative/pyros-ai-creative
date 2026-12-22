@@ -170,3 +170,39 @@ A cohesive, ultra-photorealistic five-view character reference sheet featuring t
 The skin should appear naturally imperfect and alive, never waxy, airbrushed, overly polished, or artificially textured.
 
 Ratio 16:9`;
+
+export const groupScenePrompt = `Cinematic 10-second live-action sequence, 16:9, 35mm anamorphic look, warm golden-hour backlight, shallow depth of field, fine film grain, steady naturalistic camera.
+
+Setting: overgrown ruins of an ancient Roman temple on a coastal cliff — broken marble columns, a crumbling archway, ivy and thin bioluminescent vines over the stone, dry grass and wildflowers, hazy low sun, warm amber light with soft teal shadows, dust and embers drifting in the air.
+
+The four characters walk side by side in one straight line, shoulder to shoulder, directly toward the camera, front-facing for the whole clip. No cuts, no close-ups: all four stay visible in frame the entire time.
+
+Left to right in the line: @Image 1, @Image2, @Image3, @Image4.
+
+@Image 1 woman: long wavy brown hair, light brown eyes, sleeveless high-neck pleated top with brown-and-beige tie-dye pattern and a small dried-flower bouquet pinned on the left side, wide-leg dark brown trousers, brown leather belt, brown pointed-toe heels.
+
+Walk: slow elegant model glide, spine straight, chin slightly lifted, hips leading, dried flowers swaying with each step.
+
+@Image2 transformed man: short messy dark brown hair, light stubble, the viewer-right half of his face pale grey-blue with bark-like veined texture, pointed ear, glowing pale blue eye, dark charcoal biomechanical skin-tight suit with raised vine patterns and a jagged asymmetric neckline, dark textured boots.
+
+Walk: heavy and predatory, shoulders rolling forward, head slightly low, glowing eye fixed on the lens, one hand flexing open and closed.
+
+@Image3 gladiator: tanned skin, dark curly cropped hair, full beard and moustache, light green eyes, thin scar through his right eyebrow, dark brown leather cuirass with bronze buckles, lion-head pauldron on his shoulder, tattered deep-crimson tunic, studded leather strips at the waist, leather bracers, brown leather caligae.
+
+Walk: broad chest-forward military march, wide arm swing, leather creaking, waist strips slapping his thighs.
+
+@Image4 punk: messy light hair, blue eyes, stubble, small cross tattoo under his left eye, white tank top with black skull graphic, distressed black cargo pants with silver chains, black combat boots, tattooed arms, silver chain necklace and small silver hoop earring.
+
+Walk: loose street swagger, weight shifting from side to side, slight knee bounce, chain jingling, faint confident smirk.
+
+Camera, one continuous take:
+
+0:00–0:04 — wide front shot at eye height, camera retreating at their walking pace, all four framed head to toe in the ruined courtyard, sun flaring between the columns, dust and embers drifting past the lens.
+
+0:04–0:08 — the retreat slows and the camera eases into a steady medium shot (waist up), still perfectly front-on and level, all four faces and torsos in frame side by side, backlight rimming hair, shoulders and armour, they keep walking toward the lens in a shared rhythm while each keeps their own gait.
+
+0:08–0:10 — the camera holds that medium framing, drifting slightly closer, letting the walk breathe; the four keep advancing in step, calm and resolved expressions, embers crossing the frame. Straight-on front views only, faces always visible, horizon level, camera at eye height.
+
+Exact faces, hairstyles and outfits as in the reference sheets: ignore their white studio background, the multiple panels and the FRONT / SIDE / THREE QUARTER / BACK / CLOSE-UP text labels. Natural skin texture, cohesive cinematic color grade.
+
+Ambient audio only: wind, footsteps on stone, distant fire crackle, low orchestral tension, no dialogue. No on-screen text, no captions, no watermark.`;

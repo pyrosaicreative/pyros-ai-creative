@@ -1,0 +1,182 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+import '~/assets/styles/express-workflow.css';
+
+import { imagePath } from '~/data/cinematicWorkflow';
+import { hybridScenes } from '~/data/hybridScenes';
+
+const workflowUrl = '/articles/character-consistency/cinematic-workflow';
+
+const heroImage = `${imagePath}/hybrid-reference-sheet.jpg`;
+
+const referenceImage = `${imagePath}/hybrid-reference-sheet.jpg`;
+---
+
+<Layout
+  metadata={{
+    title: 'The Hybrid — Cinematic Character Consistency',
+    description:
+      'Explore cinematic AI video prompts for a human-alien hybrid, preserving asymmetric facial features, organic textures, biomechanical costumes and visual consistency across science-fiction and fantasy scenes.',
+    openGraph: {
+      type: 'article',
+      images: [{ url: heroImage }],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page hybrid-page">
+    <PageHero
+      title="The Hybrid"
+      kicker="Cinematic Workflow · Video Prompt Library"
+      description="Explore complex character design, asymmetric facial features, biomechanical costumes and cinematic visual effects across three different scenes."
+      image={heroImage}
+    />
+
+    <div class="wrap journal-reading-grid">
+      <!-- ARTICLE INDEX -->
+
+      <aside class="journal-aside">
+        <nav class="journal-toc" aria-label="Article contents">
+          <ol>
+            <li>
+              <a href="#character-reference"> Character Reference Sheet </a>
+            </li>
+
+            {
+              hybridScenes.map((scene) => (
+                <li>
+                  <a href={`#${scene.id}`}>{scene.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <!-- CHARACTER REFERENCE -->
+
+          <section id="character-reference" class="express-section">
+            <div class="article-section-heading">
+              <div class="shot-section-label">Visual Reference</div>
+
+              <ArticleShare title="The Hybrid — Cinematic Character Consistency" />
+            </div>
+
+            <h2>Character Reference Sheet</h2>
+
+            <p>
+              All three cinematic examples use the same Character Reference Sheet, created with GPT Image 2.6. The
+              reference is designed to preserve asymmetric human-alien facial features, distinctive skin textures, eye
+              colors and biomechanical costume details across different environments and cinematic sequences.
+            </p>
+
+            <figure class="express-reference-result">
+              <a href={referenceImage} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={referenceImage}
+                  alt="The Hybrid Cinematic Character Reference Sheet"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>@image1 — The Hybrid Character Reference Sheet</figcaption>
+            </figure>
+          </section>
+
+          <!-- CINEMATIC EXAMPLES -->
+
+          {
+            hybridScenes.map((scene, sceneIndex) => (
+              <section id={scene.id} class="express-section">
+                <div class="shot-section-label">Cinematic Example {String(sceneIndex + 1).padStart(2, '0')}</div>
+
+                <h2>{scene.title}</h2>
+
+                <p>{scene.description}</p>
+
+                <div class="express-source-box">
+                  <h4>Generation Settings</h4>
+
+                  <p>
+                    <strong>Video model:</strong> {scene.model}
+                  </p>
+
+                  <p>
+                    <strong>Resolution:</strong> 1080p · <strong>Ratio:</strong> 16:9 · <strong>Duration:</strong>{' '}
+                    {scene.duration} seconds
+                  </p>
+
+                  <p>
+                    <strong>Reference:</strong> <a href="#character-reference">@image1</a>
+                  </p>
+                </div>
+
+                <figure class="express-reference-result">
+                  {scene.embedUrl ? (
+                    <div class="journal-video">
+                      <iframe
+                        src={scene.embedUrl}
+                        title={`${scene.title} — ${scene.model}`}
+                        loading="lazy"
+                        allow="fullscreen; picture-in-picture"
+                        allowfullscreen
+                      />
+                    </div>
+                  ) : (
+                    <div class="journal-video cinematic-video-placeholder">Video coming soon</div>
+                  )}
+
+                  <figcaption>{scene.model} · 1080p</figcaption>
+                </figure>
+
+                <div class="express-compact-prompt">
+                  <PromptBox title={`${scene.title} — Video Prompt`} prompt={scene.prompt} />
+                </div>
+              </section>
+            ))
+          }
+        </div>
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <!-- CONTINUE LEARNING -->
+
+        <section class="express-section express-next-section">
+          <h2>Explore More Cinematic Prompts</h2>
+
+          <p>Discover more character designs, cinematic scenes and ready-to-use video prompts.</p>
+
+          <a class="btn" href={`${workflowUrl}#reference-sheet-examples`}> Back to the Cinematic Prompt Library → </a>
+        </section>
+
+        <a class="journal-back" href={workflowUrl}> ← Back to the Cinematic Workflow </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cinematic-video-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>

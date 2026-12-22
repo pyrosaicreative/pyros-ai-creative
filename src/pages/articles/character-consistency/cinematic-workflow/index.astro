@@ -15,12 +15,49 @@ import {
   characterCreationPrompt,
   referenceSheetPrompt,
 } from '~/data/cinematicWorkflow';
+
+const cinematicExamples = [
+  {
+    title: 'Female Lead',
+    slug: 'female-lead',
+    image: 'female-lead-reference-sheet.jpg',
+    description: 'Realistic skin textures, emotional performances and natural facial expressions.',
+    promptCount: 4,
+  },
+  {
+    title: 'Roman Warrior',
+    slug: 'roman-warrior',
+    image: 'roman-warrior-reference-sheet.jpg',
+    description: 'Historical costumes, detailed armor, facial scars and cinematic action.',
+    promptCount: 3,
+  },
+  {
+    title: 'The Thief',
+    slug: 'the-thief',
+    image: 'thief-reference-sheet.jpg',
+    description: 'Tattoo consistency, natural performances and dynamic urban scenes.',
+    promptCount: 3,
+  },
+  {
+    title: 'The Hybrid',
+    slug: 'the-hybrid',
+    image: 'hybrid-reference-sheet.jpg',
+    description: 'Complex character anatomy, asymmetric facial features and cinematic visual effects.',
+    promptCount: 3,
+  },
+  {
+    title: 'Group Scene',
+    slug: 'group-scene',
+    image: 'hero-cinematic-workflow.png',
+    description: 'Maintain the visual identity of four different characters within the same cinematic scene.',
+    promptCount: 1,
+  },
+];
 const sections = [
   { id: 'cinematic-workflow', title: 'The Cinematic Workflow' },
   { id: 'character-creation-prompt', title: 'Character Creation Prompt' },
   { id: 'reference-sheet-prompt', title: 'Character Reference Sheet Prompt' },
-  { id: 'reference-sheet-examples', title: 'Cinematic Results' },
-  { id: 'whats-next', title: "What's Next?" },
+  { id: 'reference-sheet-examples', title: 'Cinematic Results & Video Prompts' },
 ];
 ---
 
@@ -196,105 +233,74 @@ const sections = [
             </div>
           </section>
 
-          <!-- CINEMATIC RESULTS -->
+          <!-- CINEMATIC RESULTS & VIDEO PROMPTS -->
 
           <section id="reference-sheet-examples" class="express-section">
-            <div class="shot-section-label">Character Examples</div>
+            <div class="shot-section-label">From Reference Sheet to Cinematic Video</div>
 
-            <h2>Cinematic Results</h2>
-
-            <p>
-              Explore four different character designs that demonstrate the versatility of the Cinematic Workflow, from
-              photorealistic actors to complex fantasy characters.
-            </p>
-
-            <!-- FEMALE LEAD -->
-
-            <h3>Female Lead</h3>
-
-            <p>Natural skin textures, photorealistic facial details and consistent character identity.</p>
-
-            <figure class="express-reference-result">
-              <img
-                src={`${imagePath}/female-lead-reference-sheet.jpg`}
-                alt="Female Lead Cinematic Character Reference Sheet"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>Female Lead — Cinematic Character Reference Sheet</figcaption>
-            </figure>
-
-            <!-- ROMAN WARRIOR -->
-
-            <h3>Roman Warrior</h3>
-
-            <p>Detailed armor, realistic metal and leather materials, and distinctive facial scars.</p>
-
-            <figure class="express-reference-result">
-              <img
-                src={`${imagePath}/roman-warrior-reference-sheet.jpg`}
-                alt="Roman Warrior Cinematic Character Reference Sheet"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>Roman Warrior — Cinematic Character Reference Sheet</figcaption>
-            </figure>
-
-            <!-- THE THIEF -->
-
-            <h3>The Thief</h3>
-
-            <p>Consistent tattoos, distinctive facial features and detailed contemporary clothing.</p>
-
-            <figure class="express-reference-result">
-              <img
-                src={`${imagePath}/thief-reference-sheet.jpg`}
-                alt="The Thief Cinematic Character Reference Sheet"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>The Thief — Cinematic Character Reference Sheet</figcaption>
-            </figure>
-
-            <!-- THE HYBRID -->
-
-            <h3>The Hybrid</h3>
-
-            <p>Complex character anatomy, asymmetrical facial features and detailed biomechanical materials.</p>
-
-            <figure class="express-reference-result">
-              <img
-                src={`${imagePath}/hybrid-reference-sheet.jpg`}
-                alt="The Hybrid Cinematic Character Reference Sheet"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>The Hybrid — Cinematic Character Reference Sheet</figcaption>
-            </figure>
-          </section>
-
-          <!-- WHAT'S NEXT -->
-
-          <section id="whats-next" class="express-section">
-            <div class="shot-section-label">Put Your Character to Work</div>
-
-            <h2>What's Next?</h2>
+            <h2>Cinematic Results & Video Prompts</h2>
 
             <p>
-              You've successfully created your Cinematic Character Reference Sheet. You now have a detailed visual
-              foundation for generating consistent characters across cinematic scenes and productions.
+              Your Cinematic Character Reference Sheet is complete! You now have a detailed visual foundation for
+              bringing your character to life across different cinematic scenes, environments and lighting conditions.
             </p>
+
+            <div class="express-source-box">
+              <h4>Video Resolution & Realism</h4>
+
+              <p>
+                Lower video resolutions can reduce the visibility of fine skin pores, facial hair and natural skin
+                imperfections. Your reference sheet, video model, lighting and generation settings all contribute to the
+                final visual quality.
+              </p>
+
+              <h4>AI Video Models Used</h4>
+
+              <p>
+                The following cinematic examples were generated using
+                <strong>Seedance 2.5</strong> and
+                <strong>Omni 1.2 Flash</strong>, both at 1080p resolution.
+              </p>
+            </div>
+
+            <h3>Explore the Cinematic Prompt Library</h3>
 
             <p>
-              Explore how to apply the Cinematic Workflow to different creative scenarios through our upcoming practical
-              guides.
+              Discover the exact video prompts used in the tutorial, along with the AI video model used for each scene.
+              Adapt them to your own Character Reference Sheet to experiment with cinematic storytelling and character
+              consistency.
             </p>
 
-            <!-- RELATED GUIDES -->
+            <div class="related-workflows-grid">
+              {
+                cinematicExamples.map((example) => (
+                  <a class="shot-card express-next-card" href={`${baseUrl}/cinematic-workflow/${example.slug}`}>
+                    <div class="shot-card-image">
+                      <img
+                        src={`${imagePath}/${example.image}`}
+                        alt={`${example.title} cinematic character example`}
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <div class="shot-card-body">
+                      <div class="shot-section-label">
+                        {example.promptCount} Video
+                        {example.promptCount === 1 ? ' Prompt' : ' Prompts'}
+                      </div>
+
+                      <h3>{example.title}</h3>
+
+                      <p>{example.description}</p>
+
+                      <span class="shot-card-link">Explore Video Prompts →</span>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
           </section>
         </div>
 

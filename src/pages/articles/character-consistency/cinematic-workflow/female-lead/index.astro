@@ -1,0 +1,208 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+import '~/assets/styles/express-workflow.css';
+
+import { imagePath } from '~/data/cinematicWorkflow';
+
+import { femaleLeadImagePath, femaleLeadScenes as sceneData } from '~/data/femaleLeadScenes';
+
+const workflowUrl = '/articles/character-consistency/cinematic-workflow';
+
+const heroImage = `${imagePath}/female-lead-reference-sheet.jpg`;
+
+const videoUrls: Record<string, string[]> = {
+  'railway-station': [
+    'https://rumble.com/embed/v7i5yyk/?pub=4qf7fe',
+    'https://rumble.com/embed/v7i5z10/?pub=4qf7fe',
+    'https://rumble.com/embed/v7i5zzm/?pub=4qf7fe',
+  ],
+  'rainy-window': ['https://rumble.com/embed/v7i607c/?pub=4qf7fe'],
+  'ocean-cliff': ['https://rumble.com/embed/v7i605a/?pub=4qf7fe'],
+  'art-gallery': ['https://rumble.com/embed/v7i609k/?pub=4qf7fe'],
+};
+
+const referenceImages: Record<string, string[]> = {
+  'railway-station': ['railway-standard.png', 'railway-modified.png', 'railway-modified.png'],
+  'rainy-window': ['rainy-window.png'],
+  'ocean-cliff': ['ocean-cliff.png'],
+  'art-gallery': ['ocean-cliff.png'],
+};
+
+const femaleLeadScenes = sceneData.map((scene) => ({
+  ...scene,
+  examples: scene.examples.map((example, index) => ({
+    ...example,
+    image: referenceImages[scene.id]?.[index] || example.image,
+    embedUrl: videoUrls[scene.id]?.[index] || example.embedUrl,
+  })),
+}));
+---
+
+<Layout
+  metadata={{
+    title: 'Female Lead — Cinematic Character Consistency',
+    description:
+      'Explore cinematic AI video prompts, realistic facial performances, natural skin textures and character consistency through four practical examples.',
+    openGraph: {
+      type: 'article',
+      images: [{ url: heroImage }],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page female-lead-page">
+    <PageHero
+      title="Female Lead"
+      kicker="Cinematic Workflow · Video Prompt Library"
+      description="Explore realistic facial performances, emotional storytelling and visual consistency across four different cinematic scenes."
+      image={heroImage}
+    />
+
+    <div class="wrap journal-reading-grid">
+      <!-- ARTICLE INDEX -->
+
+      <aside class="journal-aside">
+        <nav class="journal-toc" aria-label="Article contents">
+          <ol>
+            {
+              femaleLeadScenes.map((scene) => (
+                <li>
+                  <a href={`#${scene.id}`}>{scene.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          {
+            femaleLeadScenes.map((scene, sceneIndex) => (
+              <section id={scene.id} class="express-section">
+                <div class="article-section-heading">
+                  <div class="shot-section-label">Cinematic Example {String(sceneIndex + 1).padStart(2, '0')}</div>
+
+                  {sceneIndex === 0 && <ArticleShare title="Female Lead — Cinematic Character Consistency" />}
+                </div>
+
+                <h2>{scene.title}</h2>
+
+                <p>{scene.description}</p>
+
+                <div class="express-source-box">
+                  <h4>Generation Settings</h4>
+
+                  {scene.imageModel && (
+                    <p>
+                      <strong>Image model:</strong> {scene.imageModel}
+                    </p>
+                  )}
+
+                  <p>
+                    <strong>Resolution:</strong> 1080p · <strong>Ratio:</strong> 16:9 · <strong>Duration:</strong>{' '}
+                    {scene.duration} seconds
+                  </p>
+                </div>
+
+                {scene.id === 'railway-station' && (
+                  <p>
+                    The modified reference sheet removes facial details from the full-body views while retaining the
+                    detailed facial close-up. Compare the three results to explore the influence of reference sheet
+                    design and video model selection.
+                  </p>
+                )}
+
+                {scene.examples.map((example) => (
+                  <div class="cinematic-video-example">
+                    <h3>{example.model}</h3>
+
+                    <div class="professional-profile-grid cinematic-result-pair">
+                      <figure class="express-reference-result">
+                        <img
+                          src={`${femaleLeadImagePath}/${example.image}`}
+                          alt={`${scene.title} — ${example.reference}`}
+                          width="1280"
+                          height="720"
+                          loading="lazy"
+                        />
+
+                        <figcaption>{example.reference}</figcaption>
+                      </figure>
+
+                      <figure class="express-reference-result">
+                        {example.embedUrl ? (
+                          <div class="journal-video">
+                            <iframe
+                              src={example.embedUrl}
+                              title={`${scene.title} — ${example.model} — ${example.reference}`}
+                              loading="lazy"
+                              allow="fullscreen; picture-in-picture"
+                              allowfullscreen
+                            />
+                          </div>
+                        ) : (
+                          <div class="journal-video cinematic-video-placeholder">Video coming soon</div>
+                        )}
+
+                        <figcaption>{example.model} · 1080p</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                ))}
+
+                <div class="express-compact-prompt">
+                  <PromptBox title={`${scene.title} — Video Prompt`} prompt={scene.prompt} />
+                </div>
+              </section>
+            ))
+          }
+        </div>
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <!-- CONTINUE LEARNING -->
+
+        <section class="express-section express-next-section">
+          <h2>Explore More Cinematic Prompts</h2>
+
+          <p>Discover more character designs, cinematic scenes and ready-to-use video prompts.</p>
+
+          <a class="btn" href={`${workflowUrl}#reference-sheet-examples`}> Back to the Cinematic Prompt Library → </a>
+        </section>
+
+        <a class="journal-back" href={workflowUrl}> ← Back to the Cinematic Workflow </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cinematic-result-pair .journal-video {
+    margin: 0;
+  }
+
+  .cinematic-video-example {
+    margin: 24px 0;
+  }
+
+  .cinematic-video-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
