@@ -87,7 +87,8 @@ import Layout from '~/layouts/PageLayout.astro';
                 </div>
                 <div class="home-guide-content">
                   <span class="category">
-                    {guide.type === 'free' ? 'Free' : 'Premium'} · PDF · {guide.pages} pages
+                    {guide.type === 'free' ? 'Free' : 'Premium'} ·{' '}
+                    {guide.onlineUrl ? 'Online guide' : `PDF · ${guide.pages} pages`}
                   </span>
                   <h3>
                     {guide.title} — {guide.workflow}
