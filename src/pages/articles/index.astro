@@ -8,6 +8,20 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
   (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
 );
 const categories = [...new Set(articles.map((a) => a.data.category))].sort();
+const editorialLabels: Record<string, { meta: string; action: string }> = {
+  'camera-shot-sizes': {
+    meta: '9 lessons',
+    action: 'Explore lessons',
+  },
+  'character-consistency': {
+    meta: 'Workflow collection',
+    action: 'Explore workflows',
+  },
+  'ai-social-media-photos': {
+    meta: 'Practical guide',
+    action: 'Read guide',
+  },
+};
 ---
 
 <Layout
@@ -49,6 +63,15 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
           const shareUrl = encodeURIComponent(articleUrl);
           const shareTitle = encodeURIComponent(article.data.title);
 
+          const wordCount = (article.body || '').trim().split(/\s+/).filter(Boolean).length;
+
+          const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+
+          const editorial = editorialLabels[article.id] ?? {
+            meta: `${readingTime} min read`,
+            action: 'Read article',
+          };
+
           return (
             <article
               class="journal-card"
@@ -82,9 +105,7 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
                 <p>{article.data.description}</p>
 
                 <div class="journal-card-meta">
-                  <div class="journal-reading-time">
-                    {Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200))} min read
-                  </div>
+                  <div class="journal-reading-time">{editorial.meta}</div>
 
                   {/* SHARE BUTTON */}
 
@@ -152,8 +173,12 @@ const categories = [...new Set(articles.map((a) => a.data.category))].sort();
 
                   {/* ARTICLE LINK */}
 
-                  <a class="journal-card-link" href={articlePath} aria-label={`Read article: ${article.data.title}`}>
-                    Read article →
+                  <a
+                    class="journal-card-link"
+                    href={articlePath}
+                    aria-label={`${editorial.action}: ${article.data.title}`}
+                  >
+                    {editorial.action} →
                   </a>
                 </div>
               </div>
