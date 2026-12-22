@@ -5,7 +5,7 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 _Last updated_: October 1, 2026
 
-These Terms of Use ("Terms") govern your access to and use of **www.pyrosaicreative.com**, including its account features, downloadable resources, guides, tutorials, and related services.
+These Terms of Use ("Terms") govern your access to and use of **pyrosaicreative.com**, including its account features, downloadable resources, guides, tutorials, and related services.
 
 PYROS AI Creative is a creative brand operated by an independent freelancer based in Dubai, United Arab Emirates.
 
