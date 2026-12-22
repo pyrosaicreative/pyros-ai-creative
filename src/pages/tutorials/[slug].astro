@@ -152,7 +152,8 @@ const videoSchema = {
                     data-guide-access
                     data-guide-id={guide.id}
                     data-shop-url={guide.shopUrl}
-                    aria-label={`Get ${guide.title}`}
+                    data-online-url={guide.onlineUrl}
+                    aria-label={`${guide.onlineUrl ? 'Read' : 'Get'} ${guide.title}`}
                     class="group relative block w-[175px]
                            shrink-0 overflow-hidden rounded-xl
                            shadow-xl shadow-black/40
@@ -186,7 +187,7 @@ const videoSchema = {
                                group-hover:translate-y-0
                                group-hover:opacity-100"
                       >
-                        GET GUIDE
+                        {guide.onlineUrl ? 'READ GUIDE' : 'GET GUIDE'}
                       </span>
                     </div>
                   </button>
@@ -219,22 +220,26 @@ const videoSchema = {
                                font-semibold uppercase
                                tracking-wider text-white/50"
                       >
-                        PDF
+                        {guide.onlineUrl ? 'ONLINE GUIDE' : 'PDF'}
                       </span>
 
-                      <span
-                        class="rounded-full border border-white/10
-                               px-3 py-1.5 text-[10px]
-                               font-semibold uppercase
-                               tracking-wider text-white/50"
-                      >
-                        {guide.pages} PAGES
-                      </span>
+                      {!guide.onlineUrl && (
+                        <span
+                          class="rounded-full border border-white/10
+                                 px-3 py-1.5 text-[10px]
+                                 font-semibold uppercase
+                                 tracking-wider text-white/50"
+                        >
+                          {guide.pages} PAGES
+                        </span>
+                      )}
                     </div>
 
                     {/* FREE NOTE */}
 
-                    <p class="mt-4 text-[11px] font-medium text-white/40">Free · No card required</p>
+                    <p class="mt-4 text-[11px] font-medium text-white/40">
+                      {guide.onlineUrl ? 'Free · No account required' : 'Free · No card required'}
+                    </p>
 
                     {/* GUIDE BUTTON */}
 
@@ -243,6 +248,7 @@ const videoSchema = {
                       data-guide-access
                       data-guide-id={guide.id}
                       data-shop-url={guide.shopUrl}
+                      data-online-url={guide.onlineUrl}
                       class="mt-5 inline-flex w-fit
                              items-center rounded-full
                              bg-[#8F6B3B]
@@ -251,7 +257,7 @@ const videoSchema = {
                              transition duration-300
                              hover:bg-[#9A7A49]"
                     >
-                      Get Free Guide
+                      {guide.onlineUrl ? 'Read Free Guide' : 'Get Free Guide'}
                       <span class="ml-2 text-white/60">→</span>
                     </button>
                   </div>
@@ -390,10 +396,16 @@ const videoSchema = {
 
     guideButtons.forEach((button) => {
       button.addEventListener('click', async () => {
+        const onlineUrl = button.dataset.onlineUrl;
         const shopUrl = button.dataset.shopUrl;
 
+        if (onlineUrl) {
+          window.location.href = onlineUrl;
+          return;
+        }
+
         if (!shopUrl) {
-          console.error('Fourthwall guide URL is missing.');
+          console.error('Guide URL is missing.');
           return;
         }
 
