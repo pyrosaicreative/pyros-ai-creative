@@ -34,25 +34,21 @@ export default defineConfig({
     preact(),
 
     sitemap({
-  filter: (page) => {
-    const pathname = new URL(page).pathname.replace(/\/+$/, '');
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/+$/, '');
 
-    const excludedPaths = [
-      '/account',
-      '/auth/callback',
-      '/dashboard',
-      '/newsletter-check-email',
-      '/newsletter-confirmed',
-      '/pyros-connect',
-    ];
+        const excludedPaths = [
+          '/account',
+          '/auth/callback',
+          '/dashboard',
+          '/newsletter-check-email',
+          '/newsletter-confirmed',
+          '/pyros-connect',
+        ];
 
-    return !excludedPaths.some(
-      (path) =>
-        pathname === path ||
-        pathname.startsWith(`${path}/`)
-    );
-  },
-}),
+        return !excludedPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+      },
+    }),
 
     mdx(),
 

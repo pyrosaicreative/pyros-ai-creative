@@ -1,4 +1,3 @@
-
 ---
 import { tutorials as sourceTutorials } from '~/data/tutorials';
 import Layout from '~/layouts/PageLayout.astro';
@@ -10,11 +9,7 @@ const tutorials = sourceTutorials
     title: t.title,
     image: t.thumbnail,
     slug: t.slug,
-    category: t.category === 'AI Characters'
-      ? 'characters'
-      : /music|higgsfield/.test(t.slug)
-        ? 'sound'
-        : 'filmmaking',
+    category: t.category === 'AI Characters' ? 'characters' : /music|higgsfield/.test(t.slug) ? 'sound' : 'filmmaking',
     label: t.category,
     meta: 'Practical tutorial',
   }));
@@ -28,10 +23,7 @@ const tutorials = sourceTutorials
   }}
 >
   <div class="design-content">
-    <section
-      class="page-intro page-hero"
-      style="--page-art:url(/redesign/tutorials-hero.png)"
-    >
+    <section class="page-intro page-hero" style="--page-art:url(/redesign/tutorials-hero.png)">
       <div class="wrap">
         <div class="breadcrumb">
           <a data-astro-reload href="/">Home</a> / Tutorials
@@ -44,8 +36,7 @@ const tutorials = sourceTutorials
         <h1>Tutorials</h1>
 
         <p>
-          Find a practical answer for your next creative challenge.
-          Browse character, filmmaking and sound workflows.
+          Find a practical answer for your next creative challenge. Browse character, filmmaking and sound workflows.
         </p>
       </div>
     </section>
@@ -53,54 +44,17 @@ const tutorials = sourceTutorials
     <section class="catalog" data-tutorial-catalog>
       <div class="wrap">
         <div class="toolbar">
-          <div
-            class="filters"
-            role="group"
-            aria-label="Filter tutorials"
-          >
-            <button
-              type="button"
-              class="filter active"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              All tutorials
-            </button>
+          <div class="filters" role="group" aria-label="Filter tutorials">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true"> All tutorials </button>
 
-            <button
-              type="button"
-              class="filter"
-              data-filter="characters"
-              aria-pressed="false"
-            >
-              AI Characters
-            </button>
+            <button type="button" class="filter" data-filter="characters" aria-pressed="false"> AI Characters </button>
 
-            <button
-              type="button"
-              class="filter"
-              data-filter="filmmaking"
-              aria-pressed="false"
-            >
-              AI Filmmaking
-            </button>
+            <button type="button" class="filter" data-filter="filmmaking" aria-pressed="false"> AI Filmmaking </button>
 
-            <button
-              type="button"
-              class="filter"
-              data-filter="sound"
-              aria-pressed="false"
-            >
-              Sound &amp; voice
-            </button>
+            <button type="button" class="filter" data-filter="sound" aria-pressed="false"> Sound &amp; voice </button>
           </div>
 
-          <input
-            class="search"
-            type="search"
-            aria-label="Search tutorials"
-            placeholder="Search tutorials…"
-          />
+          <input class="search" type="search" aria-label="Search tutorials" placeholder="Search tutorials…" />
         </div>
 
         <div class="pyros-grid" id="cards">
@@ -115,12 +69,10 @@ const tutorials = sourceTutorials
                 data-search={`${t.title} ${t.label}`.toLowerCase()}
               >
                 <div class="thumb">
-                  <img
-                    src={t.image}
-                    alt={t.title}
-                    loading="lazy"
-                  />
-                  <span class="play" aria-hidden="true">▶</span>
+                  <img src={t.image} alt={t.title} loading="lazy" />
+                  <span class="play" aria-hidden="true">
+                    ▶
+                  </span>
                 </div>
 
                 <div class="category">{t.label}</div>
@@ -133,9 +85,7 @@ const tutorials = sourceTutorials
           }
         </div>
 
-        <p class="empty hidden" role="status">
-          No tutorials match your search. Try another topic.
-        </p>
+        <p class="empty hidden" role="status">No tutorials match your search. Try another topic.</p>
       </div>
     </section>
   </div>
@@ -143,9 +93,7 @@ const tutorials = sourceTutorials
 
 <script>
   function initTutorials() {
-    const root = document.querySelector<HTMLElement>(
-      '[data-tutorial-catalog]'
-    );
+    const root = document.querySelector<HTMLElement>('[data-tutorial-catalog]');
 
     if (!root || root.dataset.ready) return;
 
@@ -153,13 +101,9 @@ const tutorials = sourceTutorials
 
     const search = root.querySelector<HTMLInputElement>('.search');
 
-    const buttons = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('[data-filter]')
-    );
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
 
-    const cards = Array.from(
-      root.querySelectorAll<HTMLElement>('[data-tutorial-card]')
-    );
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-tutorial-card]'));
 
     const empty = root.querySelector<HTMLElement>('.empty');
 
@@ -171,11 +115,9 @@ const tutorials = sourceTutorials
       let visibleCount = 0;
 
       cards.forEach((card) => {
-        const matchesCategory =
-          filter === 'all' || card.dataset.category === filter;
+        const matchesCategory = filter === 'all' || card.dataset.category === filter;
 
-        const matchesSearch =
-          (card.dataset.search || '').includes(term);
+        const matchesSearch = (card.dataset.search || '').includes(term);
 
         const visible = matchesCategory && matchesSearch;
 

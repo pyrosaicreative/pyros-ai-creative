@@ -3,9 +3,9 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: October 14, 2026
+_Last updated_: December 22, 2026
 
-This Privacy Policy explains how **PYROS AI Creative** collects, uses, stores, and protects information when you visit or use **www.pyrosaicreative.com** and related services.
+This Privacy Policy explains how **PYROS AI Creative** collects, uses, stores, and protects information when you visit or use **pyrosaicreative.com** and related services.
 
 PYROS AI Creative is a creative brand operated by an independent freelancer based in Dubai, United Arab Emirates.
 
@@ -107,6 +107,11 @@ PYROS AI Creative does not intentionally send names, email addresses, passwords,
 
 Google processes Analytics data according to its own privacy policies and data processing terms.
 
+For more information about how Google processes personal information when you use websites and applications that integrate its services, please visit:
+
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
+
 ## 6. Cookies and Similar Technologies
 
 The Website may use cookies, local storage, and similar technologies.
@@ -130,6 +135,24 @@ These technologies may be necessary for the Website to function correctly.
 Analytics technologies help understand how visitors use the Website and which content performs well.
 
 Where consent is required, analytics cookies will not be used until the appropriate consent has been provided.
+
+### Advertising Technologies
+
+The Website may display advertisements through third-party advertising providers or monetized video players.
+
+Advertising technologies may include cookies, pixels, web beacons, local storage, IP addresses, device identifiers, and similar technologies.
+
+These technologies may be used to deliver advertisements, measure advertising performance, limit the frequency of advertisements, detect invalid traffic, and personalize advertising where permitted.
+
+Where required by applicable law, non-essential advertising technologies require your consent.
+
+### Embedded Content Technologies
+
+The Website contains embedded video content provided by third-party platforms, including Rumble.
+
+These platforms may use cookies and similar technologies to provide video playback, remember preferences, measure engagement, deliver advertisements, and maintain the security and performance of their services.
+
+The technologies used may depend on the provider, your location, your privacy preferences, and the configuration of the embedded content.
 
 ### Cookie Preferences
 
@@ -156,6 +179,9 @@ Information collected through the Website may be used to:
 - Diagnose technical problems
 - Maintain appropriate business and security records
 - Comply with applicable legal obligations
+- Provide embedded video content and related playback functionality
+- Deliver and measure advertising where advertising services are enabled
+- Record and respect applicable privacy and consent preferences
 
 Your account email address is not intended to be used as a Google Analytics identifier.
 
@@ -196,13 +222,73 @@ Fourthwall's own privacy policy and terms apply to information processed through
 
 PYROS AI Creative may receive information from Fourthwall relating to shop activity, including order, transaction, sales, or analytics information necessary to operate and understand the business.
 
-## 10. YouTube and Third-Party Content
+### 10. Embedded Video Content and Advertising
 
-The Website may contain links to YouTube videos or other third-party platforms.
+### YouTube
 
-Where YouTube videos or other third-party content are embedded directly into the Website, those providers may receive technical information when the content is loaded and may use cookies or similar technologies according to their own policies.
+The Website may contain links to YouTube videos or embedded content provided by YouTube, a service operated by Google.
 
-If you follow a link to YouTube or another external platform, your use of that platform is governed by the privacy policy and terms of that third party.
+When embedded content is loaded or played, YouTube may receive technical information such as your IP address, browser information, device information, and interactions with the video player.
+
+YouTube may use cookies and similar technologies for video playback, analytics, security, and advertising according to its own policies.
+
+For more information, please visit the [Google Privacy Policy](https://policies.google.com/privacy).
+
+### Rumble
+
+PYROS AI Creative uses Rumble to host and embed video content on the Website.
+
+When a Rumble video player is loaded or used, Rumble may receive information such as:
+
+- IP address
+- Browser and device information
+- Video playback and interaction data
+- Technical and diagnostic information
+- Cookie or device identifiers
+
+Rumble may use cookies, local storage, pixels, and similar technologies to provide video playback, measure engagement, maintain service functionality, and deliver or measure advertising.
+
+Embedded Rumble videos may contain advertisements depending on the video's monetization settings, advertising availability, geographic location, user preferences, and Rumble's applicable policies.
+
+PYROS AI Creative may receive revenue associated with monetized video content.
+
+For more information about Rumble's data processing and privacy practices, please visit the [Rumble Privacy Policy](https://rumble.com/s/privacy).
+
+### Google AdSense and Third-Party Advertising
+
+PYROS AI Creative may introduce Google AdSense, a third-party advertising service provided by Google, to support the operation and development of the Website.
+
+If Google AdSense is enabled, Google and other advertising providers may use cookies and similar technologies to deliver advertisements based on previous visits to this Website or other websites.
+
+Google's advertising technologies may allow Google and its advertising partners to deliver advertisements based on browsing activity across participating websites and services.
+
+Advertising providers may collect or process information such as:
+
+- IP addresses
+- Browser and device information
+- Cookie and device identifiers
+- Website visits and interactions
+- Advertising impressions and clicks
+- Advertising preferences and consent signals
+
+This information may be used for advertising delivery, personalization, measurement, frequency management, security, and invalid traffic prevention.
+
+Advertisements may be personalized or non-personalized depending on your preferences, geographic location, applicable legal requirements, and advertising service configuration.
+
+Non-personalized advertisements may still involve certain cookies or similar technologies for purposes such as advertising measurement, frequency management, and fraud prevention.
+
+Where required, consent will be obtained before using non-essential advertising technologies or processing personal information for advertising personalization.
+
+You can manage Google's personalized advertising preferences through [Google My Ad Center](https://myadcenter.google.com/).
+
+Additional information and advertising privacy choices are available at:
+
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
+- [Google Advertising Technologies](https://policies.google.com/technologies/ads)
+- [YourAdChoices](https://optout.aboutads.info/)
+
+If additional advertising partners are enabled, information about those providers and applicable privacy choices will be made available through the relevant privacy disclosures or consent management tools.
 
 ## 11. Third-Party Service Providers
 
@@ -226,6 +312,11 @@ Examples currently include or may include:
 - Google Analytics
 - Fourthwall
 - YouTube / Google
+- Rumble
+- Google AdSense, if enabled
+- Advertising and advertising technology partners, if enabled
+- Cloudflare
+- Meta / Instagram
 
 These providers may process information in different countries and according to their own privacy and data-processing terms.
 
@@ -300,6 +391,11 @@ These may include the right to:
 - Request correction of inaccurate information
 - Request deletion of personal information
 - Withdraw marketing consent
+- Withdraw consent for non-essential cookies and similar technologies
+- Manage analytics and advertising preferences
+- Opt out of personalized advertising where applicable
+- Request data portability where applicable
+- Lodge a complaint with a competent data protection authority
 - Unsubscribe from marketing communications
 - Object to or restrict certain processing
 - Request information about how your data is used
@@ -346,11 +442,15 @@ PYROS AI Creative does not control the privacy practices of those external servi
 
 You are encouraged to review the privacy policy of any third-party website or service you visit.
 
-## 19. Sale of Personal Information
+## 19. Sale and Sharing of Personal Information
 
-PYROS AI Creative does not sell personal information as part of its ordinary business operations.
+PYROS AI Creative does not sell personal information in exchange for monetary payment as part of its ordinary business operations.
 
-Information may be processed by service providers as described in this Privacy Policy to operate, secure, analyze, or provide the Website and related services.
+Information may be processed by third-party providers as described in this Privacy Policy to operate, secure, analyze, monetize, or provide the Website and related services.
+
+Certain disclosures of information to advertising providers may be considered a sale, sharing, or targeted advertising under applicable privacy laws, even when no direct monetary payment is made for the information itself.
+
+Where applicable, users may exercise their rights to opt out of such processing through the available privacy controls or by contacting PYROS AI Creative.
 
 ## 20. Business Changes
 
