@@ -70,6 +70,7 @@ const articlesCollection = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/data/articles' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     category: z.string(),
     publishDate: z.coerce.date(),

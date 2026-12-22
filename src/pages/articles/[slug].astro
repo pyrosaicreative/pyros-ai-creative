@@ -51,7 +51,7 @@ const date = new Intl.DateTimeFormat('en-US', {
 
 <Layout
   metadata={{
-    title: data.title,
+    title: data.seoTitle ?? data.title,
     description: data.description,
     openGraph: {
       type: 'article',
@@ -141,16 +141,16 @@ const date = new Intl.DateTimeFormat('en-US', {
               <h2>Related articles</h2>
 
               {related.map((a) => (
-  <a
-    href={
-      a.id === 'ai-social-media-photos'
-        ? '/articles/character-consistency/ai-social-media-photos'
-        : `/articles/${a.id}`
-    }
-  >
-    {a.data.title} →
-  </a>
-))}
+                <a
+                  href={
+                    a.id === 'ai-social-media-photos'
+                      ? '/articles/character-consistency/ai-social-media-photos'
+                      : `/articles/${a.id}`
+                  }
+                >
+                  {a.data.title} →
+                </a>
+              ))}
             </section>
           )
         }

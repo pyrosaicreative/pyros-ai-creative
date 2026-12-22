@@ -5,7 +5,14 @@ import { lessons } from '~/data/courseLessons';
 const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
 ---
 
-<Layout metadata={{ title: 'AI Filmmaking: How Cinema Communicates' }}>
+<Layout>
+  metadata={
+    {
+      title: 'AI Filmmaking: How Cinema Communicates',
+      description:
+        'Learn the fundamentals of cinematic language in this free AI filmmaking course covering film structure, camera shots, angles and visual storytelling.',
+    }
+  }
   <div class="design-content">
     <section class="course-heading">
       <div class="wrap">

@@ -1,5 +1,6 @@
 export interface Tutorial {
   title: string;
+  seoTitle?: string;
   slug: string;
   description: string;
 
@@ -29,6 +30,7 @@ export interface Tutorial {
 export const tutorials: Tutorial[] = [
   {
     title: 'ONE Prompt → Character Reference Sheet → Consistent AI Characters (Free Guide)',
+    seoTitle: 'AI Character Reference Sheets',
 
     slug: 'character-consistency-express-image-workflow',
 
@@ -76,6 +78,7 @@ export const tutorials: Tutorial[] = [
 
   {
     title: 'How to Make AI Videos with Consistent Characters in 2026 (Free Guide)',
+    seoTitle: 'AI Videos with Consistent Characters',
 
     slug: 'character-consistency-express-video-workflow',
 
@@ -123,6 +126,7 @@ export const tutorials: Tutorial[] = [
   },
   {
     title: 'Google Flow Storyboard Studio: From Idea to AI Short Film (Free Guide)',
+    seoTitle: 'Google Flow Storyboard Studio Tutorial',
 
     slug: 'google-flow-storyboard-studio',
 
@@ -176,6 +180,7 @@ export const tutorials: Tutorial[] = [
   },
   {
     title: 'I Found Google’s Secret AI Tool for Filmmakers (Free Guide)',
+    seoTitle: 'Google Flow Music for AI Filmmaking',
 
     slug: 'google-flow-music-ai-filmmaking',
 
@@ -232,6 +237,7 @@ export const tutorials: Tutorial[] = [
 
   {
     title: 'How I Turned a Horror Scene into an AI Commercial',
+    seoTitle: 'How to Create an AI Commercial',
     slug: 'halloween-ai-commercial',
     description:
       'Go behind the scenes of a cinematic Halloween AI commercial. Discover how I developed the story, created consistent characters and visual references, generated and extended scenes with Seedance 2.5, and completed the final edit.',
@@ -275,6 +281,7 @@ export const tutorials: Tutorial[] = [
 
   {
     title: 'How to Use Character & Voice References in Higgsfield API',
+    seoTitle: 'Higgsfield API: Image and Voice References',
     slug: 'higgsfield-api-references-to-video',
     description:
       'Learn how to use image and audio references in Higgsfield API even without an @ tagging menu. Follow a complete cinematic workflow using Seedance 2.5, from mapping character, environment, prop and voice references to generating and extending a scene.',
@@ -321,6 +328,7 @@ export const tutorials: Tutorial[] = [
 
   {
     title: 'The NEW Way to Create Consistent AI Characters (Realistic Skin & Outfits)',
+    seoTitle: 'Create Realistic, Consistent AI Characters',
 
     slug: 'character-consistency-cinematic-workflow',
 

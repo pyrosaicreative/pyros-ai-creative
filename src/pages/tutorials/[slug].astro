@@ -23,7 +23,7 @@ const guide = guides.find((item) => item.id === tutorial.guideId) ?? null;
 const relatedTutorials = tutorials.filter((item) => item.slug !== tutorial.slug && item.category === tutorial.category);
 
 const metadata = {
-  title: tutorial.title,
+  title: tutorial.seoTitle ?? tutorial.title,
   description: tutorial.description,
 };
 

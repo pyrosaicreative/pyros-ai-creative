@@ -1,5 +1,6 @@
 ---
 title: 'Terms of Use'
+description: 'Read the terms governing access to PYROS AI Creative, including user accounts, educational content, digital resources and website services.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

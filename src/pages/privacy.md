@@ -1,5 +1,6 @@
 ---
 title: 'Privacy Policy'
+description: 'Learn how PYROS AI Creative collects, uses and protects personal information, manages cookies and handles your privacy rights.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
