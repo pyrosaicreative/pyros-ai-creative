@@ -1,5 +1,8 @@
+
 ---
 import { tutorials as sourceTutorials } from '~/data/tutorials';
+import Layout from '~/layouts/PageLayout.astro';
+
 const tutorials = sourceTutorials
   .slice()
   .reverse()
@@ -7,71 +10,202 @@ const tutorials = sourceTutorials
     title: t.title,
     image: t.thumbnail,
     slug: t.slug,
-    category: t.category === 'AI Characters' ? 'characters' : /music|higgsfield/.test(t.slug) ? 'sound' : 'filmmaking',
+    category: t.category === 'AI Characters'
+      ? 'characters'
+      : /music|higgsfield/.test(t.slug)
+        ? 'sound'
+        : 'filmmaking',
     label: t.category,
     meta: 'Practical tutorial',
   }));
-import Layout from '~/layouts/PageLayout.astro';
 ---
 
-<Layout metadata={{ title: 'Tutorials' }}
-  ><div class="design-content">
-    <section class="page-intro page-hero" style="--page-art:url(/redesign/tutorials-hero.png)">
+<Layout
+  metadata={{
+    title: 'Tutorials',
+    description:
+      'Explore practical AI filmmaking tutorials, character consistency workflows, cinematic storytelling, sound design and AI creative techniques.',
+  }}
+>
+  <div class="design-content">
+    <section
+      class="page-intro page-hero"
+      style="--page-art:url(/redesign/tutorials-hero.png)"
+    >
       <div class="wrap">
-        <div class="breadcrumb"><a data-astro-reload href="/">Home</a> / Tutorials</div><div class="eyebrow">
+        <div class="breadcrumb">
+          <a data-astro-reload href="/">Home</a> / Tutorials
+        </div>
+
+        <div class="eyebrow">
           <span class="dot"></span>Explore a workflow
-        </div><h1>Tutorials</h1><p>
-          Find a practical answer for your next creative challenge. Browse character, filmmaking and sound workflows.
+        </div>
+
+        <h1>Tutorials</h1>
+
+        <p>
+          Find a practical answer for your next creative challenge.
+          Browse character, filmmaking and sound workflows.
         </p>
       </div>
-    </section><section class="catalog">
+    </section>
+
+    <section class="catalog" data-tutorial-catalog>
       <div class="wrap">
         <div class="toolbar">
-          <div class="filters" role="group" aria-label="Filter tutorials">
-            <button class="filter active" data-filter="all" aria-pressed="true">All tutorials</button><button
+          <div
+            class="filters"
+            role="group"
+            aria-label="Filter tutorials"
+          >
+            <button
+              type="button"
+              class="filter active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All tutorials
+            </button>
+
+            <button
+              type="button"
               class="filter"
               data-filter="characters"
-              aria-pressed="false">AI Characters</button
-            ><button class="filter" data-filter="filmmaking" aria-pressed="false">AI Filmmaking</button><button
+              aria-pressed="false"
+            >
+              AI Characters
+            </button>
+
+            <button
+              type="button"
+              class="filter"
+              data-filter="filmmaking"
+              aria-pressed="false"
+            >
+              AI Filmmaking
+            </button>
+
+            <button
+              type="button"
               class="filter"
               data-filter="sound"
-              aria-pressed="false">Sound & voice</button
+              aria-pressed="false"
             >
-          </div><input class="search" type="search" aria-label="Search tutorials" placeholder="Search tutorials…" />
-        </div><div class="pyros-grid" id="cards"></div><p class="empty hidden" role="status">
+              Sound &amp; voice
+            </button>
+          </div>
+
+          <input
+            class="search"
+            type="search"
+            aria-label="Search tutorials"
+            placeholder="Search tutorials…"
+          />
+        </div>
+
+        <div class="pyros-grid" id="cards">
+          {
+            tutorials.map((t) => (
+              <a
+                data-astro-reload
+                class="card"
+                href={`/tutorials/${t.slug}`}
+                data-tutorial-card
+                data-category={t.category}
+                data-search={`${t.title} ${t.label}`.toLowerCase()}
+              >
+                <div class="thumb">
+                  <img
+                    src={t.image}
+                    alt={t.title}
+                    loading="lazy"
+                  />
+                  <span class="play" aria-hidden="true">▶</span>
+                </div>
+
+                <div class="category">{t.label}</div>
+
+                <h3>{t.title}</h3>
+
+                <div class="meta">{t.meta} &nbsp; ↗</div>
+              </a>
+            ))
+          }
+        </div>
+
+        <p class="empty hidden" role="status">
           No tutorials match your search. Try another topic.
         </p>
       </div>
     </section>
-  </div></Layout
->
-<script is:inline define:vars={{ tutorials }}>
-  let filter = 'all';
-  const search = document.querySelector('.search');
-  function render() {
-    const list = tutorials.filter(
-      (t) =>
-        (filter === 'all' || t.category === filter) &&
-        (t.title + ' ' + t.label).toLowerCase().includes(search.value.toLowerCase())
+  </div>
+</Layout>
+
+<script>
+  function initTutorials() {
+    const root = document.querySelector<HTMLElement>(
+      '[data-tutorial-catalog]'
     );
-    document.querySelector('#cards').innerHTML = list
-      .map(
-        (t) =>
-          `<a data-astro-reload class="card" href="/tutorials/${t.slug}"><div class="thumb"><img src="${t.image}" alt="${t.title}" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><div class="category">${t.label}</div><h3>${t.title}</h3><div class="meta">${t.meta} &nbsp; ↗</div></a>`
-      )
-      .join('');
-    document.querySelector('.empty').classList.toggle('hidden', list.length > 0);
-  }
-  document.querySelectorAll('.filter').forEach((b) =>
-    b.addEventListener('click', () => {
-      filter = b.dataset.filter;
-      document.querySelectorAll('.filter').forEach((x) => {
-        x.classList.toggle('active', x === b);
-        x.setAttribute('aria-pressed', x === b);
+
+    if (!root || root.dataset.ready) return;
+
+    root.dataset.ready = 'true';
+
+    const search = root.querySelector<HTMLInputElement>('.search');
+
+    const buttons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-filter]')
+    );
+
+    const cards = Array.from(
+      root.querySelectorAll<HTMLElement>('[data-tutorial-card]')
+    );
+
+    const empty = root.querySelector<HTMLElement>('.empty');
+
+    let filter = 'all';
+
+    function render() {
+      const term = search?.value.trim().toLowerCase() || '';
+
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesCategory =
+          filter === 'all' || card.dataset.category === filter;
+
+        const matchesSearch =
+          (card.dataset.search || '').includes(term);
+
+        const visible = matchesCategory && matchesSearch;
+
+        card.classList.toggle('hidden', !visible);
+
+        if (visible) visibleCount++;
       });
-      render();
-    })
-  );
-  search.addEventListener('input', render);
-  render();
+
+      empty?.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter || 'all';
+
+        buttons.forEach((b) => {
+          b.classList.toggle('active', b === button);
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+
+        render();
+      });
+    });
+
+    search?.addEventListener('input', render);
+
+    render();
+  }
+
+  initTutorials();
+
+  document.addEventListener('astro:page-load', initTutorials);
 </script>
