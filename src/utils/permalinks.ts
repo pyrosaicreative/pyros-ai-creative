@@ -28,14 +28,21 @@ export const TAG_BASE = cleanSlug(APP_BLOG?.tag?.pathname) || 'tag';
 export const POST_PERMALINK_PATTERN = trimSlash(APP_BLOG?.post?.permalink || `${BLOG_BASE}/%slug%`);
 
 /** */
-export const getCanonical = (path = ''): string | URL => {
-  const url = String(new URL(path, SITE.site));
-  if (SITE.trailingSlash == false && path && url.endsWith('/')) {
-    return url.slice(0, -1);
-  } else if (SITE.trailingSlash == true && path && !url.endsWith('/')) {
-    return url + '/';
+export const getCanonical = (path = ''): string => {
+  const url = new URL(path, SITE.site);
+
+  url.pathname = url.pathname.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+
+  if (SITE.trailingSlash) {
+    url.pathname = url.pathname.replace(/\/+$/, '') + '/';
+  } else {
+    url.pathname = url.pathname.replace(/\/+$/, '') || '/';
   }
-  return url;
+
+  url.search = '';
+  url.hash = '';
+
+  return url.toString();
 };
 
 /** */
