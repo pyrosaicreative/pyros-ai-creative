@@ -33,7 +33,26 @@ export default defineConfig({
   integrations: [
     preact(),
 
-    sitemap(),
+    sitemap({
+  filter: (page) => {
+    const pathname = new URL(page).pathname.replace(/\/+$/, '');
+
+    const excludedPaths = [
+      '/account',
+      '/auth/callback',
+      '/dashboard',
+      '/newsletter-check-email',
+      '/newsletter-confirmed',
+      '/pyros-connect',
+    ];
+
+    return !excludedPaths.some(
+      (path) =>
+        pathname === path ||
+        pathname.startsWith(`${path}/`)
+    );
+  },
+}),
 
     mdx(),
 

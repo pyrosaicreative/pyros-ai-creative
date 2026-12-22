@@ -32,7 +32,7 @@ const id = crypto.randomUUID().replace(/-/g, '');
     class="max-h-[7.5rem] overflow-y-auto overflow-x-auto p-3 text-[12px] leading-5 font-mono text-gray-300 whitespace-pre-wrap"><code>{prompt}</code></pre>
 </div>
 
-<script define:vars={{ id }}>
+<script is:inline define:vars={{ id }}>
   const button = document.getElementById(`copy-${id}`);
   const prompt = document.getElementById(id);
 

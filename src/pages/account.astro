@@ -3,7 +3,15 @@ import Layout from '~/layouts/PageLayout.astro';
 import AuthForm from '../components/Pyros/AuthForm.tsx';
 ---
 
-<Layout>
+<Layout
+  metadata={{
+    title: 'Account',
+    robots: {
+      index: false,
+      follow: true,
+    },
+  }}
+>
   <section class="account-content flex justify-center bg-[#090909] px-4 py-8 sm:px-6 sm:py-10">
     <AuthForm client:load />
   </section>

@@ -103,7 +103,7 @@ const { guide } = Astro.props;
 
       if (fullHeight > maxHeight + 1) {
         description.style.display = '-webkit-box';
-        description.style.webkitBoxOrient = 'vertical';
+        description.style.setProperty('-webkit-box-orient', 'vertical');
         description.style.webkitLineClamp = '3';
         description.style.overflow = 'hidden';
 
@@ -114,7 +114,7 @@ const { guide } = Astro.props;
 
           if (expanded) {
             description.style.display = '-webkit-box';
-            description.style.webkitBoxOrient = 'vertical';
+            description.style.setProperty('-webkit-box-orient', 'vertical');
             description.style.webkitLineClamp = '3';
             description.style.overflow = 'hidden';
 
