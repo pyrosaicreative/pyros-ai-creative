@@ -1,0 +1,116 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/location-consistency.css';
+
+const title = 'Location Consistency in AI Filmmaking';
+const description = 'Learn how to maintain consistent indoor and outdoor environments across AI-generated cinematic shots.';
+// Replace this shared hero with the dedicated location consistency artwork when ready.
+const heroImage = '/redesign/tutorials-hero.png';
+const baseUrl = '/articles/location-consistency';
+// Set the YouTube video ID once the tutorial is published.
+const videoId: string = '';
+
+const workflows = [
+  {
+    name: 'Outdoor Location Consistency',
+    slug: 'outdoor-workflow',
+    theme: 'outdoor',
+    description:
+      'Plan outdoor environments, character paths and spatial landmarks. Create a master location image and a four-view reference sheet for consistent cinematic perspectives.',
+    ready: false,
+  },
+  {
+    name: 'Indoor Location Consistency',
+    slug: 'indoor-workflow',
+    theme: 'indoor',
+    description:
+      'Plan room layouts and character blocking, establish the interior, and create a four-view reference sheet that preserves architecture, furniture and exterior views.',
+    ready: false,
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: { type: 'article', images: [{ url: heroImage }] },
+  }}
+>
+  <div class="shot-sizes-page location-consistency-page">
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <div class="wrap" data-ad-slot="article-before" hidden></div>
+
+    <section class="wrap location-introduction" aria-labelledby="location-intro-title">
+      <div class="article-section-heading">
+        <h2 id="location-intro-title">Keep the Same Location Across Every Shot</h2>
+        <ArticleShare title={title} />
+      </div>
+      <p class="shot-section-description">
+        A consistent location is more than a repeated background. Preserve the layout, recognizable details, and spatial
+        relationships of an environment as characters move and the camera changes position. Start with spatial planning,
+        establish the location visually, and build reference sheets tailored to your scene.
+      </p>
+
+      <section class="location-tutorial" aria-labelledby="location-video-title">
+        <h2 id="location-video-title">Video Tutorial</h2>
+        <div class="journal-video">
+          {
+            videoId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title="Location Consistency in AI Filmmaking: Video Tutorial"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              />
+            ) : (
+              <div class="location-video-placeholder">Video tutorial coming soon.</div>
+            )
+          }
+        </div>
+        {
+          videoId && (
+            <a class="shot-text-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">
+              Watch on YouTube →
+            </a>
+          )
+        }
+      </section>
+    </section>
+
+    <section class="wrap location-workflows" aria-labelledby="location-workflows-title">
+      <h2 id="location-workflows-title">Location Reference Sheet Workflows</h2>
+      <div class="shot-card-grid location-workflow-grid">
+        {
+          workflows.map((workflow) => (
+            <article class:list={['shot-card', 'location-workflow-card', `location-workflow-${workflow.theme}`]}>
+              <div class="shot-card-body">
+                <h3>{workflow.name}</h3>
+                <p>{workflow.description}</p>
+                {workflow.ready ? (
+                  <a class="shot-card-link" href={`${baseUrl}/${workflow.slug}`}>
+                    Explore Workflow &amp; Prompts →
+                  </a>
+                ) : (
+                  <span class="location-workflow-status">Workflow &amp; prompts coming soon</span>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="wrap" data-ad-slot="article-after" hidden></div>
+  </div>
+</Layout>
