@@ -1,0 +1,236 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/express-workflow.css';
+import '~/assets/styles/location-consistency.css';
+
+import { outdoorSpatialPlanningPrompt, outdoorEstablishmentPrompt, outdoorReferenceSheetPrompt } from '~/data/outdoorLocationWorkflow';
+
+const title = 'Outdoor Location Consistency';
+const description = 'Plan outdoor environments, establish their visual identity and create a four-view location reference sheet for consistent AI filmmaking.';
+const heroImage = '/redesign/tutorials-hero.png';
+const baseUrl = '/articles/location-consistency';
+const sections = [
+  { id: 'plan-your-setting', title: '01 — Plan Your Setting' },
+  { id: 'establish-your-location', title: '02 — Establish Your Location' },
+  { id: 'location-reference-sheet', title: '03 — Build Your Location Reference Sheet' },
+  { id: 'using-your-location-reference-sheet', title: 'Using Your Location Reference Sheet' },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: { type: 'article', images: [{ url: heroImage }] },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page location-consistency-page">
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <div class="wrap journal-reading-grid">
+      <aside class="journal-aside">
+        <nav class="journal-toc" aria-label="Article contents">
+          <h2>In this article</h2>
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <section class="express-section" aria-label="Introduction">
+            <div class="article-section-heading">
+              <a class="shot-text-link" href={baseUrl}>← Location Consistency</a>
+              <ArticleShare title={title} />
+            </div>
+            <p>
+              Outdoor scenes can vary greatly in complexity depending on the environmental elements involved.
+              Relatively uniform environments, such as a desert or a forest, are often easier to keep consistent.
+              However, characters may also move through cities and physically interact with their surroundings, such
+              as crossing a street, sitting on a bench, or climbing over a wall. The environment itself may change,
+              for example after an explosion. In these cases, update the location reference sheet to reflect the changes
+              and maintain continuity.
+            </p>
+            <p>
+              This workflow helps you establish the geographical structure and visual identity of an outdoor location
+              before generating your cinematic shots.
+            </p>
+          </section>
+
+          <section id="plan-your-setting" class="express-section">
+            <h2>01 — Plan Your Setting</h2>
+            <p>
+              Before generating your location, it is important to determine how the environment needs to be organized
+              to support character actions, movement paths, and physical interactions.
+            </p>
+            <p>The first prompt analyzes your scene and generates a proposed spatial layout.</p>
+
+            <h3>1. Copy the Prompt</h3>
+            <p>
+              Copy the prompt below and paste it into Claude. You can also use ChatGPT, but in my tests, Claude gave
+              better results for spatial planning, even using its free version.
+            </p>
+
+            <h3>2. Customize the Variable Fields</h3>
+            <p>
+              Paste your scene into the <strong>SCENE</strong> field, preferably using the
+              <a href={`${baseUrl}#location-before-start-title`}>recommended scene format</a>.
+            </p>
+            <p>
+              If you already have an idea of the spatial layout, or if your location is adjacent to a previously
+              established environment, include a simple continuity sketch. You can draw it roughly using Paint,
+              Photopea, Photoshop, or similar tools. If you use ChatGPT, you can also select Sketch from the plus menu
+              when available.
+            </p>
+            <p>
+              If you do not have a continuity sketch, remove the <strong>CONTINUITY SKETCH</strong> section from the
+              prompt.
+            </p>
+
+            <div class="express-compact-prompt">
+              <PromptBox title="Outdoor Spatial Planning Prompt" prompt={outdoorSpatialPlanningPrompt} />
+            </div>
+
+            <h3>3. Generate Your Spatial Diagrams</h3>
+            <p>The prompt will analyze your scene and determine:</p>
+            <ul>
+              <li>Environmental layout and natural or architectural elements.</li>
+              <li>Environmental interaction points and scene props.</li>
+              <li>Character positions, orientations, and movement paths.</li>
+              <li>The required blocking setups.</li>
+            </ul>
+            <p>
+              Depending on the complexity of your scene, the AI may generate multiple spatial diagrams. Review them
+              carefully and make sure the environment supports all required actions and that the spatial relationships
+              are coherent.
+            </p>
+          </section>
+
+          <section id="establish-your-location" class="express-section">
+            <h2>02 — Establish Your Location</h2>
+            <p>
+              Once the spatial layout has been established, download the diagram. The next step is to transform it into
+              a photorealistic cinematic environment.
+            </p>
+
+            <h3>1. Prepare Your References</h3>
+            <p>Upload the spatial diagram generated in the previous step as <strong>@image1</strong>.</p>
+            <p>
+              If you have an existing visual reference from the same geographical environment, you can optionally
+              upload it as <strong>@image2</strong> to maintain environmental and aesthetic continuity. Remove the
+              corresponding line from the prompt if you do not have an additional reference.
+            </p>
+            <p>
+              The spatial diagram determines how the environment is organized, while the additional visual reference
+              helps establish how it looks.
+            </p>
+
+            <h3>2. Copy the Prompt and Customize the Visual Direction</h3>
+            <p>
+              Copy the prompt below into Claude or ChatGPT. In the <strong>VISUAL DIRECTION</strong> field, paste
+              the <strong>LOCATION</strong>, <strong>ENVIRONMENT</strong>, <strong>LIGHTING</strong>, and
+              <strong>MOOD</strong> sections of your scene.
+            </p>
+            <p>
+              Claude will generate the final image generation prompt, which you can copy and paste into your preferred
+              AI image generator alongside your reference images. ChatGPT, on the other hand, will generate the image
+              directly.
+            </p>
+            <p>
+              I recommend Nano Banana 3 for this workflow. Seedream and Muse Image are also valid alternatives for
+              realistic images. Personally, I find GPT Image's current level of photorealism less satisfying for this
+              type of result.
+            </p>
+
+            <div class="express-compact-prompt">
+              <PromptBox title="Outdoor Location Establishment Prompt" prompt={outdoorEstablishmentPrompt} />
+            </div>
+
+            <h3>3. Generate Your Master Location Reference</h3>
+            <p>
+              The goal is to create a wide establishing image that reveals as much of the scene-relevant environment as
+              possible while preserving the spatial relationships defined in the diagram.
+            </p>
+            <p>Check that the generated image matches your spatial diagram before continuing.</p>
+          </section>
+
+          <section id="location-reference-sheet" class="express-section">
+            <h2>03 — Build Your Location Reference Sheet</h2>
+            <p>
+              A single establishing image provides a visual foundation for your location, but it may not reveal the
+              environmental backgrounds required for every shot in your scene.
+            </p>
+            <p>The next step is to generate additional perspectives based on the established character blocking.</p>
+
+            <h3>1. Prepare Your References</h3>
+            <p>
+              Upload the original spatial diagram as <strong>@image1</strong> and your master location reference as
+              <strong>@image2</strong>.
+            </p>
+
+            <h3>2. Copy the Prompt</h3>
+            <p>Copy the prompt below and paste your scene into the <strong>SCENE</strong> field.</p>
+
+            {
+              outdoorReferenceSheetPrompt ? (
+                <div class="express-compact-prompt">
+                  <PromptBox title="Outdoor Location Reference Sheet Prompt" prompt={outdoorReferenceSheetPrompt} />
+                </div>
+              ) : (
+                <p>Outdoor Location Reference Sheet Prompt — coming soon.</p>
+              )
+            }
+
+            <h3>3. Generate Your Location Reference Sheet</h3>
+            <p>
+              The objective is to create four complementary perspectives of the same location, selected according to
+              the spatial and narrative requirements of your scene.
+            </p>
+            <p>
+              These perspectives may include character points of view, reverse angles, lateral views, and environmental
+              backgrounds required for dialogue or character movement.
+            </p>
+            <p>
+              Rather than generating arbitrary views of the environment, this prompt prioritizes perspectives that will
+              be useful when creating your cinematic shots.
+            </p>
+            <p>
+              Review the resulting reference sheet and verify that recognizable landmarks, terrain, structures,
+              lighting, and spatial relationships remain consistent across the different views.
+            </p>
+          </section>
+
+          <section id="using-your-location-reference-sheet" class="express-section">
+            <h2>Using Your Location Reference Sheet</h2>
+            <p>
+              When generating your cinematic shots, use the location reference sheet alongside your
+              <a href="/articles/character-consistency">character references</a>.
+            </p>
+            <p>The final level of consistency also depends on the AI video model you use.</p>
+            <!-- Add tutorial results and video generation examples once they are ready. -->
+          </section>
+        </div>
+
+        <div data-ad-slot="article-after" hidden></div>
+        <a class="journal-back" href={baseUrl}>← Back to All Location Consistency Workflows</a>
+      </div>
+    </div>
+  </div>
+</Layout>
