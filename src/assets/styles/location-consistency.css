@@ -1,0 +1,134 @@
+/* =========================================
+   PYROS AI CREATIVE — LOCATION CONSISTENCY
+   ========================================= */
+
+.pyros-site .location-introduction {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.pyros-site .location-introduction .article-section-heading h2 {
+  margin-bottom: 16px;
+}
+
+.pyros-site .location-tutorial {
+  max-width: 860px;
+  margin: 32px auto 0;
+}
+
+.pyros-site .location-tutorial h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0 0 16px;
+}
+
+.pyros-site .location-tutorial .journal-video {
+  margin: 0;
+  border: 1px solid var(--line);
+}
+
+.pyros-site .location-video-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pyros-site .location-workflows {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  padding-bottom: 64px;
+}
+
+.pyros-site .location-workflow-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pyros-site .location-workflow-card {
+  position: relative;
+  border: 1px solid var(--workflow-accent);
+  border-top-width: 3px;
+  background: var(--panel);
+}
+
+.pyros-site .location-workflow-outdoor {
+  --workflow-accent: #65b880;
+}
+
+.pyros-site .location-workflow-indoor {
+  --workflow-accent: #e9a160;
+}
+
+.pyros-site .location-workflow-card .shot-card-body {
+  padding: 26px;
+  gap: 12px;
+}
+
+.pyros-site .location-workflow-card h3 {
+  color: var(--workflow-accent);
+  font-size: clamp(26px, 3vw, 32px);
+}
+
+.pyros-site .location-workflow-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+.pyros-site .location-workflow-card:not(:has(a)):hover {
+  transform: none;
+  border-color: var(--workflow-accent);
+}
+
+.pyros-site .location-workflow-card:has(a):hover {
+  border-color: var(--workflow-accent);
+}
+
+.pyros-site .location-workflow-card .shot-card-link {
+  color: var(--workflow-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pyros-site .location-workflow-card .shot-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.pyros-site .location-workflow-card:has(a:focus-visible) {
+  outline: 2px solid var(--workflow-accent);
+  outline-offset: 3px;
+}
+
+.pyros-site .location-workflow-status {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: auto;
+}
+
+@media (max-width: 650px) {
+  .pyros-site .location-introduction,
+  .pyros-site .location-workflows {
+    padding-top: 24px;
+    padding-bottom: 30px;
+  }
+
+  .pyros-site .location-tutorial {
+    margin-top: 26px;
+  }
+
+  .pyros-site .location-workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pyros-site .location-workflow-card .shot-card-body {
+    padding: 20px;
+  }
+}
