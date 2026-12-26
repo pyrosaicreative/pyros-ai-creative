@@ -132,3 +132,89 @@
     padding: 20px;
   }
 }
+
+/* Shared screenplay preparation guide */
+.pyros-site .location-before-start {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  padding-bottom: 64px;
+}
+.pyros-site .location-before-start p {
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.pyros-site .location-scene-definition,
+.pyros-site .location-scene-tip,
+.pyros-site .location-scene-template {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.pyros-site .location-scene-definition h3,
+.pyros-site .location-scene-tip h3,
+.pyros-site .location-template-toolbar h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.pyros-site .location-scene-definition p,
+.pyros-site .location-scene-tip p {
+  margin-bottom: 0;
+}
+.pyros-site .location-format-title {
+  margin: 32px 0 16px;
+}
+.pyros-site .location-scene-tip {
+  border-left: 3px solid #e9a160;
+}
+.pyros-site .location-scene-tip h3 {
+  color: #e9a160;
+}
+.pyros-site .location-template-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.pyros-site .location-template-toolbar h3 {
+  margin: 0;
+}
+.pyros-site .location-template-content {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.pyros-site .location-template-content strong {
+  display: block;
+  color: inherit;
+  font-weight: 700;
+}
+.pyros-site .location-template-space {
+  height: 12px;
+}
+.pyros-site .location-copy-status {
+  display: block;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.pyros-site .location-copy-status:empty {
+  display: none;
+}
+@media (max-width: 650px) {
+  .pyros-site .location-before-start {
+    padding-top: 24px;
+    padding-bottom: 30px;
+  }
+  .pyros-site .location-scene-definition,
+  .pyros-site .location-scene-tip,
+  .pyros-site .location-scene-template {
+    padding: 18px;
+  }
+}
