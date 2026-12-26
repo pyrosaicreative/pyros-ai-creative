@@ -1,0 +1,164 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/express-workflow.css';
+import '~/assets/styles/location-consistency.css';
+
+import { indoorSpatialPlanningPrompt, indoorEstablishmentPrompt, indoorReferenceSheetPrompt } from '~/data/indoorLocationWorkflow';
+
+const title = 'Indoor Location Consistency';
+const description = 'Create consistent indoor environments for AI filmmaking using architectural planning, character blocking, and location reference sheets.';
+const heroImage = '/redesign/tutorials-hero.png';
+const baseUrl = '/articles/location-consistency';
+const sections = [
+  { id: 'plan-your-setting', title: '01 — Plan Your Setting' },
+  { id: 'establish-your-location', title: '02 — Establish Your Location' },
+  { id: 'location-reference-sheet', title: '03 — Build Your Location Reference Sheet' },
+  { id: 'using-your-location-reference-sheet', title: 'Using Your Location Reference Sheet' },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: { type: 'article', images: [{ url: heroImage }] },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page location-consistency-page">
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <div class="wrap journal-reading-grid">
+      <aside class="journal-aside">
+        <nav class="journal-toc" aria-label="Article contents">
+          <h2>In this article</h2>
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <section class="express-section" aria-label="Introduction">
+            <div class="article-section-heading">
+              <a class="shot-text-link" href={baseUrl}>← Location Consistency</a>
+              <ArticleShare title={title} />
+            </div>
+            <p>Indoor scenes present specific challenges when it comes to location consistency. Furniture, equipment, doors, windows, and architectural elements must maintain their positions as characters move and camera perspectives change.</p>
+            <p>Additional challenges arise when a location is connected to other rooms or when the exterior environment is visible through windows and glass doors.</p>
+            <p>This workflow helps you establish the spatial organization and visual identity of an indoor location before generating your cinematic shots.</p>
+          </section>
+
+          <section id="plan-your-setting" class="express-section">
+            <h2>01 — Plan Your Setting</h2>
+            <p>Before generating your location, it is important to determine how the interior needs to be organized to support character actions, movements, and physical interactions.</p>
+            <p>The first prompt analyzes your scene and generates a proposed spatial layout.</p>
+            <h3>1. Copy the Prompt</h3>
+            <p>Copy the prompt below and paste it into Claude. You can also use ChatGPT, but in my tests, Claude gave better results for spatial planning, even using its free version.</p>
+            <h3>2. Customize the Variable Fields</h3>
+            <p>Paste your scene into the <strong>SCENE</strong> field, preferably using the <a href={baseUrl + '#location-before-start-title'}>recommended scene format</a>.</p>
+            <p>If you already have an idea of the architectural layout, or if your location is connected to previously established rooms or environments, include a simple continuity sketch.</p>
+            <p>For example, if your scene takes place inside a kitchen connected to a living room and a corridor, your sketch can indicate the position of these adjacent spaces, helping the AI determine where doors, windows, and architectural openings should be placed.</p>
+            <p>You do not need to design the entire building. The purpose of the sketch is to communicate the architectural relationships that must remain consistent.</p>
+            <p>You can draw it roughly using Paint, Photopea, Photoshop, or similar tools. If you use ChatGPT, you can also select Sketch from the plus menu when available.</p>
+            <p>If you do not have a continuity sketch, remove the <strong>CONTINUITY SKETCH</strong> section from the prompt.</p>
+            <div class="express-compact-prompt"><PromptBox title="Indoor Spatial Planning Prompt" prompt={indoorSpatialPlanningPrompt} /></div>
+            <h3>3. Generate Your Spatial Diagrams</h3>
+            <p>The prompt will analyze your scene and determine:</p>
+            <ul>
+              <li>Architectural layout and structural elements.</li>
+              <li>Furniture, equipment, and fixed environmental elements.</li>
+              <li>Functional areas and circulation spaces.</li>
+              <li>Scene props.</li>
+              <li>Character positions, orientations, and movement paths.</li>
+              <li>The required blocking setups.</li>
+            </ul>
+            <p>Depending on the complexity of your scene, the AI may generate multiple spatial diagrams representing different blocking configurations.</p>
+            <p>Review the diagrams carefully. Make sure that furniture and equipment are positioned correctly, that characters have sufficient space to perform their actions, and that doors and windows are consistent with the surrounding architectural context.</p>
+          </section>
+          <section id="establish-your-location" class="express-section">
+            <h2>02 — Establish Your Location</h2>
+            <p>Once the spatial layout has been established, download the diagram. The next step is to transform it into a photorealistic cinematic environment.</p>
+            <h3>1. Prepare Your References</h3>
+            <p>Upload the spatial diagram generated in the previous step as <strong>@image1</strong>.</p>
+            <p>If you have already established another room within the same building, you can optionally upload it as <strong>@image2</strong> to maintain stylistic continuity.</p>
+            <p>This additional reference helps preserve architectural style, materials, color palette, furniture design, and decorative elements without copying the spatial layout of the other room.</p>
+            <h3>2. Copy the Prompt and Customize the Location Style</h3>
+            <p>Copy the prompt below into Claude or ChatGPT.</p>
+            <p>In the <strong>LOCATION STYLE</strong> field, describe the interior design, materials, atmosphere, and lighting conditions. You can use the <strong>LOCATION</strong>, <strong>ENVIRONMENT</strong>, <strong>LIGHTING</strong>, and <strong>MOOD</strong> sections of your scene as a starting point.</p>
+            <p>If you are using an additional interior design reference, include the corresponding instruction referring to <strong>@image2</strong>.</p>
+            <p>Claude will generate the final image generation prompt, which you can copy and paste into your preferred AI image generator alongside your reference images. ChatGPT, on the other hand, will generate the image directly.</p>
+            <p>I recommend Nano Banana 3 for this workflow. Seedream and Muse Image are also valid alternatives for realistic images. Personally, I find GPT Image's current level of photorealism less satisfying for this type of result.</p>
+            <div class="express-compact-prompt"><PromptBox title="Indoor Location Establishment Prompt" prompt={indoorEstablishmentPrompt} /></div>
+            <h3>3. Generate Your Master Location Reference</h3>
+            <p>The goal is to create a cinematic wide shot that reveals as much of the interior as possible, including at least two principal walls and the most relevant architectural and environmental elements.</p>
+            <p>This image will become the master visual reference for your location.</p>
+            <p>Check that the generated image matches your spatial diagram before continuing. Pay particular attention to the placement of furniture, equipment, doors, windows, and architectural openings.</p>
+          </section>
+          <section id="location-reference-sheet" class="express-section">
+            <h2>03 — Build Your Location Reference Sheet</h2>
+            <p>A single establishing image provides a visual foundation for your location, but it may not reveal the environmental backgrounds required for every shot in your scene.</p>
+            <p>The next step is to generate additional perspectives based on the narrative requirements of the scene and the established character blocking.</p>
+            <h3>1. Prepare Your References</h3>
+            <p>Upload the following reference images:</p>
+            <ul>
+              <li><strong>@image1:</strong> The original spatial diagram containing the architectural layout and character blocking.</li>
+              <li><strong>@image2:</strong> The master location reference generated in the previous step.</li>
+              <li><strong>@image3:</strong> An optional exterior continuity reference.</li>
+            </ul>
+            <p>The third reference is particularly useful when the exterior environment is visible through windows, glass doors, or other architectural openings.</p>
+            <p>For example, if you have already established the street outside a building, you can use that image to maintain consistency between your indoor and outdoor scenes.</p>
+            <p>The exterior should remain consistent with the position and orientation of each architectural opening and the corresponding camera perspective.</p>
+            <p>If you do not have an exterior continuity reference, the AI will attempt to maintain a logically consistent exterior environment across the four perspectives wherever visible.</p>
+            <h3>2. Copy the Prompt</h3>
+            <p>Copy the prompt below and paste your scene into the <strong>SCENE</strong> field.</p>
+            <p>Providing the scene again allows the AI to select environmental perspectives based not only on character positions and spatial relationships, but also on the actions, interactions, and narrative requirements of the scene.</p>
+            <div class="express-compact-prompt"><PromptBox title="Indoor Location Reference Sheet Prompt" prompt={indoorReferenceSheetPrompt} /></div>
+            <h3>3. Generate Your Location Reference Sheet</h3>
+            <p>The objective is to create four complementary perspectives of the same interior within a single 2×2 reference sheet.</p>
+            <p>These perspectives may include character points of view, reverse angles, lateral views, and environmental backgrounds required for dialogue or character movement.</p>
+            <p>Rather than generating arbitrary views of the room, this prompt prioritizes perspectives that will be useful when creating your cinematic shots.</p>
+            <p>Review the resulting reference sheet and verify that the following elements remain consistent across all four panels:</p>
+            <ul>
+              <li>Room geometry and architectural layout.</li>
+              <li>Furniture and equipment placement.</li>
+              <li>Doors, windows, and architectural openings.</li>
+              <li>Materials, textures, and lighting conditions.</li>
+              <li>Exterior environments visible through architectural openings.</li>
+            </ul>
+            <p>If you notice significant spatial inconsistencies, correct them before using the reference sheet for video generation.</p>
+          </section>
+
+          <section id="using-your-location-reference-sheet" class="express-section">
+            <h2>Using Your Location Reference Sheet</h2>
+            <p>
+              When generating your cinematic shots, use the location reference sheet alongside your
+              <a href="/articles/character-consistency">character references</a>.
+            </p>
+            <p>The final level of consistency also depends on the AI video model you use.</p>
+            <!-- Add tutorial results and video generation examples once they are ready. -->
+          </section>
+        </div>
+
+        <div data-ad-slot="article-after" hidden></div>
+        <a class="journal-back" href={baseUrl}>← Back to All Location Consistency Workflows</a>
+      </div>
+    </div>
+  </div>
+</Layout>
