@@ -17,6 +17,8 @@ const baseUrl = '/articles/location-consistency';
 // Set the YouTube video ID once the tutorial is published.
 const videoId: string = '';
 
+const sceneTemplate = "EXT. / INT. [LOCATION NAME] — [SPECIFIC AREA] — [TIME OF DAY]\n\n[Scene heading. Use EXT. for outdoor or INT. for indoor, then the place, the exact area, and the time: DAWN, DAY, DUSK, NIGHT.]\n\n## LOCATION:\n\n[Describe the physical space visible in the scene: architecture, materials, key elements and surroundings.]\n\n## CHARACTERS:\n\n- [Full name] — [Emotional state or immediate goal at the start of the scene.]\n- [Full name] — [Emotional state or immediate goal at the start of the scene.]\n\n## WARDROBE:\n\n[Character name] — [Outer layer, inner layer, trousers or skirt, footwear, accessories. Specify colors and materials.]\n\n[Character name] — [Same order as above, to keep descriptions consistent.]\n\n## HAIR / MAKEUP:\n\n[Hairstyle, head coverings, makeup, visible signs of fatigue, injury or weather. Mention any approved facial references to match.]\n\n## PROPS:\n\n- [Object used or visible in the scene, and who carries it.]\n- [Additional object, if needed.]\n\n## ENVIRONMENT:\n\n[Date or point in the story timeline, season, weather, ground conditions and background activity.]\n\n## LIGHTING:\n\n[Light source, color temperature, intensity and direction.]\n\n## MOOD:\n\n[The emotional tone of the scene in one sentence, including any shift it sets up.]\n\n## CONTINUITY:\n\n- [What happened immediately before this scene.]\n- [Important events the audience may know about.]\n- [What each character does or does not know.]\n- [Details that must match previous or following scenes: clothing, objects, damage, weather.]\n\n## ACTION / DIALOGUE\n\n[Action line: describe only what can be seen or heard, in present tense.]\n\n[CHARACTER NAME IN CAPITALS]\n\n[Line of dialogue.]\n\n[Action line or reaction between lines.]\n\n[CHARACTER NAME IN CAPITALS]\n\n[Line of dialogue.]\n\n[Closing action: the final image or sound that ends the scene or leads into the next one.]";
+
 const workflows = [
   {
     name: 'Outdoor Location Consistency',
@@ -111,6 +113,66 @@ const workflows = [
       </div>
     </section>
 
+    <section class="wrap location-before-start" aria-labelledby="location-before-start-title">
+      <h2 id="location-before-start-title">Before You Start</h2>
+      <p>Before using either workflow, make sure you have a screenplay organized into individual scenes.</p>
+      <aside class="location-scene-definition">
+        <h3>What Is a Scene?</h3>
+        <p>A scene is a part of the story that takes place in one location during a continuous period of time. A change in location or a jump in time usually marks the beginning of a new scene.</p>
+      </aside>
+      <p>To better understand the differences between acts, sequences, scenes, and shots, read our guide:</p>
+      <a class="shot-text-link" href="/articles/understanding-shots-scenes-and-sequences">Understanding Shots, Scenes and Sequences →</a>
+      <h3 class="location-format-title">Recommended Scene Format</h3>
+      <p>For AI filmmaking, we recommend using a detailed scene format that combines narrative information with visual, environmental, and continuity requirements.</p>
+      <p>This gives the AI the context it needs to plan the location, establish character blocking, identify movement paths, and generate reference images tailored to your scene.</p>
+      <aside class="location-scene-tip">
+        <h3>Tip</h3>
+        <p>Paste your entire screenplay into ChatGPT, Claude, or your preferred LLM and ask it to rewrite each scene using the format below, while preserving the original story, actions, dialogue, and continuity.</p>
+      </aside>
+      <div class="location-scene-template" data-scene-template>
+        <div class="location-template-toolbar">
+          <h3>Scene Template</h3>
+          <button type="button" class="btn" data-copy-scene>Copy Template</button>
+        </div>
+        <div class="location-template-content">
+          {sceneTemplate.split('\n').map((line, index) => (
+            index === 0 || line.startsWith('## ') ? (
+              <strong>{line.replace(/^## /, '')}</strong>
+            ) : line ? (
+              <div>{line}</div>
+            ) : (
+              <div class="location-template-space" aria-hidden="true"></div>
+            )
+          ))}
+        </div>
+        <textarea hidden aria-hidden="true" data-scene-source>{sceneTemplate}</textarea>
+        <span class="location-copy-status" role="status" data-copy-status></span>
+      </div>
+      <p>Once your scene is ready, select the appropriate location consistency workflow based on whether it takes place indoors or outdoors.</p>
+    </section>
+
     <div class="wrap" data-ad-slot="article-after" hidden></div>
   </div>
 </Layout>
+
+<script>
+  function initSceneTemplate() {
+    const root = document.querySelector<HTMLElement>('[data-scene-template]');
+    if (!root || root.dataset.ready) return;
+    const button = root.querySelector<HTMLButtonElement>('[data-copy-scene]');
+    const source = root.querySelector<HTMLTextAreaElement>('[data-scene-source]');
+    const status = root.querySelector<HTMLElement>('[data-copy-status]');
+    if (!button || !source || !status) return;
+    root.dataset.ready = 'true';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.value);
+        status.textContent = 'Template copied!';
+      } catch {
+        status.textContent = 'Copy failed. Please select and copy the template manually.';
+      }
+    });
+  }
+  initSceneTemplate();
+  document.addEventListener('astro:page-load', initSceneTemplate);
+</script>
