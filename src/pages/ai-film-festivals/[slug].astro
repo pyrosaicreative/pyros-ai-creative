@@ -42,7 +42,6 @@ const facts = [
       {item.highlights?.length ? <><h2>Prizes</h2><div class="film-prize-grid">{item.highlights.map((point, index) => <div class="film-prize-item"><span class="film-prize-rank">{index === 0 ? "GRAND PRIX" : index === 1 ? "FINALISTS" : "HONORABLE MENTIONS"}</span><p>{point}</p></div>)}</div></> : null}
       {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
-      {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
       <h2>Official details & submissions</h2>
