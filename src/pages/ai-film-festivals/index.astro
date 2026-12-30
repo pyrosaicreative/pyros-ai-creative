@@ -1,0 +1,160 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import { liveOpportunities, isArchived, isOpenForEntries, closingSoon } from '~/data/film-opportunities';
+import type { Opportunity, OpportunityType } from '~/data/film-opportunities';
+import '~/assets/styles/film-festivals.css';
+
+const now = new Date();
+const active = liveOpportunities.filter((item) => !isArchived(item, now));
+const archived = liveOpportunities.filter((item) => isArchived(item, now));
+const groups: { type: OpportunityType; heading: string; description: string }[] = [
+  { type: 'contest', heading: 'Open Contests', description: 'Creative competitions accepting AI-made films.' },
+  { type: 'festival', heading: 'Film Festivals', description: 'Screenings, selections and cinema events for AI filmmakers.' },
+  { type: 'grant', heading: 'Grants', description: 'Funding opportunities for original creative projects.' },
+  { type: 'residency', heading: 'Residencies', description: 'Programs supporting filmmakers and moving-image artists.' },
+];
+const visibleGroups = groups
+  .map((group) => ({ ...group, items: active.filter((item) => item.type === group.type) }))
+  .filter((group) => group.items.length > 0);
+const closing = active.filter((item) => closingSoon(item, now));
+function prettyDate(iso?: string) {
+  if (!iso) return 'Dates to be confirmed';
+  return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+function status(item: Opportunity) {
+  if (item.cancelled) return 'Cancelled';
+  if (isArchived(item, now)) return 'Past edition';
+  if (closingSoon(item, now)) return 'Closing soon';
+  if (isOpenForEntries(item, now)) return 'Submissions open';
+  return 'Upcoming';
+}
+---
+
+<Layout metadata={{ title: 'AI Film Contests & Festivals', description: 'Discover independent AI film competitions, festival submissions and creative opportunities for AI filmmakers. Explore deadlines and official entry information.' }}>
+  <PageHero
+    title="AI Film Contests & Festivals"
+    kicker="Create. Submit. Get discovered."
+    description="Find opportunities to share your AI films with the world. Explore competitions, festival submissions and creative programs selected for filmmakers."
+    image="/redesign/tutorials-hero.png"
+  />
+  <div class="film-directory wrap" data-directory>
+    <div class="film-toolbar">
+      <div>
+        <span class="film-kicker">DISCOVER YOUR NEXT OPPORTUNITY</span>
+        <h2>Make your film. Find its stage.</h2>
+      </div>
+      <label class="film-search-wrap">
+        <span class="sr-only">Search opportunities</span>
+        <input type="search" class="film-search" placeholder="Search opportunities..." data-film-search />
+        <span aria-hidden="true">⌕</span>
+      </label>
+    </div>
+
+    {visibleGroups.length ? (
+      <>
+        {visibleGroups.map((group, index) => (
+          <>
+            <section class="film-shelf" data-film-shelf aria-label={group.heading}>
+              <div class="film-shelf-head">
+                <div>
+                  <span class="film-shelf-label">{String(index + 1).padStart(2, '0')} / OPPORTUNITIES</span>
+                  <h2>{group.heading}</h2>
+                  <p>{group.description}</p>
+                </div>
+                <div class="film-shelf-actions">
+                  <button type="button" class="film-carousel-arrow" data-slide="-1" aria-label={`Scroll ${group.heading} left`}>←</button>
+                  <button type="button" class="film-carousel-arrow" data-slide="1" aria-label={`Scroll ${group.heading} right`}>→</button>
+                </div>
+              </div>
+              <div class="film-track" data-film-track tabindex="0" aria-label={`${group.heading} carousel`}>
+                {group.items.map((item) => (
+                  <article class="film-card" data-film-card data-search={`${item.title} ${item.organizer} ${item.description} ${item.country || ''}`.toLowerCase()}>
+                    <a class="film-cover" href={`/ai-film-festivals/${item.slug}`} aria-label={`View ${item.title}`}>
+                      {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" width="640" height="360" /> : <div class="film-cover-placeholder"><span>INDEPENDENT LISTING · {item.organizer}</span><strong>{item.title.replace(/ Contest \d{4}$/, '')}</strong></div>}
+                      <span class:list={['film-status', { 'film-urgent': closingSoon(item, now) }]}>{status(item)}</span>
+                    </a>
+                    <div class="film-card-copy">
+                      <div class="film-card-type">{item.type} {item.country ? `· ${item.country}` : ''}</div>
+                      <h3><a href={`/ai-film-festivals/${item.slug}`}>{item.title}</a></h3>
+                      <p>{item.submissionDeadline ? `Submission deadline: ${prettyDate(item.submissionDeadline)}` : item.eventStart ? `Event: ${prettyDate(item.eventStart)}` : 'Dates to be confirmed'}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+            {index === 0 && <div class="film-ad-mount" data-future-ad-slot="between-shelves" hidden aria-hidden="true"></div>}
+          </>
+        ))}
+        {closing.length > 0 && (
+          <section class="film-shelf" data-film-shelf aria-label="Closing soon">
+            <div class="film-shelf-head"><div><span class="film-shelf-label">DEADLINES</span><h2>Closing Soon</h2><p>Don't miss these upcoming submission deadlines.</p></div><div class="film-shelf-actions"><button type="button" class="film-carousel-arrow" data-slide="-1" aria-label="Scroll left">←</button><button type="button" class="film-carousel-arrow" data-slide="1" aria-label="Scroll right">→</button></div></div>
+            <div class="film-track" data-film-track tabindex="0" aria-label="Closing soon carousel">
+              {closing.map((item) => (
+                <article class="film-card" data-film-card data-search={`${item.title} ${item.organizer} ${item.description}`.toLowerCase()}>
+                  <a class="film-cover" href={`/ai-film-festivals/${item.slug}`}>
+                    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" /> : <div class="film-cover-placeholder"><span>INDEPENDENT LISTING · {item.organizer}</span><strong>{item.title.replace(/ Contest \d{4}$/, '')}</strong></div>}
+                    <span class="film-status film-urgent">Closing soon</span>
+                  </a>
+                  <div class="film-card-copy"><div class="film-card-type">{item.type}</div><h3><a href={`/ai-film-festivals/${item.slug}`}>{item.title}</a></h3><p>Deadline: {prettyDate(item.submissionDeadline)}</p></div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        <p class="film-no-results" data-no-results hidden>No opportunities match your search.</p>
+      </>
+    ) : (
+      <div class="film-empty">
+        <div class="film-empty-symbol" aria-hidden="true">✦</div>
+        <span class="film-kicker">NEW DIRECTORY</span>
+        <h2>New opportunities are coming.</h2>
+        <p>We're preparing a curated directory of AI film competitions and festivals. Verified listings will appear here as soon as they're published.</p>
+      </div>
+    )}
+    {archived.length > 0 && (
+      <div class="film-archive">
+        <div><span class="film-kicker">PREVIOUS EDITIONS</span><h2>Past Events Archive</h2><p>Explore previous competitions and festival editions.</p></div>
+        <a href="/ai-film-festivals/archive">Explore archive <span aria-hidden="true">→</span></a>
+      </div>
+    )}
+    <div class="film-disclaimer">PYROS AI Creative is an independent editorial directory. Events are organized by third parties. Always verify dates, eligibility, fees and rules on the organizer's official website.</div>
+  </div>
+</Layout>
+
+<script>
+  function initFilmDirectory() {
+    const root = document.querySelector<HTMLElement>('[data-directory]');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+    root.querySelectorAll<HTMLElement>('[data-film-shelf]').forEach((shelf) => {
+      const track = shelf.querySelector<HTMLElement>('[data-film-track]');
+      shelf.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!track) return;
+          const direction = Number(button.dataset.slide) || 1;
+          const card = track.querySelector<HTMLElement>('[data-film-card]');
+          track.scrollBy({ left: direction * ((card?.offsetWidth || 330) + 22), behavior: 'smooth' });
+        });
+      });
+    });
+    const input = root.querySelector<HTMLInputElement>('[data-film-search]');
+    input?.addEventListener('input', () => {
+      const value = input.value.trim().toLowerCase();
+      let matches = 0;
+      root.querySelectorAll<HTMLElement>('[data-film-shelf]').forEach((shelf) => {
+        let visible = 0;
+        shelf.querySelectorAll<HTMLElement>('[data-film-card]').forEach((card) => {
+          const show = (card.dataset.search || '').includes(value);
+          card.hidden = !show;
+          if (show) { visible++; matches++; }
+        });
+        shelf.hidden = visible === 0;
+      });
+      const empty = root.querySelector<HTMLElement>('[data-no-results]');
+      if (empty) empty.hidden = matches > 0;
+    });
+  }
+  initFilmDirectory();
+  document.addEventListener('astro:page-load', initFilmDirectory);
+</script>
