@@ -50,14 +50,14 @@ export const filmOpportunities: Opportunity[] = [
     submissionDeadline: '2027-01-06',
     submissionDeadlineTime: '22:00 UTC',
     resultDate: '2027-01-16',
-    entryFee: 'Free to enter; generation credits and production costs may apply.',
-    prizes: '$50,000 cash for one Grand Prix winner; 3 finalists receive 300,000 Higgsfield Credits each; 12 honorable mentions receive 50,000 Credits each.',
+    entryFee: 'Free to enter. A paid Higgsfield subscription is NOT required. Free or paid accounts are eligible; film generation uses Higgsfield Credits at standard rates.',
+    prizes: '$50,000 cash Grand Prix; 3 × 300,000 Credits for Finalists; 12 × 50,000 Credits for Honorable Mentions.',
     eligibility: 'Individuals aged 18+ and of legal majority; solo creators or teams of up to 4, subject to country restrictions.',
     aiRules: 'A 5–15 minute Arena Zero story, 16:9 or 21:9. Substantially all generated visuals must be produced in the Higgsfield Contest Project. AI-generated music, voices and dialogue are required.',
     highlights: [
-      'Grand Prix: $50,000 cash awarded to one winning film, plus a Road to Originals opportunity under a separate agreement.',
-      'Three finalists receive 300,000 Higgsfield Credits each; 12 honorable mentions receive 50,000 each.',
-      'The shortlist is due by January 13, 2027; potential winners are announced by January 16, 2027.'
+      'Grand Prix — 1 winner: $50,000 cash, plus Road to Originals under a separate agreement.',
+      'Finalist Prizes — 3 winners: 300,000 Higgsfield Credits each.',
+      'Honorable Mentions — 12 winners: 50,000 Higgsfield Credits each.'
     ],
     keyRequirements: [
       'Create an original 5–15 minute episode using the Arena Zero characters and world.',
@@ -66,7 +66,7 @@ export const filmOpportunities: Opportunity[] = [
       'Include the official Higgsfield watermark, packshot and platform-specific disclosure required by the rules.'
     ],
     importantNotes: [
-      'Submission opens December 30, 2026 at 22:00 UTC. No paid subscription is required, but production may consume credits or involve other costs.',
+      'Submission opens December 30, 2026 at 22:00 UTC. A free Higgsfield account is sufficient to enter; generating the film requires platform credits, and production may incur costs. Create in Public projects may receive discretionary credit Grants (not guaranteed).',
       'Upon submission, the Contest Project becomes public, including prompts, generation history and project assets.',
       'Participants retain their entry but grant Higgsfield a perpetual license; commercial exploitation and reuse of Arena Zero material are restricted. Read Section 10 before entering.',
       'Dates, prize verification and eligibility are governed by Higgsfield’s official rules, which may be updated.'
