@@ -14,7 +14,11 @@ export async function getStaticPaths() {
     await getCollection(
       'articles',
       ({ data, id }) =>
-        !data.draft && id !== 'camera-shot-sizes' && id !== 'character-consistency' && id !== 'ai-social-media-photos'
+        !data.draft &&
+        id !== 'camera-shot-sizes' &&
+        id !== 'character-consistency' &&
+        id !== 'ai-social-media-photos' &&
+        id !== 'location-consistency'
     )
   ).map((article) => ({
     params: { slug: article.id },

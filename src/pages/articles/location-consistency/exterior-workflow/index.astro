@@ -1,0 +1,571 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/express-workflow.css';
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+
+import {
+  ExteriorSpatialPlanningPrompt,
+  ExteriorEstablishmentPrompt,
+  ExteriorReferenceSheetPrompt,
+  ExteriorVideoPrompt,
+} from '~/data/exteriorLocationWorkflow';
+
+const title = 'Exterior Location Consistency';
+
+const description =
+  'Plan Exterior environments, establish their visual identity and create a four-view location reference sheet for consistent AI filmmaking.';
+
+const imagePath = '/images/articles/location-consistency';
+const heroImage = `${imagePath}/hero-exterior-workflow.png`;
+const baseUrl = '/articles/location-consistency';
+const sections = [
+  {
+    id: 'plan-your-setting',
+    title: 'Plan Your Setting',
+  },
+  {
+    id: 'establish-your-location',
+    title: 'Establish Your Location',
+  },
+  {
+    id: 'location-reference-sheet',
+    title: 'Build Your Location Reference Sheet',
+  },
+  {
+    id: 'using-your-location-reference-sheet',
+    title: 'Using Your Location Reference Sheet',
+  },
+];
+
+const ExteriorVideoEmbedUrl = 'https://rumble.com/embed/v7iglf2/?pub=4qf7fe';
+
+const ExteriorVideoReferences = [
+  {
+    image: 'exterior-character-reference.jpg',
+    caption: '@Image1 — Character Reference Sheet',
+    alt: 'Daniel cinematic character reference sheet wearing a bicycle helmet',
+  },
+  {
+    image: 'exterior-bicycle-reference.jpg',
+    caption: '@Image2 — Bicycle Prop Reference Sheet',
+    alt: 'Vintage dark green bicycle prop reference sheet',
+  },
+  {
+    image: 'exterior-master-reference.jpg',
+    caption: '@Image3 — Master Location Reference',
+    alt: 'Mediterranean village square master location reference',
+  },
+  {
+    image: 'exterior-reference-sheet.jpg',
+    caption: '@Image4 — 2×2 Location Reference Sheet',
+    alt: 'Four complementary perspectives of the Mediterranean village square',
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: {
+      type: 'article',
+      images: [{ url: heroImage }],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page">
+    <!-- HERO -->
+
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <!-- ARTICLE READING GRID -->
+
+    <div class="wrap journal-reading-grid">
+      <!-- TABLE OF CONTENTS -->
+
+      <aside class="journal-aside">
+        <div class="journal-toc" role="navigation" aria-label="Article contents">
+          <h2>In this article</h2>
+
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <!-- INTRODUCTION -->
+
+          <section class="express-section">
+            <div class="article-section-heading">
+              <div class="shot-section-label">Step-by-Step Workflow</div>
+
+              <ArticleShare title={title} />
+            </div>
+
+            <p>
+              Exterior scenes can vary greatly in complexity depending on the environmental elements involved.
+              Relatively uniform environments, such as a desert or a forest, are often easier to keep consistent.
+              However, characters may also move through cities and physically interact with their surroundings, such as
+              crossing a street, sitting on a bench, or climbing over a wall. The environment itself may change, for
+              example after an explosion. In these cases, update the location reference sheet to reflect the changes and
+              maintain continuity.
+            </p>
+
+            <p>
+              This workflow helps you establish the geographical structure and visual identity of an Exterior location
+              before generating your cinematic shots.
+            </p>
+            <div class="express-tutorial">
+              <div class="express-tutorial-info">
+                <h3>Watch the Video Tutorial</h3>
+
+                <p>
+                  Watch the complete Location Consistency Workflow in action and discover how to plan, create, and
+                  maintain consistent Interior and Exterior environments across cinematic AI-generated scenes.
+                </p>
+
+                <p class="express-tutorial-note">Published December 30, 2026.</p>
+              </div>
+
+              <div class="journal-video">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/kKsJ4J4AKrc"
+                  title="Location Consistency Workflow"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <!-- WORKFLOW STEPS -->
+
+            <div class="express-steps">
+              <!-- STEP 01 -->
+
+              <div class="express-step" id="plan-your-setting">
+                <span class="express-step-number">01</span>
+
+                <div class="express-step-content">
+                  <h3>Plan Your Setting</h3>
+
+                  <p>
+                    Before generating your location, it is important to determine how the environment needs to be
+                    organized to support character actions, movement paths, and physical interactions.
+                  </p>
+
+                  <p>The first prompt analyzes your scene and generates a proposed spatial layout.</p>
+
+                  <h4>1. Copy the Prompt</h4>
+
+                  <p>
+                    Copy the prompt below and paste it into Claude. You can also use ChatGPT, but in my tests, Claude
+                    gave better results for spatial planning, even using its free version.
+                  </p>
+
+                  <h4>2. Customize the Variable Fields</h4>
+
+                  <p>
+                    Paste your scene into the <strong>SCENE</strong>
+                    field, preferably using the
+                    <a href={`${baseUrl}#before-you-start`} style="color: var(--gold-hover, #c6a16a);">
+                      recommended scene format
+                    </a>.
+                  </p>
+
+                  <p>
+                    If you already have an idea of the spatial layout, or if your location is adjacent to a previously
+                    established environment, include a simple continuity sketch. You can draw it roughly using Paint,
+                    Photopea, Photoshop, or similar tools. If you use ChatGPT, you can also select Sketch from the plus
+                    menu when available.
+                  </p>
+
+                  <p>
+                    If you do not have a continuity sketch, remove the <strong>CONTINUITY SKETCH</strong> section from the
+                    prompt.
+                  </p>
+
+                  <div class="express-compact-prompt">
+                    <PromptBox title="Exterior Spatial Planning Prompt" prompt={ExteriorSpatialPlanningPrompt} />
+                  </div>
+
+                  <h4>3. Generate Your Spatial Diagrams</h4>
+
+                  <p>The prompt will analyze your scene and determine:</p>
+
+                  <ul>
+                    <li>Environmental layout and natural or architectural elements.</li>
+
+                    <li>Environmental interaction points and scene props.</li>
+
+                    <li>Character positions, orientations, and movement paths.</li>
+
+                    <li>The required blocking setups.</li>
+                  </ul>
+
+                  <p>
+                    Depending on the complexity of your scene, the AI may generate multiple spatial diagrams. Review
+                    them carefully and make sure the environment supports all required actions and that the spatial
+                    relationships are coherent.
+                  </p>
+
+                  <!-- SPATIAL DIAGRAM EXAMPLE -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/exterior-spatial-diagram.png`}
+                      alt="Exterior spatial planning diagram showing the environment layout and character blocking"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Exterior spatial layout and character blocking.</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- STEP 02 -->
+
+              <div class="express-step" id="establish-your-location">
+                <span class="express-step-number">02</span>
+
+                <div class="express-step-content">
+                  <h3>Establish Your Location</h3>
+
+                  <p>
+                    Once the spatial layout has been established, download the diagram. The next step is to transform it
+                    into a photorealistic cinematic environment.
+                  </p>
+
+                  <h4>1. Prepare Your References</h4>
+
+                  <p>
+                    Upload the spatial diagram generated in the previous step as <strong>@image1</strong>.
+                  </p>
+
+                  <p>
+                    If you have an existing visual reference from the same geographical environment, you can optionally
+                    upload it as <strong>@image2</strong>
+                    to maintain environmental and aesthetic continuity. Remove the corresponding line from the prompt if you
+                    do not have an additional reference.
+                  </p>
+
+                  <p>
+                    The spatial diagram determines how the environment is organized, while the additional visual
+                    reference helps establish how it looks.
+                  </p>
+
+                  <h4>2. Copy the Prompt and Customize the Visual Direction</h4>
+
+                  <p>
+                    Copy the prompt below into Claude or ChatGPT. In the <strong>VISUAL DIRECTION</strong> field, paste the
+                    <strong>LOCATION</strong>,
+                    <strong>ENVIRONMENT</strong>,
+                    <strong>LIGHTING</strong>, and
+                    <strong>MOOD</strong> sections of your scene.
+                  </p>
+
+                  <p>
+                    Claude will generate the final image generation prompt, which you can copy and paste into your
+                    preferred AI image generator alongside your reference images. ChatGPT, on the other hand, will
+                    generate the image directly.
+                  </p>
+
+                  <p>
+                    I recommend Nano Banana 3 for this workflow. Seedream and Muse Image are also valid alternatives for
+                    realistic images. Personally, I find GPT Image's current level of photorealism less satisfying for
+                    this type of result.
+                  </p>
+
+                  <div class="express-compact-prompt">
+                    <PromptBox title="Exterior Location Establishment Prompt" prompt={ExteriorEstablishmentPrompt} />
+                  </div>
+
+                  <h4>3. Generate Your Master Location Reference</h4>
+
+                  <p>
+                    The goal is to create a wide establishing image that reveals as much of the scene-relevant
+                    environment as possible while preserving the spatial relationships defined in the diagram.
+                  </p>
+
+                  <p>Check that the generated image matches your spatial diagram before continuing.</p>
+
+                  <!-- MASTER LOCATION REFERENCE -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/exterior-master-reference.jpg`}
+                      alt="Photorealistic Exterior master location reference generated from the spatial planning diagram"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Master Exterior location reference.</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- STEP 03 -->
+
+              <div class="express-step" id="location-reference-sheet">
+                <span class="express-step-number">03</span>
+
+                <div class="express-step-content">
+                  <h3>Build Your Location Reference Sheet</h3>
+
+                  <p>
+                    A single establishing image provides a visual foundation for your location, but it may not reveal
+                    the environmental backgrounds required for every shot in your scene.
+                  </p>
+
+                  <p>
+                    The next step is to generate additional perspectives based on the established character blocking.
+                  </p>
+
+                  <h4>1. Prepare Your References</h4>
+
+                  <p>
+                    Upload the original spatial diagram as
+                    <strong>@image1</strong> and your master location reference as <strong>@image2</strong>.
+                  </p>
+
+                  <h4>2. Copy the Prompt</h4>
+
+                  <p>
+                    Copy the prompt below and paste your scene into the <strong>SCENE</strong> field.
+                  </p>
+
+                  {
+                    ExteriorReferenceSheetPrompt ? (
+                      <div class="express-compact-prompt">
+                        <PromptBox
+                          title="Exterior Location Reference Sheet Prompt"
+                          prompt={ExteriorReferenceSheetPrompt}
+                        />
+                      </div>
+                    ) : (
+                      <p>Exterior Location Reference Sheet Prompt — coming soon.</p>
+                    )
+                  }
+
+                  <h4>3. Generate Your Location Reference Sheet</h4>
+
+                  <p>
+                    The objective is to create four complementary perspectives of the same location, selected according
+                    to the spatial and narrative requirements of your scene.
+                  </p>
+
+                  <p>
+                    These perspectives may include character points of view, reverse angles, lateral views, and
+                    environmental backgrounds required for dialogue or character movement.
+                  </p>
+
+                  <p>
+                    Rather than generating arbitrary views of the environment, this prompt prioritizes perspectives that
+                    will be useful when creating your cinematic shots.
+                  </p>
+
+                  <p>
+                    Review the resulting reference sheet and verify that recognizable landmarks, terrain, structures,
+                    lighting, and spatial relationships remain consistent across the different views.
+                  </p>
+                  <p
+                    style="
+    border-left: 3px solid var(--red, #b83b3b);
+    padding-left: 16px;
+    margin: 24px 0;
+  "
+                  >
+                    <strong style="color: var(--gold, #b08a57);">Tip:</strong>
+                    If your reference sheet is almost correct, enable Agent mode in Google Flow to refine individual panels
+                    with Nano Banana 3 instead of regenerating the entire sheet from scratch. Specify which panel needs adjusting,
+                    describe the exact changes required, and instruct the model to preserve the remaining panels and all other
+                    visual details.
+                  </p>
+
+                  <!-- LOCATION REFERENCE SHEET -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/exterior-reference-sheet.jpg`}
+                      alt="Four-view Exterior location reference sheet showing consistent environmental perspectives"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Exterior 2×2 Location Reference Sheet.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- USING YOUR LOCATION REFERENCE SHEET -->
+
+          <section id="using-your-location-reference-sheet" class="express-section">
+            <div class="express-step" style="padding: 0;">
+              <span aria-hidden="true"></span>
+
+              <div class="express-step-content">
+                <h2>Using Your Location Reference Sheet</h2>
+
+                <p>
+                  When generating your cinematic shots, use the location reference sheet alongside your character
+                  references and any relevant prop references.
+                </p>
+
+                <p>The final level of consistency also depends on the AI video model you use.</p>
+
+                {
+                  ExteriorVideoEmbedUrl && (
+                    <div class="journal-video">
+                      <iframe
+                        src={ExteriorVideoEmbedUrl}
+                        title="Exterior Location Consistency — Cinematic Bicycle Scene"
+                        loading="lazy"
+                        allow="fullscreen; picture-in-picture"
+                        allowfullscreen
+                      />
+                    </div>
+                  )
+                }
+
+                <h3>References Used</h3>
+
+                <p>
+                  For this example, I created a Cinematic Character Reference Sheet using the workflow explained in my
+                  <a href="/articles/character-consistency/cinematic-workflow/">
+                    Cinematic Character Consistency tutorial
+                  </a>.
+                </p>
+
+                <p>
+                  I also created a dedicated prop reference sheet for the bicycle and reused the Master Location
+                  Reference and the 2×2 Location Reference Sheet generated in the previous steps.
+                </p>
+
+                <div class="professional-profile-grid">
+                  {
+                    ExteriorVideoReferences.map((reference) => (
+                      <figure class="express-reference-result">
+                        <img
+                          src={`${imagePath}/${reference.image}`}
+                          alt={reference.alt}
+                          width="2048"
+                          height="1152"
+                          loading="lazy"
+                        />
+
+                        <figcaption>{reference.caption}</figcaption>
+                      </figure>
+                    ))
+                  }
+                </div>
+
+                <figure class="express-reference-result">
+                  <img
+                    src={`${imagePath}/exterior-complete-movement.png`}
+                    alt="Complete Exterior spatial blocking and character movement plan"
+                    loading="lazy"
+                  />
+                  <figcaption>@Image5 — Spatial Blocking</figcaption>
+                </figure>
+
+                <p>
+                  <br />During the spatial planning stage, Claude generated three separate spatial diagrams. Since I
+                  wanted to generate the entire scene in a single video generation, I asked ChatGPT to combine the three
+                  diagrams into one comprehensive spatial reference.
+                </p>
+                <p>
+                  This allowed me to provide the video model with a single spatial reference covering the entire
+                  movement sequence.
+                </p>
+
+                <p>
+                  Remember that spatial diagrams are planning references. Their arrows, colored movement paths, labels,
+                  and markers should never appear in the generated video.
+                </p>
+
+                <p style="
+    border-left: 3px solid var(--red, #b83b3b);
+    padding-left: 16px;
+    margin: 24px 0;
+  ">
+                  <strong style="color: var(--gold, #b08a57);">Tip:</strong>
+                  For more complex actions or choreography, I recommend dividing the scene into multiple video generations
+                  and using video extension when appropriate to maintain movement and visual continuity.
+                </p>
+
+                <h3>Video Generation Prompt</h3>
+
+                <p>
+                  Below is the complete video generation prompt used for this example, combining all five reference
+                  images, character movement, cinematic camera directions, environmental continuity, and sound design.
+                </p>
+
+                <div class="express-compact-prompt">
+                  <PromptBox title="Exterior Location Consistency — Video Prompt" prompt={ExteriorVideoPrompt} />
+                </div>
+
+                <h3>Cinematic Result</h3>
+
+                <div class="express-source-box">
+                  <h4>Generation Settings</h4>
+
+                  <p>
+                    <strong>Video Model:</strong> MAGI-2 · <strong>Platform:</strong>
+                    <a
+                      href="https://higgsfield.ai?fpr=pyrosaicreative"
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                    >
+                      Higgsfield
+                    </a>
+                    · <strong>Credits Used:</strong> 75
+                  </p>
+
+                  <p>
+                    <strong>Resolution:</strong> 1080p · <strong>Ratio:</strong> 16:9 · <strong>Duration:</strong> 30 seconds
+                    · <strong>Reference Images:</strong> 5
+                  </p>
+
+                  <p class="express-source-note">
+                    Affiliate disclosure: The Higgsfield link is an affiliate link. We may earn a commission if you make
+                    a purchase through it, at no additional cost to you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- AD SLOT: AFTER CONTENT -->
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <a class="journal-back" href={baseUrl}> ← Back to All Location Consistency Workflows </a>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -2,8 +2,8 @@
 title: '9 Camera Shot Sizes Explained: When and How to Use Them'
 description: 'Explore the nine essential camera shot sizes, understand their narrative purpose, and learn how to use framing in filmmaking and AI-generated cinematic scenes.'
 category: Film Language
-image: '/images/articles/camera-shot-sizes/hero-shot-sizes.png'
-imageAlt: 'An explorer overlooking a vast valley of ancient temples and ruins'
+image: '/images/tutorials/9-Shot-Sizes.png'
+imageAlt: '9 essential cinematic shot sizes for AI filmmaking'
 publishDate: 2026-12-06
 author: PYROS AI Creative
 tags:

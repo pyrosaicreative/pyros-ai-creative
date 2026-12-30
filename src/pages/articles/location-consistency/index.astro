@@ -1,0 +1,240 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+
+const title = 'Location Consistency in AI Filmmaking';
+
+const description =
+  'Learn how to maintain consistent Interior and Exterior environments across AI-generated cinematic shots.';
+
+const imagePath = '/images/articles/location-consistency';
+const baseUrl = '/articles/location-consistency';
+
+const heroImage = `${imagePath}/hero-location-consistency.png`;
+
+// Add the YouTube video ID once published.
+const videoId: string = '';
+
+const sceneTemplate = `EXT. / INT. [LOCATION NAME] — [SPECIFIC AREA] — [TIME OF DAY]
+[Scene heading. Use EXT. for Exterior or INT. for Interior, then the place, the exact area, and the time: DAWN, DAY, DUSK, NIGHT.]
+
+## LOCATION:
+[Describe the physical space visible in the scene: architecture, materials, key elements and surroundings.]
+
+## CHARACTERS:
+- [Full name] — [Emotional state or immediate goal at the start of the scene.]
+- [Full name] — [Emotional state or immediate goal at the start of the scene.]
+
+## WARDROBE:
+[Character name] — [Outer layer, inner layer, trousers or skirt, footwear, accessories. Specify colors and materials.]
+[Character name] — [Same order as above, to keep descriptions consistent.]
+
+## HAIR / MAKEUP:
+[Hairstyle, head coverings, makeup, visible signs of fatigue, injury or weather. Mention any approved facial references to match.]
+
+## PROPS:
+- [Object used or visible in the scene, and who carries it.]
+- [Additional object, if needed.]
+
+## ENVIRONMENT:
+[Date or point in the story timeline, season, weather, ground conditions and background activity.]
+
+## LIGHTING:
+[Light source, color temperature, intensity and direction.]
+
+## MOOD:
+[The emotional tone of the scene in one sentence, including any shift it sets up.]
+
+## CONTINUITY:
+- [What happened immediately before this scene.]
+- [Important events the audience may know about.]
+- [What each character does or does not know.]
+- [Details that must match previous or following scenes: clothing, objects, damage, weather.]
+
+## ACTION / DIALOGUE
+[Action line: describe only what can be seen or heard, in present tense.]
+[CHARACTER NAME IN CAPITALS]
+[Line of dialogue.]
+[Action line or reaction between lines.]
+[CHARACTER NAME IN CAPITALS]
+[Line of dialogue.]
+[Closing action: the final image or sound that ends the scene or leads into the next one.]`;
+
+const workflows = [
+  {
+    name: 'Exterior Location Consistency',
+    label: 'Exterior Environments',
+    slug: 'exterior-workflow',
+    image: 'exterior-reference-sheet.jpg',
+    imageAlt: 'Exterior Location Reference Sheet',
+    description:
+      'Plan Exterior environments, character paths and spatial landmarks. Create a master location image and a four-view reference sheet for consistent cinematic perspectives.',
+  },
+  {
+    name: 'Interior Location Consistency',
+    label: 'Interior Environments',
+    slug: 'interior-workflow',
+    image: 'interior-reference-sheet.jpg',
+    imageAlt: 'Interior Location Reference Sheet',
+    description:
+      'Plan room layouts and character blocking, establish the interior, and create a four-view reference sheet that preserves architecture, furniture and exterior views.',
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: {
+      type: 'article',
+      images: [{ url: heroImage }],
+    },
+  }}
+>
+  <div class="shot-sizes-page character-consistency-page">
+    <!-- HERO -->
+
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <!-- AD SLOT: BEFORE CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-before" hidden></div>
+
+    <!-- WORKFLOWS -->
+
+    <section class="wrap shot-library">
+      <div class="article-section-heading">
+        <div class="shot-section-label">The Workflows</div>
+
+        <ArticleShare title={title} />
+      </div>
+
+      <h2>Choose Your Workflow</h2>
+
+      <p class="shot-section-description">
+        Learn how to preserve spatial layouts, environmental details and character blocking across different cinematic
+        shots. Choose the workflow that suits your location.
+      </p>
+
+      <div class="shot-card-grid character-workflow-grid">
+        {
+          workflows.map((workflow) => (
+            <a class="shot-card character-workflow-card" href={`${baseUrl}/${workflow.slug}`}>
+              <div class="shot-card-image">
+                <img
+                  src={`${imagePath}/${workflow.image}`}
+                  alt={workflow.imageAlt}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="shot-card-body">
+                <div class="shot-section-label">{workflow.label}</div>
+
+                <h3>{workflow.name}</h3>
+
+                <p>{workflow.description}</p>
+
+                <span class="shot-card-link">Explore Workflow →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- VIDEO TUTORIAL -->
+
+    {
+      videoId && (
+        <section class="wrap shot-learning-section">
+          <div class="shot-section-label">Watch the Workflow</div>
+
+          <h2>Video Tutorial</h2>
+
+          <div class="shot-learning-video w-full max-w-[850px]">
+            <div class="journal-video">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title="Location Consistency in AI Filmmaking: Video Tutorial"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              />
+            </div>
+
+            <a class="shot-text-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">
+              Watch on YouTube →
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- BEFORE YOU START -->
+
+    <section class="wrap shot-learning-section" id="before-you-start">
+      <div class="shot-section-label">Scene Preparation</div>
+
+      <h2>Before You Start</h2>
+
+      <aside class="character-comparison-card my-4" style="padding: 16px 24px;">
+        <p style="font-size: 14px; line-height: 1.6; margin: 0;">
+          A scene is a part of the story that takes place in one location during a continuous period of time. A change
+          in location or a jump in time usually marks the beginning of a new scene.
+        </p>
+
+        <p style="font-size: 12px; font-style: italic; line-height: 1.6; color: #a0a0a0; margin: 10px 0 0;">
+          To better understand the differences between acts, sequences, scenes, and shots, read our guide:
+          <a
+            href="/articles/understanding-shots-scenes-and-sequences"
+            style="color: #c6a16a; font-size: inherit; text-decoration: underline; font-weight: 500;"
+          >
+            Understanding Shots, Scenes and Sequences →
+          </a>
+        </p>
+      </aside>
+
+      <h3 class="text-xl font-semibold mt-5 mb-3">Recommended Scene Format</h3>
+
+      <p
+        style="width: 100%; max-width: 100%; color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 18px;"
+      >
+        For AI filmmaking, we recommend using a detailed scene format that combines narrative information with visual,
+        environmental, and continuity requirements. This gives the AI the context it needs to plan the location,
+        establish character blocking, identify movement paths, and generate reference images tailored to your scene.
+      </p>
+
+      <aside style="width: 100%; margin: 20px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--red, #a32626);">
+        <p style="max-width: 100%; color: var(--muted); font-size: 15px; line-height: 1.75; margin: 0;">
+          <strong style="color: var(--gold, #b08a57);">Tip:</strong>
+          Paste your entire screenplay into ChatGPT, Claude, or your preferred LLM and ask it to reformat each scene using
+          the template below while preserving the original story, actions, dialogue, and continuity.
+        </p>
+      </aside>
+
+      <PromptBox title="Scene Template" prompt={sceneTemplate} />
+
+      <p class="shot-section-description">
+        Once your scene is ready, select the appropriate location consistency workflow based on whether it takes place
+        Interiors or Exteriors.
+      </p>
+    </section>
+
+    <!-- AD SLOT: AFTER CONTENT -->
+
+    <div class="wrap" data-ad-slot="article-after" hidden></div>
+  </div>
+</Layout>

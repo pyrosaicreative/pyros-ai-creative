@@ -1,0 +1,723 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import PromptBox from '~/components/Redesign/PromptBox.astro';
+import ArticleShare from '~/components/Redesign/ArticleShare.astro';
+
+import '~/assets/styles/express-workflow.css';
+import '~/assets/styles/articles.css';
+import '~/assets/styles/shot-sizes.css';
+import '~/assets/styles/character-consistency.css';
+
+import {
+  InteriorSpatialPlanningPrompt,
+  InteriorEstablishmentPrompt,
+  InteriorReferenceSheetPrompt,
+  InteriorVideoPrompt,
+} from '~/data/interiorLocationWorkflow';
+
+const title = 'Interior Location Consistency';
+
+const description =
+  'Create consistent Interior environments for AI filmmaking using architectural planning, character blocking, and location reference sheets.';
+
+const imagePath = '/images/articles/location-consistency';
+const heroImage = `${imagePath}/hero-interior-workflow.png`;
+const baseUrl = '/articles/location-consistency';
+
+const sections = [
+  {
+    id: 'plan-your-setting',
+    title: 'Plan Your Setting',
+  },
+  {
+    id: 'establish-your-location',
+    title: 'Establish Your Location',
+  },
+  {
+    id: 'location-reference-sheet',
+    title: 'Build Your Location Reference Sheet',
+  },
+  {
+    id: 'using-your-location-reference-sheet',
+    title: 'Using Your Location Reference Sheet',
+  },
+];
+---
+
+<Layout
+  metadata={{
+    title,
+    description,
+    openGraph: {
+      type: 'article',
+      images: [{ url: heroImage }],
+    },
+  }}
+>
+  <div class="shot-sizes-page express-workflow-page location-consistency-page">
+    <!-- HERO -->
+
+    <PageHero title={title} kicker="AI Filmmaking · Location Consistency" description={description} image={heroImage} />
+
+    <!-- ARTICLE READING GRID -->
+
+    <div class="wrap journal-reading-grid">
+      <!-- TABLE OF CONTENTS -->
+
+      <aside class="journal-aside">
+        <div class="journal-toc" role="navigation" aria-label="Article contents">
+          <h2>In this article</h2>
+
+          <ol>
+            {
+              sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="journal-main express-guide-main">
+        <div data-ad-slot="article-before" hidden></div>
+
+        <div class="journal-prose">
+          <!-- INTRODUCTION -->
+
+          <section class="express-section">
+            <div class="article-section-heading">
+              <div class="shot-section-label">Step-by-Step Workflow</div>
+
+              <ArticleShare title={title} />
+            </div>
+
+            <p>
+              Interior scenes present specific challenges when it comes to location consistency. Furniture, equipment,
+              doors, windows, and architectural elements must maintain their positions as characters move and camera
+              perspectives change.
+            </p>
+
+            <p>
+              Additional challenges arise when a location is connected to other rooms or when the exterior environment
+              is visible through windows and glass doors.
+            </p>
+
+            <p>
+              This workflow helps you establish the spatial organization and visual identity of an Interior location
+              before generating your cinematic shots.
+            </p>
+            <div class="express-tutorial">
+              <div class="express-tutorial-info">
+                <h3>Watch the Video Tutorial</h3>
+
+                <p>
+                  Watch the complete Location Consistency Workflow in action and discover how to plan, create, and
+                  maintain consistent Interior and Exterior environments across cinematic AI-generated scenes.
+                </p>
+
+                <p class="express-tutorial-note">Published December 30, 2026.</p>
+              </div>
+
+              <div class="journal-video">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/kKsJ4J4AKrc"
+                  title="Location Consistency Workflow"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+            <!-- WORKFLOW STEPS -->
+
+            <div class="express-steps">
+              <!-- STEP 01 -->
+
+              <div class="express-step" id="plan-your-setting">
+                <span class="express-step-number">01</span>
+
+                <div class="express-step-content">
+                  <h3>Plan Your Setting</h3>
+
+                  <p>
+                    Before generating your location, it is important to determine how the interior needs to be organized
+                    to support character actions, movements, and physical interactions.
+                  </p>
+
+                  <p>The first prompt analyzes your scene and generates a proposed spatial layout.</p>
+
+                  <h4>1. Copy the Prompt</h4>
+
+                  <p>
+                    Copy the prompt below and paste it into Claude. You can also use ChatGPT, but in my tests, Claude
+                    gave better results for spatial planning, even using its free version.
+                  </p>
+
+                  <h4>2. Customize the Variable Fields</h4>
+
+                  <p>
+                    Paste your scene into the <strong>SCENE</strong>
+                    field, preferably using the
+                    <a href={`${baseUrl}#before-you-start`} style="color: var(--gold-hover, #c6a16a);">
+                      recommended scene format
+                    </a>.
+                  </p>
+
+                  <p>
+                    If you already have an idea of the architectural layout, or if your location is connected to
+                    previously established rooms or environments, include a simple continuity sketch.
+                  </p>
+
+                  <p>
+                    For example, if your scene takes place inside a kitchen connected to a living room and a corridor,
+                    your sketch can indicate the position of these adjacent spaces, helping the AI determine where
+                    doors, windows, and architectural openings should be placed.
+                  </p>
+
+                  <p>
+                    You do not need to design the entire building. The purpose of the sketch is to communicate the
+                    architectural relationships that must remain consistent.
+                  </p>
+
+                  <p>
+                    You can draw it roughly using Paint, Photopea, Photoshop, or similar tools. If you use ChatGPT, you
+                    can also select Sketch from the plus menu when available.
+                  </p>
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-continuity-sketch.png`}
+                      alt="Hand-drawn apartment layout showing rooms, doors, windows and a sea-view balcony"
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                    />
+
+                    <figcaption>
+                      My original hand-drawn continuity sketch, showing the architectural layout, doors, windows, and
+                      sea-view balcony.
+                    </figcaption>
+                  </figure>
+
+                  <p>
+                    If you do not have a continuity sketch, remove the <strong>CONTINUITY SKETCH</strong> section from the
+                    prompt.
+                  </p>
+
+                  <div class="express-compact-prompt">
+                    <PromptBox title="Interior Spatial Planning Prompt" prompt={InteriorSpatialPlanningPrompt} />
+                  </div>
+
+                  <h4>3. Generate Your Spatial Diagrams</h4>
+
+                  <p>The prompt will analyze your scene and determine:</p>
+
+                  <ul>
+                    <li>Architectural layout and structural elements.</li>
+
+                    <li>Furniture, equipment, and fixed environmental elements.</li>
+
+                    <li>Functional areas and circulation spaces.</li>
+
+                    <li>Scene props.</li>
+
+                    <li>Character positions, orientations, and movement paths.</li>
+
+                    <li>The required blocking setups.</li>
+                  </ul>
+
+                  <p>
+                    Depending on the complexity of your scene, the AI may generate multiple spatial diagrams
+                    representing different blocking configurations.
+                  </p>
+
+                  <p>
+                    Review the diagrams carefully. Make sure that furniture and equipment are positioned correctly, that
+                    characters have sufficient space to perform their actions, and that doors and windows are consistent
+                    with the surrounding architectural context.
+                  </p>
+
+                  <!-- SPATIAL DIAGRAM EXAMPLE -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-spatial-diagram.png`}
+                      alt="Interior spatial planning diagram showing the architectural layout and character blocking"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Interior spatial layout and character blocking.</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- STEP 02 -->
+
+              <div class="express-step" id="establish-your-location">
+                <span class="express-step-number">02</span>
+
+                <div class="express-step-content">
+                  <h3>Establish Your Location</h3>
+
+                  <p>
+                    Once the spatial layout has been established, download the diagram. The next step is to transform it
+                    into a photorealistic cinematic environment.
+                  </p>
+
+                  <h4>1. Prepare Your References</h4>
+
+                  <p>
+                    Upload the spatial diagram generated in the previous step as <strong>@image1</strong>.
+                  </p>
+
+                  <p>
+                    If you have already established another room within the same building, you can optionally upload it
+                    as <strong>@image2</strong> to maintain stylistic continuity.
+                  </p>
+
+                  <p>
+                    This additional reference helps preserve architectural style, materials, color palette, furniture
+                    design, and decorative elements without copying the spatial layout of the other room.
+                  </p>
+
+                  <h4>2. Copy the Prompt and Customize the Location Style</h4>
+
+                  <p>Copy the prompt below into Claude or ChatGPT.</p>
+
+                  <p>
+                    In the <strong>LOCATION STYLE</strong> field, describe the interior design, materials, atmosphere, and
+                    lighting conditions. You can use the <strong>LOCATION</strong>,
+                    <strong>ENVIRONMENT</strong>,
+                    <strong>LIGHTING</strong>, and
+                    <strong>MOOD</strong> sections of your scene as a starting point.
+                  </p>
+
+                  <p>
+                    If you are using an additional interior design reference, include the corresponding instruction
+                    referring to <strong>@image2</strong>.
+                  </p>
+
+                  <p>
+                    Claude will generate the final image generation prompt, which you can copy and paste into your
+                    preferred AI image generator alongside your reference images. ChatGPT, on the other hand, will
+                    generate the image directly.
+                  </p>
+
+                  <p>
+                    I recommend Nano Banana 3 for this workflow. Seedream and Muse Image are also valid alternatives for
+                    realistic images. Personally, I find GPT Image's current level of photorealism less satisfying for
+                    this type of result.
+                  </p>
+
+                  <div class="express-compact-prompt">
+                    <PromptBox title="Interior Location Establishment Prompt" prompt={InteriorEstablishmentPrompt} />
+                  </div>
+
+                  <h4>3. Generate Your Master Location Reference</h4>
+
+                  <p>
+                    The goal is to create a cinematic wide shot that reveals as much of the interior as possible,
+                    including at least two principal walls and the most relevant architectural and environmental
+                    elements.
+                  </p>
+
+                  <p>This image will become the master visual reference for your location.</p>
+
+                  <p>
+                    Check that the generated image matches your spatial diagram before continuing. Pay particular
+                    attention to the placement of furniture, equipment, doors, windows, and architectural openings.
+                  </p>
+
+                  <!-- MASTER LOCATION REFERENCE -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-master-reference.jpg`}
+                      alt="Photorealistic Interior master location reference generated from the spatial planning diagram"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Master Interior location reference.</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- STEP 03 -->
+
+              <div class="express-step" id="location-reference-sheet">
+                <span class="express-step-number">03</span>
+
+                <div class="express-step-content">
+                  <h3>Build Your Location Reference Sheet</h3>
+
+                  <p>
+                    A single establishing image provides a visual foundation for your location, but it may not reveal
+                    the environmental backgrounds required for every shot in your scene.
+                  </p>
+
+                  <p>
+                    The next step is to generate additional perspectives based on the narrative requirements of the
+                    scene and the established character blocking.
+                  </p>
+
+                  <h4>1. Prepare Your References</h4>
+
+                  <p>Upload the following reference images:</p>
+
+                  <ul>
+                    <li>
+                      <strong>@image1:</strong>
+                      The original spatial diagram containing the architectural layout and character blocking.
+                    </li>
+
+                    <li>
+                      <strong>@image2:</strong>
+                      The master location reference generated in the previous step.
+                    </li>
+
+                    <li>
+                      <strong>@image3:</strong>
+                      An optional exterior continuity reference.
+                    </li>
+                  </ul>
+
+                  <p>
+                    The third reference is particularly useful when the exterior environment is visible through windows,
+                    glass doors, or other architectural openings.
+                  </p>
+
+                  <p>
+                    For example, if you have already established the street outside a building, you can use that image
+                    to maintain consistency between your Interior and Exterior scenes.
+                  </p>
+
+                  <p>
+                    The exterior should remain consistent with the position and orientation of each architectural
+                    opening and the corresponding camera perspective.
+                  </p>
+
+                  <p>
+                    If you do not have an exterior continuity reference, the AI will attempt to maintain a logically
+                    consistent exterior environment across the four perspectives wherever visible.
+                  </p>
+
+                  <h4>2. Copy the Prompt</h4>
+
+                  <p>
+                    Copy the prompt below and paste your scene into the <strong>SCENE</strong> field.
+                  </p>
+
+                  <p>
+                    Providing the scene again allows the AI to select environmental perspectives based not only on
+                    character positions and spatial relationships, but also on the actions, interactions, and narrative
+                    requirements of the scene.
+                  </p>
+
+                  <div class="express-compact-prompt">
+                    <PromptBox title="Interior Location Reference Sheet Prompt" prompt={InteriorReferenceSheetPrompt} />
+                  </div>
+
+                  <h4>3. Generate Your Location Reference Sheet</h4>
+
+                  <p>
+                    The objective is to create four complementary perspectives of the same interior within a single 2×2
+                    reference sheet.
+                  </p>
+
+                  <p>
+                    These perspectives may include character points of view, reverse angles, lateral views, and
+                    environmental backgrounds required for dialogue or character movement.
+                  </p>
+
+                  <p>
+                    Rather than generating arbitrary views of the room, this prompt prioritizes perspectives that will
+                    be useful when creating your cinematic shots.
+                  </p>
+
+                  <p>
+                    Review the resulting reference sheet and verify that the following elements remain consistent across
+                    all four panels:
+                  </p>
+
+                  <ul>
+                    <li>Room geometry and architectural layout.</li>
+
+                    <li>Furniture and equipment placement.</li>
+
+                    <li>Doors, windows, and architectural openings.</li>
+
+                    <li>Materials, textures, and lighting conditions.</li>
+
+                    <li>Exterior environments visible through architectural openings.</li>
+                  </ul>
+
+                  <p>
+                    If you notice significant spatial inconsistencies, correct them before using the reference sheet for
+                    video generation.
+                  </p>
+                  <p
+                    style="
+    border-left: 3px solid var(--red, #b83b3b);
+    padding-left: 16px;
+    margin: 24px 0;
+  "
+                  >
+                    <strong style="color: var(--gold, #b08a57);">Tip:</strong>
+                    If your reference sheet is almost correct, enable Agent mode in Google Flow to refine individual panels
+                    with Nano Banana 3 instead of regenerating the entire sheet from scratch. Specify which panel needs adjusting,
+                    describe the exact changes required, and instruct the model to preserve the remaining panels and all other
+                    visual details.
+                  </p>
+
+                  <!-- LOCATION REFERENCE SHEET -->
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-reference-sheet.jpg`}
+                      alt="Four-view Interior location reference sheet showing consistent architecture, furniture, and environmental details"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+
+                    <figcaption>Interior 2×2 Location Reference Sheet.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- USING YOUR LOCATION REFERENCE SHEET -->
+
+          <section id="using-your-location-reference-sheet" class="express-section Interior-compact-section">
+            <div class="express-step" style="padding: 0;">
+              <span aria-hidden="true"></span>
+
+              <div class="express-step-content">
+                <h3>Using Your Location Reference Sheet</h3>
+
+                <p>
+                  For this Interior example, Elena, a real estate agent, guides Daniel, a prospective homebuyer, through
+                  a modern sea-view apartment. The goal is to maintain character, location, spatial, and voice
+                  consistency throughout a cinematic multi-shot sequence.
+                </p>
+                <!-- RUMBLE VIDEO PLAYER -->
+                <div style="aspect-ratio: 16 / 9; width: 100%; margin-top: 24px;">
+                  <iframe
+                    src="https://rumble.com/embed/v7igtk0/?pub=4qf7fe"
+                    title="Interior Location Consistency — MAGI-2 Cinematic Example"
+                    style="width: 100%; height: 100%; border: 0; border-radius: 12px;"
+                    loading="lazy"
+                    allowfullscreen></iframe>
+                </div>
+
+                <h3>Video Generation References</h3>
+
+                <p>
+                  Five image references and two audio samples were used to maintain character, location, spatial, and
+                  voice consistency.
+                </p>
+
+                <p>
+                  Both character reference sheets were created using the
+                  <a
+                    href="/articles/character-consistency/cinematic-workflow"
+                    style="color: var(--gold-hover, #c6a16a);">Cinematic Character Consistency Workflow</a
+                  >.
+                </p>
+
+                <div class="Interior-reference-grid">
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/elena-character-reference.jpg`}
+                      alt="Elena character reference sheet"
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                    />
+                    <figcaption>@Image1 — Elena</figcaption>
+                  </figure>
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/daniel-character-reference.jpg`}
+                      alt="Daniel character reference sheet"
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                    />
+                    <figcaption>@Image2 — Daniel</figcaption>
+                  </figure>
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-master-reference.jpg`}
+                      alt="Master Interior location reference"
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                    />
+                    <figcaption>@Image3 — Master Location</figcaption>
+                  </figure>
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/interior-reference-sheet.jpg`}
+                      alt="Interior location reference sheet with four perspectives"
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                    />
+                    <figcaption>@Image4 — Location Reference Sheet</figcaption>
+                  </figure>
+
+                  <figure class="express-reference-result Interior-spatial-reference">
+                    <img
+                      src={`${imagePath}/interior-spatial-blocking.png`}
+                      alt="Interior spatial blocking diagram showing Elena and Daniel"
+                      loading="lazy"
+                    />
+                    <figcaption>@Image5 — Spatial Blocking</figcaption>
+                  </figure>
+
+                  <div class="Interior-audio-reference">
+                    <h4>Audio References</h4>
+
+                    <div class="Interior-audio-item">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 9v6M7 5v14M12 2v20M17 5v14M21 9v6"></path>
+                      </svg>
+
+                      <span><strong>@Audio1</strong> — Elena</span>
+                    </div>
+
+                    <div class="Interior-audio-item">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 9v6M7 5v14M12 2v20M17 5v14M21 9v6"></path>
+                      </svg>
+
+                      <span><strong>@Audio2</strong> — Daniel</span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3>Video Generation Prompt</h3>
+
+                <p>
+                  The following prompt combines all five image references and two audio references with dialogue,
+                  character movement, camera direction, and spatial continuity instructions.
+                </p>
+
+                <div class="express-compact-prompt">
+                  <PromptBox title="Interior Video Generation Prompt" prompt={InteriorVideoPrompt} />
+                </div>
+
+                <h3>Cinematic Result</h3>
+
+                <div class="express-source-box">
+                  <h4>Generation Settings</h4>
+
+                  <p>
+                    <strong>Video Model:</strong> MAGI-2 · <strong>Platform:</strong>
+                    <a
+                      href="https://higgsfield.ai?fpr=pyrosaicreative"
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      style="color: var(--gold-hover, #c6a16a);"
+                    >
+                      Higgsfield
+                    </a>
+                    · <strong>Credits Used:</strong> 65
+                  </p>
+
+                  <p>
+                    <strong>Resolution:</strong> 1080p · <strong>Ratio:</strong> 16:9 · <strong>Duration:</strong> 26 seconds
+                  </p>
+
+                  <p>
+                    <strong>Image References:</strong> 5 · <strong>Audio References:</strong> 2
+                  </p>
+
+                  <p class="express-source-note">
+                    Affiliate disclosure: The Higgsfield link is an affiliate link. We may earn a commission if you make
+                    a purchase through it, at no additional cost to you.
+                  </p>
+                </div>
+
+                <!-- ADDITIONAL CINEMATIC EXAMPLE -->
+
+                <p>Here's another example, featuring a more elaborate and richly furnished interior.</p>
+
+                <div class="journal-video">
+                  <iframe
+                    src="https://rumble.com/embed/v7ijxq6/?pub=4qf7fe"
+                    title="Interior Location Consistency — Victorian Study Cinematic Example"
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen></iframe>
+                </div>
+
+                <div class="Interior-reference-grid">
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/victorian-study-master-reference.jpg`}
+                      alt="Victorian study Master Location Reference"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+                    <figcaption>Master Location Reference</figcaption>
+                  </figure>
+
+                  <figure class="express-reference-result">
+                    <img
+                      src={`${imagePath}/victorian-study-reference-sheet.jpg`}
+                      alt="Victorian study four-view Location Reference Sheet"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                    />
+                    <figcaption>2×2 Location Reference Sheet</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- AD SLOT: AFTER CONTENT -->
+
+        <div data-ad-slot="article-after" hidden></div>
+
+        <a class="journal-back" href={baseUrl}> ← Back to All Location Consistency Workflows </a>
+      </div>
+    </div>
+  </div>
+</Layout>
