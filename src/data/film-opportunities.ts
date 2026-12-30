@@ -11,6 +11,7 @@ export type Opportunity = {
   submissionDeadline?: string; // YYYY-MM-DD
   submissionDeadlineTime?: string; // UTC time
   submissionOpens?: string; // YYYY-MM-DD
+  submissionOpensTime?: string; // e.g. 22:00 UTC
   resultDate?: string; // YYYY-MM-DD
   eventStart?: string; // YYYY-MM-DD
   eventEnd?: string; // YYYY-MM-DD
@@ -44,7 +45,8 @@ export const filmOpportunities: Opportunity[] = [
     // Official promotional images have not been licensed for reuse here.
     organizer: 'Higgsfield Inc.',
     country: 'Worldwide, where legally permitted',
-    submissionOpens: '2026-12-30', // 22:00 UTC
+    submissionOpens: '2026-12-30',
+    submissionOpensTime: '22:00 UTC',
     submissionDeadline: '2027-01-06',
     submissionDeadlineTime: '22:00 UTC',
     resultDate: '2027-01-16',
@@ -91,7 +93,15 @@ export function isArchived(item: Opportunity, now = new Date()): boolean {
 }
 
 export function isOpenForEntries(item: Opportunity, now = new Date()): boolean {
-  return !item.cancelled && !isArchived(item, now) && !!item.submissionDeadline && !datePassed(item.submissionDeadline, now);
+  if (item.submissionOpens) {
+    const opens = new Date(`${item.submissionOpens}T${item.submissionOpensTime?.match(/^\d{2}:\d{2}/)?.[0] || '00:00'}:00Z`);
+    if (now < opens) return false;
+  }
+  if (item.submissionDeadline) {
+    const cutoff = new Date(`${item.submissionDeadline}T${item.submissionDeadlineTime?.match(/^\d{2}:\d{2}/)?.[0] || '23:59'}:59Z`);
+    if (now > cutoff) return false;
+  }
+  return !item.cancelled && !isArchived(item, now) && !!item.submissionDeadline;
 }
 
 export function daysUntil(date: string, now = new Date()): number {
