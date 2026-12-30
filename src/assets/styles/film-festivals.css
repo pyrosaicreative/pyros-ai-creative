@@ -59,3 +59,12 @@
 @media(max-width:800px){.pyros-site .film-directory{padding-top:55px}.pyros-site .film-toolbar{align-items:stretch;flex-direction:column;margin-bottom:48px}.pyros-site .film-search-wrap{min-width:0;width:100%;max-width:520px}.pyros-site .film-archive-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pyros-site .film-directory{padding-top:42px;padding-bottom:65px}.pyros-site .film-card{flex-basis:min(78vw,330px)}.pyros-site .film-track{gap:14px}.pyros-site .film-shelf{margin-bottom:40px}.pyros-site .film-shelf-head h2{font-size:34px}.pyros-site .film-carousel-arrow{width:32px;height:32px}.pyros-site .film-empty{padding:45px 22px}.pyros-site .film-archive{align-items:flex-start;flex-direction:column}.pyros-site .film-detail{padding-top:45px}.pyros-site .film-detail-info{grid-template-columns:1fr}.pyros-site .film-archive-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pyros-site .film-cover img{transition:none}}
+
+/* Editorial contest detail content */
+.pyros-site .film-detail-list{margin:12px 0 32px;padding-left:22px;color:#ccc;font-size:14px;line-height:1.9}
+.pyros-site .film-detail-list li{padding-left:6px;margin:9px 0}
+.pyros-site .film-detail-list li::marker{color:#dd6760}
+.pyros-site .film-detail-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.pyros-site .film-detail-actions .film-official-link{margin:0}
+.pyros-site .film-rules-link{background:transparent!important;border:1px solid #827276;color:#f2e7e8!important}
+.pyros-site .film-rules-link:hover{border-color:#e66760;background:#291b1e!important}
