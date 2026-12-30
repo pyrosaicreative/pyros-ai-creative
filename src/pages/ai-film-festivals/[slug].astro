@@ -20,7 +20,7 @@ const facts = [
   ['Results announced by', item.resultDate && fmt(item.resultDate)],
   ['Festival / event starts', item.eventStart && fmt(item.eventStart)],
   ['Festival / event ends', item.eventEnd && fmt(item.eventEnd)],
-  ['Entry fee', item.entryFee], ['Prizes', item.prizes],
+  ['Entry & membership', item.entryFee],
   ['Eligibility', item.eligibility], ['AI usage requirements', item.aiRules],
   ['Last verified', fmt(item.verifiedAt)],
 ].filter((entry) => Boolean(entry[1]));
@@ -33,13 +33,13 @@ const facts = [
     <span class:list={['film-status', { 'film-urgent': closingSoon(item, now) }]} style="position:static">{state}</span>
     <p class="film-detail-lead">{item.description}</p>
     <div class="film-detail-art">
-      {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="1200" height="675"/> : <div class="film-cover-placeholder"><span>PYROS / AI FILMMAKING</span><strong>{item.type.toUpperCase()}</strong></div>}
+      {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="1200" height="675"/> : <div class="film-cover-placeholder film-detail-fallback"><span>INDEPENDENT CONTEST LISTING · ORGANIZED BY {item.organizer}</span><strong>{item.title.replace(/ Contest \d{4}$/, '')}</strong></div>}
     </div>
     <dl class="film-detail-info">{facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
     <div class="film-detail-body">
       <h2>About this opportunity</h2>
       <p>{item.description}</p>
-      {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.highlights?.length ? <><h2>Prizes</h2><div class="film-prize-grid">{item.highlights.map((point, index) => <div class="film-prize-item"><span class="film-prize-rank">{index === 0 ? "GRAND PRIX" : index === 1 ? "FINALISTS" : "HONORABLE MENTIONS"}</span><p>{point}</p></div>)}</div></> : null}
       {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
