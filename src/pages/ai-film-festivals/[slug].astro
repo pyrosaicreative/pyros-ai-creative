@@ -15,7 +15,9 @@ function fmt(iso?: string) {
 const state = item.cancelled ? 'Cancelled' : isArchived(item, now) ? 'Past edition' : closingSoon(item, now) ? 'Closing soon' : isOpenForEntries(item, now) ? 'Submissions open' : 'Upcoming';
 const facts = [
   ['Organizer', item.organizer], ['Country / region', item.country],
-  ['Submission deadline', item.submissionDeadline && fmt(item.submissionDeadline)],
+  ['Submissions open', item.submissionOpens && fmt(item.submissionOpens)],
+  ['Submission deadline', item.submissionDeadline && (fmt(item.submissionDeadline) + (item.submissionDeadlineTime ? ' at ' + item.submissionDeadlineTime : ''))],
+  ['Results announced by', item.resultDate && fmt(item.resultDate)],
   ['Festival / event starts', item.eventStart && fmt(item.eventStart)],
   ['Festival / event ends', item.eventEnd && fmt(item.eventEnd)],
   ['Entry fee', item.entryFee], ['Prizes', item.prizes],
@@ -37,9 +39,12 @@ const facts = [
     <div class="film-detail-body">
       <h2>About this opportunity</h2>
       <p>{item.description}</p>
+      {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
       <h2>Official details & submissions</h2>
       <p>Always check the organizer's official website for the latest rules, rights, fees, dates and submission requirements before applying.</p>
-      <a class="film-official-link" href={item.officialUrl} target="_blank" rel="noopener noreferrer">Visit official event website ↗</a>
+      <div class="film-detail-actions"><a class="film-official-link" href={item.officialUrl} target="_blank" rel="noopener noreferrer">View official contest ↗</a>{item.officialRulesUrl ? <a class="film-official-link film-rules-link" href={item.officialRulesUrl} target="_blank" rel="noopener noreferrer">Read official rules ↗</a> : null}</div>
       <p class="film-disclaimer">Independent editorial listing. PYROS AI Creative is not affiliated with or endorsed by this event's organizer unless expressly stated. The organizer is responsible for rules, deadlines and selection decisions.</p>
     </div>
   </div>
