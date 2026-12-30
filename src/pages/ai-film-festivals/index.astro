@@ -71,7 +71,7 @@ function status(item: Opportunity) {
                 {group.items.map((item) => (
                   <article class="film-card" data-film-card data-search={`${item.title} ${item.organizer} ${item.description} ${item.country || ''}`.toLowerCase()}>
                     <a class="film-cover" href={`/ai-film-festivals/${item.slug}`} aria-label={`View ${item.title}`}>
-                      {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" width="640" height="360" /> : <div class="film-cover-placeholder"><span>PYROS / AI FILMMAKING</span><strong>{item.type === 'contest' ? 'FILM COMPETITION' : item.type.toUpperCase()}</strong></div>}
+                      {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" width="640" height="360" /> : <div class="film-cover-placeholder"><span>INDEPENDENT LISTING · {item.organizer}</span><strong>{item.title.replace(/ Contest \d{4}$/, '')}</strong></div>}
                       <span class:list={['film-status', { 'film-urgent': closingSoon(item, now) }]}>{status(item)}</span>
                     </a>
                     <div class="film-card-copy">
@@ -93,7 +93,7 @@ function status(item: Opportunity) {
               {closing.map((item) => (
                 <article class="film-card" data-film-card data-search={`${item.title} ${item.organizer} ${item.description}`.toLowerCase()}>
                   <a class="film-cover" href={`/ai-film-festivals/${item.slug}`}>
-                    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" /> : <div class="film-cover-placeholder"><span>PYROS / AI FILMMAKING</span><strong>DEADLINE APPROACHING</strong></div>}
+                    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" /> : <div class="film-cover-placeholder"><span>INDEPENDENT LISTING · {item.organizer}</span><strong>{item.title.replace(/ Contest \d{4}$/, '')}</strong></div>}
                     <span class="film-status film-urgent">Closing soon</span>
                   </a>
                   <div class="film-card-copy"><div class="film-card-type">{item.type}</div><h3><a href={`/ai-film-festivals/${item.slug}`}>{item.title}</a></h3><p>Deadline: {prettyDate(item.submissionDeadline)}</p></div>
