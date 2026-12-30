@@ -131,4 +131,16 @@ export const guides: Guide[] = [
     price: '$3.99',
     shopUrl: 'https://shop.pyrosaicreative.com/products/11-camera-angles-ai-filmmaking-guide-prompts-worksheets',
   },
+  {
+    id: 'location-consistency',
+    title: 'Location Consistency Guide',
+    workflow: 'INTERIOR & EXTERIOR WORKFLOWS',
+    description:
+      'Learn how to plan cinematic environments, create Location Reference Sheets, and maintain location consistency across multiple camera angles. Includes spatial planning diagrams, AI prompts, and practical cinematic video examples.',
+    cover: '/images/ai-guides/location-consistency.png',
+    pages: 0,
+    type: 'free',
+    tutorialUrl: 'https://youtu.be/kKsJ4J4AKrc',
+    onlineUrl: '/articles/location-consistency',
+  },
 ];
