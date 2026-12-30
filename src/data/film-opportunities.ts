@@ -89,6 +89,10 @@ export function isArchived(item: Opportunity, now = new Date()): boolean {
   if (item.cancelled) return true;
   if (item.eventEnd) return datePassed(item.eventEnd, now);
   if (item.eventStart) return datePassed(item.eventStart, now);
+  if (item.submissionDeadline && item.submissionDeadlineTime) {
+    const hhmm = item.submissionDeadlineTime.match(/^\d{2}:\d{2}/)?.[0];
+    if (hhmm) return now > new Date(`${item.submissionDeadline}T${hhmm}:00Z`);
+  }
   return datePassed(item.submissionDeadline, now);
 }
 
