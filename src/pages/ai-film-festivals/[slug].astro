@@ -42,6 +42,9 @@ const facts = [
       {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
       {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.highlights?.length ? <><h2>Prizes & key dates</h2><ul class="film-detail-list">{item.highlights.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.keyRequirements?.length ? <><h2>How to participate</h2><ul class="film-detail-list">{item.keyRequirements.map((point) => <li>{point}</li>)}</ul></> : null}
+      {item.importantNotes?.length ? <><h2>Important before entering</h2><ul class="film-detail-list">{item.importantNotes.map((point) => <li>{point}</li>)}</ul></> : null}
       <h2>Official details & submissions</h2>
       <p>Always check the organizer's official website for the latest rules, rights, fees, dates and submission requirements before applying.</p>
       <div class="film-detail-actions"><a class="film-official-link" href={item.officialUrl} target="_blank" rel="noopener noreferrer">View official contest ↗</a>{item.officialRulesUrl ? <a class="film-official-link film-rules-link" href={item.officialRulesUrl} target="_blank" rel="noopener noreferrer">Read official rules ↗</a> : null}</div>
