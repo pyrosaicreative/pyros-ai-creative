@@ -383,4 +383,53 @@ export const tutorials: Tutorial[] = [
       },
     ],
   },
+  {
+    title: 'Location Consistency in AI Filmmaking',
+    seoTitle: 'How to Create Consistent Locations in AI Filmmaking (Without 3D)',
+    slug: 'location-consistency',
+    description:
+      'Learn how to create consistent AI environments across multiple camera angles using spatial planning, Interior and Exterior Location Reference Sheets, Claude, and Google Flow — without 3D modeling.',
+    thumbnail: '/images/tutorials/location-consistency-ai-filmmaking.png',
+    badge: 'FREE',
+    category: 'AI Filmmaking',
+    youtubeId: 'kKsJ4J4AKrc',
+    uploadDate: '2026-12-30',
+    guideId: 'location-consistency',
+    guide: {
+      title: 'Location Consistency Guide',
+      file: '',
+    },
+    learnIntro:
+      'Discover a budget-friendly workflow for improving location consistency across AI-generated cinematic shots, from spatial planning to final video generation.',
+    whatYoullLearn: [
+      {
+        title: 'Prepare Your Screenplay',
+        description: 'Structure your screenplay using a dedicated Scene Template designed for location consistency.',
+      },
+      {
+        title: 'Spatial Planning and Character Blocking',
+        description:
+          'Plan your Interior and Exterior environments, architectural elements, and character movement before generating images.',
+      },
+      {
+        title: 'Master Location Reference',
+        description:
+          'Transform spatial diagrams into photorealistic cinematic environments using Google Flow and Nano Banana 3.',
+      },
+      {
+        title: 'Location Reference Sheets',
+        description: 'Generate the specific camera perspectives and backgrounds required by your scene.',
+      },
+      {
+        title: 'Cinematic Video Generation',
+        description:
+          'Combine location, character, prop, and spatial references to improve environmental consistency across multiple shots.',
+      },
+      {
+        title: 'Budget-Friendly Workflow vs. 3D Previsualization',
+        description:
+          'Understand the limitations of image-based workflows and when to consider advanced 3D previsualization.',
+      },
+    ],
+  },
 ];
