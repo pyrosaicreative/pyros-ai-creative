@@ -1,0 +1,28 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/Redesign/PageHero.astro';
+import { liveOpportunities, isArchived } from '~/data/film-opportunities';
+import '~/assets/styles/film-festivals.css';
+const past = liveOpportunities.filter((item) => isArchived(item)).sort((a,b) => (b.eventEnd || b.submissionDeadline || '').localeCompare(a.eventEnd || a.submissionDeadline || ''));
+---
+<Layout metadata={{ title: 'Past AI Film Festivals & Contests', description: 'Explore previous AI film competition and festival editions in the PYROS AI Creative directory.' }}>
+  <PageHero title="Past Events Archive" kicker="Previous editions" description="Browse past AI film competitions, festival editions and creative opportunities." image="/redesign/tutorials-hero.png" />
+  <div class="film-directory wrap">
+    {past.length ? (
+      <div class="film-archive-list">
+        {past.map((item) => (
+          <article class="film-card">
+            <a class="film-cover" href={`/ai-film-festivals/${item.slug}`}>
+              {item.image ? <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" width="640" height="360" /> : <div class="film-cover-placeholder"><span>PYROS / AI FILMMAKING</span><strong>PAST EDITION</strong></div>}
+              <span class="film-status">Past edition</span>
+            </a>
+            <div class="film-card-copy"><div class="film-card-type">{item.type}</div><h3><a href={`/ai-film-festivals/${item.slug}`}>{item.title}</a></h3><p>{item.organizer}</p></div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="film-empty"><span class="film-kicker">ARCHIVE</span><h2>No past editions yet.</h2><p>Completed competition and festival editions will appear here automatically.</p></div>
+    )}
+    <div class="film-disclaimer"><a href="/ai-film-festivals">← Back to current opportunities</a></div>
+  </div>
+</Layout>
