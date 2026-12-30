@@ -9,12 +9,19 @@ export type Opportunity = {
   organizer: string;
   country?: string;
   submissionDeadline?: string; // YYYY-MM-DD
+  submissionDeadlineTime?: string; // UTC time
+  submissionOpens?: string; // YYYY-MM-DD
+  resultDate?: string; // YYYY-MM-DD
   eventStart?: string; // YYYY-MM-DD
   eventEnd?: string; // YYYY-MM-DD
   entryFee?: string;
   prizes?: string;
   eligibility?: string;
   aiRules?: string;
+  highlights?: string[];
+  keyRequirements?: string[];
+  importantNotes?: string[];
+  officialRulesUrl?: string;
   officialUrl: string;
   verifiedAt: string; // YYYY-MM-DD
   published: boolean;
@@ -28,7 +35,46 @@ export type Opportunity = {
  * Do not paste organizer descriptions or use unlicensed event posters.
  * Empty categories are hidden automatically; no invented listings are published.
  */
-export const filmOpportunities: Opportunity[] = [];
+export const filmOpportunities: Opportunity[] = [
+  {
+    slug: 'higgsfield-arena-zero-contest-2027',
+    title: 'Higgsfield Arena Zero Contest 2027',
+    type: 'contest',
+    description: 'Create a 5–15 minute AI film set in the Arena Zero universe for the chance to win a $50,000 Grand Prix. Entries are produced through a Higgsfield Contest Project and submitted with public YouTube and Instagram links.',
+    // Official promotional images have not been licensed for reuse here.
+    organizer: 'Higgsfield Inc.',
+    country: 'Worldwide, where legally permitted',
+    submissionOpens: '2026-12-30',
+    submissionDeadline: '2027-01-06',
+    submissionDeadlineTime: '22:00 UTC',
+    resultDate: '2027-01-16',
+    entryFee: 'Free to enter; generation credits and production costs may apply.',
+    prizes: '$50,000 cash for one Grand Prix winner; 3 finalists receive 300,000 Higgsfield Credits each; 12 honorable mentions receive 50,000 Credits each.',
+    eligibility: 'Individuals aged 18+ and of legal majority; solo creators or teams of up to 4, subject to country restrictions.',
+    aiRules: 'A 5–15 minute Arena Zero story, 16:9 or 21:9. Substantially all generated visuals must be produced in the Higgsfield Contest Project. AI-generated music, voices and dialogue are required.',
+    highlights: [
+      'Grand Prix: $50,000 cash awarded to one winning film, plus a Road to Originals opportunity under a separate agreement.',
+      'Three finalists receive 300,000 Higgsfield Credits each; 12 honorable mentions receive 50,000 each.',
+      'The shortlist is due by January 13, 2027; potential winners are announced by January 16, 2027.'
+    ],
+    keyRequirements: [
+      'Create an original 5–15 minute episode using the Arena Zero characters and world.',
+      'Build the film inside a Higgsfield Contest Project using the provided asset pack.',
+      'Publish the full finished film publicly on both YouTube and Instagram and submit both links from the Contest Project.',
+      'Include the official Higgsfield watermark, packshot and platform-specific disclosure required by the rules.'
+    ],
+    importantNotes: [
+      'No paid subscription is required to participate, but production may consume credits or involve other costs.',
+      'Upon submission, the Contest Project becomes public, including prompts, generation history and project assets.',
+      'Participants retain their entry but grant Higgsfield a perpetual license; commercial exploitation and reuse of Arena Zero material are restricted. Read Section 10 before entering.',
+      'Dates, prize verification and eligibility are governed by Higgsfield’s official rules, which may be updated.'
+    ],
+    officialUrl: 'https://higgsfield.ai/contests/arena-zero',
+    officialRulesUrl: 'https://higgsfield.ai/contests/arena-zero?tab=rules',
+    verifiedAt: '2026-12-30',
+    published: true
+  }
+];
 
 export function datePassed(date?: string, now = new Date()): boolean {
   if (!date) return false;
