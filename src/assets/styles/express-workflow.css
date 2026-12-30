@@ -1181,3 +1181,96 @@
 .pyros-site .location-consistency-page .express-reference-result figcaption {
   margin: 8px 0 0;
 }
+/* =========================================
+   INTERIOR VIDEO GENERATION REFERENCES
+   ========================================= */
+
+.pyros-site .express-section.Interior-compact-section {
+  padding-top: 20px;
+}
+
+.pyros-site .express-section.Interior-before-references {
+  padding-bottom: 20px;
+}
+
+.pyros-site .Interior-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+  align-items: start;
+}
+
+.pyros-site .location-consistency-page .Interior-reference-grid .express-reference-result {
+  margin: 0;
+  min-width: 0;
+}
+
+.pyros-site .Interior-reference-grid .express-reference-result img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.pyros-site .Interior-reference-grid .express-reference-result figcaption {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.pyros-site .Interior-reference-grid .Interior-spatial-reference img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: var(--panel);
+}
+
+.pyros-site .Interior-audio-reference {
+  min-height: 190px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 20px;
+}
+
+.pyros-site .Interior-audio-reference > h4 {
+  color: var(--gold, #b08a57);
+  font-size: 15px;
+  margin: 0;
+}
+
+.pyros-site .Interior-audio-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.pyros-site .Interior-audio-item svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--gold, #b08a57);
+}
+
+.pyros-site .Interior-audio-item strong {
+  color: var(--gold, #b08a57);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .pyros-site .Interior-reference-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pyros-site .Interior-audio-reference {
+    min-height: 150px;
+  }
+}

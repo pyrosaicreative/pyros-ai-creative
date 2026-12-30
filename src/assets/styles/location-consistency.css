@@ -55,11 +55,11 @@
   background: var(--panel);
 }
 
-.pyros-site .location-workflow-outdoor {
+.pyros-site .location-workflow-Exterior {
   --workflow-accent: #65b880;
 }
 
-.pyros-site .location-workflow-indoor {
+.pyros-site .location-workflow-Interior {
   --workflow-accent: #e9a160;
 }
 
