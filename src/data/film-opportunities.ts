@@ -44,7 +44,7 @@ export const filmOpportunities: Opportunity[] = [
     // Official promotional images have not been licensed for reuse here.
     organizer: 'Higgsfield Inc.',
     country: 'Worldwide, where legally permitted',
-    submissionOpens: '2026-12-30',
+    submissionOpens: '2026-12-30', // 22:00 UTC
     submissionDeadline: '2027-01-06',
     submissionDeadlineTime: '22:00 UTC',
     resultDate: '2027-01-16',
@@ -59,12 +59,12 @@ export const filmOpportunities: Opportunity[] = [
     ],
     keyRequirements: [
       'Create an original 5–15 minute episode using the Arena Zero characters and world.',
-      'Build the film inside a Higgsfield Contest Project using the provided asset pack.',
+      'Generate all AI visuals inside the Higgsfield Contest Project during the creation period; no outside AI images or video, real people or real brands.',
       'Publish the full finished film publicly on both YouTube and Instagram and submit both links from the Contest Project.',
       'Include the official Higgsfield watermark, packshot and platform-specific disclosure required by the rules.'
     ],
     importantNotes: [
-      'No paid subscription is required to participate, but production may consume credits or involve other costs.',
+      'Submission opens December 30, 2026 at 22:00 UTC. No paid subscription is required, but production may consume credits or involve other costs.',
       'Upon submission, the Contest Project becomes public, including prompts, generation history and project assets.',
       'Participants retain their entry but grant Higgsfield a perpetual license; commercial exploitation and reuse of Arena Zero material are restricted. Read Section 10 before entering.',
       'Dates, prize verification and eligibility are governed by Higgsfield’s official rules, which may be updated.'
