@@ -1,0 +1,312 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { publishedArticles, publishedUpdates, newsCategories, formatNewsDate } from '~/data/ai-news';
+import '~/assets/styles/ai-news.css';
+
+const articles = publishedArticles;
+const updates = publishedUpdates.slice(0, 4);
+
+const firstRow = articles.slice(0, 4);
+const remaining = articles.slice(4);
+---
+
+<Layout
+  metadata={{
+    title: 'AI Filmmaking News',
+    description:
+      'Latest AI filmmaking news, video model announcements, creative tools, and developments in cinematic AI storytelling.',
+  }}
+>
+  <section class="ai-news wrap" data-ai-news>
+    <header class="ai-news-header">
+      <h1>AI Filmmaking News</h1>
+      <p>The latest AI filmmaking tools, models, and industry developments.</p>
+    </header>
+
+    <nav class="ai-news-filters" aria-label="News categories">
+      <button type="button" class="ai-news-filter is-active" data-category="all" aria-pressed="true"> All News </button>
+
+      {
+        newsCategories.map((category) => (
+          <button type="button" class="ai-news-filter" data-category={category} aria-pressed="false">
+            {category}
+          </button>
+        ))
+      }
+    </nav>
+
+    {
+      articles.length > 0 ? (
+        <>
+          {/* First row: 4 latest articles */}
+
+          <div class="ai-news-grid">
+            {firstRow.map((article) => (
+              <article
+                class="ai-news-card"
+                data-news-card
+                data-news-category={article.category}
+                data-news-index={articles.indexOf(article)}
+              >
+                <a href={`/ai-filmmaking-news/${article.slug}`}>
+                  <div class="ai-news-thumb">
+                    {article.image ? (
+                      <img src={article.image} alt={article.imageAlt || ''} width="640" height="360" loading="lazy" />
+                    ) : (
+                      <div class="ai-news-placeholder">
+                        <span>PYROS AI CREATIVE</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="ai-news-card-content">
+                    <span class="ai-news-category">{article.category}</span>
+
+                    <h2>{article.title}</h2>
+
+                    <p>{article.description}</p>
+
+                    <time datetime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          {/* Quick Updates, after first news row */}
+
+          {updates.length > 0 && (
+            <section class="ai-quick-strip">
+              <div class="ai-news-section-heading">
+                <h2>Quick Updates</h2>
+
+                <a href="/ai-filmmaking-news/quick-updates">View All Updates →</a>
+              </div>
+
+              <div class="ai-quick-grid">
+                {updates.map((update) => (
+                  <article class="ai-quick-item">
+                    <span class="ai-quick-date">{formatNewsDate(update.publishedAt)}</span>
+
+                    <h3>
+                      <a href={`/ai-filmmaking-news/quick-updates/#${update.slug}`}>{update.title}</a>
+                    </h3>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Remaining articles */}
+
+          {remaining.length > 0 && (
+            <section class="ai-news-more">
+              <div class="ai-news-section-heading">
+                <h2>More News</h2>
+              </div>
+
+              <div class="ai-news-grid">
+                {remaining.map((article) => (
+                  <article
+                    class="ai-news-card"
+                    data-news-card
+                    data-news-category={article.category}
+                    data-news-index={articles.indexOf(article)}
+                  >
+                    <a href={`/ai-filmmaking-news/${article.slug}`}>
+                      <div class="ai-news-thumb">
+                        {article.image ? (
+                          <img
+                            src={article.image}
+                            alt={article.imageAlt || ''}
+                            width="640"
+                            height="360"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div class="ai-news-placeholder">
+                            <span>PYROS AI CREATIVE</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="ai-news-card-content">
+                        <span class="ai-news-category">{article.category}</span>
+                        <h2>{article.title}</h2>
+                        <p>{article.description}</p>
+                        <time datetime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+                      </div>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <nav class="ai-news-pagination" data-news-pagination aria-label="News pagination" />
+
+          <p class="ai-news-no-results" data-news-empty hidden>
+            No articles found in this category.
+          </p>
+        </>
+      ) : (
+        <>
+          {updates.length > 0 && (
+            <section class="ai-quick-strip">
+              <div class="ai-news-section-heading">
+                <h2>Quick Updates</h2>
+                <a href="/ai-filmmaking-news/quick-updates">View All Updates →</a>
+              </div>
+
+              <div class="ai-quick-grid">
+                {updates.map((update) => (
+                  <article class="ai-quick-item">
+                    <span class="ai-quick-date">{formatNewsDate(update.publishedAt)}</span>
+                    <h3>
+                      <a href={`/ai-filmmaking-news/quick-updates/#${update.slug}`}>{update.title}</a>
+                    </h3>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div class="ai-news-empty">
+            <h2>No full articles yet</h2>
+            <p>New AI filmmaking articles will appear here.</p>
+          </div>
+        </>
+      )
+    }
+
+    <!-- Reserved for future AdSense integration.
+         Hidden mounts take up no space. -->
+    <div data-news-ad-slot hidden aria-hidden="true"></div>
+  </section>
+</Layout>
+
+<script>
+  function initializeNews() {
+    const root = document.querySelector<HTMLElement>('[data-ai-news]');
+
+    if (!root || root.dataset.ready === 'true') return;
+
+    root.dataset.ready = 'true';
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-news-card]'));
+
+    const filters = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category]'));
+
+    const pagination = root.querySelector<HTMLElement>('[data-news-pagination]');
+
+    const empty = root.querySelector<HTMLElement>('[data-news-empty]');
+
+    const firstGrid = root.querySelector<HTMLElement>('.ai-news-grid');
+
+    const moreSection = root.querySelector<HTMLElement>('.ai-news-more');
+
+    let category = 'all';
+    let page = 1;
+
+    const perPage = 12;
+
+    function render() {
+      const matched = cards.filter((card) => category === 'all' || card.dataset.newsCategory === category);
+
+      const totalPages = Math.ceil(matched.length / perPage);
+
+      page = Math.max(1, Math.min(page, totalPages || 1));
+
+      cards.forEach((card) => {
+        const index = matched.indexOf(card);
+
+        card.hidden = index === -1 || index < (page - 1) * perPage || index >= page * perPage;
+      });
+
+      if (firstGrid) {
+        const visible = Array.from(firstGrid.querySelectorAll<HTMLElement>('[data-news-card]')).some(
+          (card) => !card.hidden
+        );
+
+        firstGrid.hidden = !visible;
+      }
+
+      if (moreSection) {
+        const visible = Array.from(moreSection.querySelectorAll<HTMLElement>('[data-news-card]')).some(
+          (card) => !card.hidden
+        );
+
+        moreSection.hidden = !visible;
+      }
+
+      if (empty) {
+        empty.hidden = matched.length > 0;
+      }
+
+      if (!pagination) return;
+
+      pagination.replaceChildren();
+
+      if (totalPages <= 1) return;
+
+      function addPageButton(number: number, label: string) {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.textContent = label;
+        button.className = 'ai-news-page-button';
+        button.disabled = number === page;
+
+        if (number === page) {
+          button.setAttribute('aria-current', 'page');
+        }
+
+        button.addEventListener('click', () => {
+          page = number;
+          render();
+
+          root?.scrollIntoView({
+            behavior: 'instant',
+            block: 'start',
+          });
+        });
+
+        pagination?.appendChild(button);
+      }
+
+      if (page > 1) {
+        addPageButton(page - 1, '←');
+      }
+
+      for (let n = 1; n <= totalPages; n++) {
+        addPageButton(n, String(n));
+      }
+
+      if (page < totalPages) {
+        addPageButton(page + 1, '→');
+      }
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        category = button.dataset.category || 'all';
+        page = 1;
+
+        filters.forEach((filter) => {
+          const active = filter === button;
+
+          filter.classList.toggle('is-active', active);
+          filter.setAttribute('aria-pressed', String(active));
+        });
+
+        render();
+      });
+    });
+
+    render();
+  }
+
+  initializeNews();
+
+  document.addEventListener('astro:page-load', initializeNews);
+</script>
