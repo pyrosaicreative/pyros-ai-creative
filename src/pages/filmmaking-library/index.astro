@@ -94,7 +94,13 @@ const editorialLabels: Record<string, { meta: string; action: string }> = {
               {article.data.image ? (
                 <img
                   class="journal-cover"
-                  src={article.data.image}
+                  src={
+                    article.id === 'understanding-shots-scenes-and-sequences'
+                      ? '/images/articles/1%20Act%20to%20Shot/cover.png'
+                      : article.id === 'ai-social-media-photos'
+                        ? '/images/articles/character-consistency/ai-social-media-photos/cover.png'
+                        : article.data.image
+                  }
                   alt={article.data.imageAlt || ''}
                   loading="lazy"
                   width="640"

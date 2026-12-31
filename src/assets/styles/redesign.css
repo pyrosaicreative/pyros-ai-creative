@@ -775,6 +775,23 @@ html {
 .pyros-site .breadcrumb a:hover {
   color: white;
 }
+/* Entire featured course card is clickable */
+.pyros-site .feature-course {
+  position: relative;
+  cursor: pointer;
+}
+
+.pyros-site .feature-course .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pyros-site .feature-course:focus-within {
+  outline: 2px solid #a9c6de;
+  outline-offset: 3px;
+}
 .pyros-site .feature-course {
   display: grid;
   grid-template-columns: 1.1fr 1fr;

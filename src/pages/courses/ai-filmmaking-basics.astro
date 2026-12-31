@@ -1,6 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { lessons } from '~/data/courseLessons';
+import { getEntry } from 'astro:content';
+
+const relatedArticle = await getEntry('articles', 'understanding-shots-scenes-and-sequences');
 
 const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
 ---
@@ -10,6 +13,9 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     title: 'AI Filmmaking: How Cinema Communicates',
     description:
       'Learn the fundamentals of cinematic language in this free AI filmmaking course covering film structure, camera shots, angles and visual storytelling.',
+    openGraph: {
+      images: [{ url: lessons[0].thumbnail }],
+    },
   }}
 >
   <div class="design-content">
@@ -49,7 +55,40 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
           <h2 id="current-title">{lessons[0].title}</h2>
 
           <span class="free-label">Free video lesson</span>
+
+          <p id="current-description" class="lesson-description" hidden={!lessons[0].description}>
+            {lessons[0].description}
+          </p>
         </div>
+
+        {
+          relatedArticle && (
+            <div class="companion-guide related-reading" data-guide-lesson="01">
+              {relatedArticle.data.image && (
+                <img
+                  class="guide-cover"
+                  src="/images/articles/1%20Act%20to%20Shot/cover.png"
+                  alt={relatedArticle.data.imageAlt || relatedArticle.data.title}
+                  loading="lazy"
+                />
+              )}
+
+              <div class="guide-copy">
+                <span class="guide-kicker">RELATED READING</span>
+
+                <h3>{relatedArticle.data.title}</h3>
+
+                <p>Explore how shots, scenes, and sequences work together to build a cinematic story.</p>
+
+                <span class="guide-meta">Filmmaking Library · Free article</span>
+              </div>
+
+              <a class="guide-button" href="/filmmaking-library/understanding-shots-scenes-and-sequences">
+                Read article →
+              </a>
+            </div>
+          )
+        }
 
         <!-- OPTIONAL COMPANION GUIDE -->
         <div class="companion-guide" data-guide-lesson="02" hidden>
@@ -130,6 +169,7 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
                 data-lesson-index={index}
                 data-video-id={lesson.videoId}
                 data-title={lesson.title}
+                data-description={lesson.description ?? ''}
                 data-number={lesson.number}
                 aria-pressed={index === 0 ? 'true' : 'false'}
               >
@@ -174,6 +214,7 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     const title = document.querySelector<HTMLElement>('#current-title');
 
     const number = document.querySelector<HTMLElement>('#current-number');
+    const description = document.querySelector<HTMLElement>('#current-description');
 
     const companions = document.querySelectorAll<HTMLElement>('.companion-guide[data-guide-lesson]');
 
@@ -190,12 +231,17 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
         if (!videoId || !videoTitle || !videoNumber) return;
 
         // Switch the YouTube video
-        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0`;
 
         player.title = `PYROS AI Creative — ${videoTitle}`;
 
         title.textContent = videoTitle;
         number.textContent = `LESSON ${videoNumber}`;
+
+        if (description) {
+          description.textContent = button.dataset.description ?? '';
+          description.hidden = !button.dataset.description;
+        }
 
         // Update the selected lesson
         buttons.forEach((item) => {
@@ -220,7 +266,7 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
 </script>
 
 <style is:global>
-  /* COURSE PAGE */
+  /* COURSE HEADING */
 
   .pyros-site .course-heading {
     padding: 28px 0 24px;
@@ -304,6 +350,17 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     font-size: 12px;
   }
 
+  .pyros-site .lesson-description {
+    margin: 14px 0 0;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .pyros-site .lesson-description[hidden] {
+    display: none;
+  }
+
   /* PLAYLIST SIDEBAR */
 
   .pyros-site .playlist-sidebar {
@@ -384,7 +441,7 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     flex-shrink: 0;
   }
 
-  /* THUMBNAILS */
+  /* PLAYLIST THUMBNAILS */
 
   .pyros-site .playlist-thumbnail {
     position: relative;
@@ -439,20 +496,27 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     color: #a6a1a1;
   }
 
-  /* PREMIUM COMPANION GUIDE */
-  .pyros-site .guide-cover {
-    width: 140px;
-    height: auto;
-    object-fit: contain;
-    border-radius: 5px;
-    flex-shrink: 0;
-    display: block;
-    padding: 0;
-    background: transparent;
+  /* AUTOMATIC UPCOMING LESSON */
+
+  .pyros-site .playlist-upcoming {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
   }
-  .pyros-site .companion-guide[hidden] {
-    display: none;
+
+  .pyros-site .playlist-placeholder {
+    display: grid;
+    place-items: center;
+    background: #252527;
+    border: 1px solid #343235;
   }
+
+  .pyros-site .placeholder-lock {
+    font-size: 20px;
+    filter: grayscale(1);
+  }
+
+  /* COMPANION RESOURCES — SHARED STYLES */
 
   .pyros-site .companion-guide {
     display: flex;
@@ -464,6 +528,17 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     border: 1px solid #554530;
     background: #191817;
     border-radius: 9px;
+  }
+
+  .pyros-site .guide-cover {
+    display: block;
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    flex-shrink: 0;
+    padding: 0;
+    background: transparent;
   }
 
   .pyros-site .guide-copy {
@@ -517,13 +592,51 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     background: #c6a16a;
   }
 
-  /* RESPONSIVE */
+  /* RELATED READING — LESSON 01 */
+
+  .pyros-site .companion-guide.related-reading {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .pyros-site .related-reading .guide-cover {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .pyros-site .related-reading .guide-copy {
+    grid-column: 2;
+  }
+
+  .pyros-site .related-reading .guide-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  /* RESOURCE VISIBILITY */
+
+  .pyros-site .companion-guide[hidden],
+  .pyros-site .companion-guide.related-reading[hidden] {
+    display: none;
+  }
+
+  /* RESPONSIVE — TABLET */
 
   @media (max-width: 900px) {
     .pyros-site .playlist-layout {
       grid-template-columns: 1fr;
     }
   }
+
+  /* RESPONSIVE — MOBILE */
 
   @media (max-width: 600px) {
     .pyros-site .playlist-layout {
@@ -547,7 +660,6 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
       align-items: stretch;
     }
 
-    /* NEW GUIDE COVER */
     .pyros-site .guide-cover {
       width: 160px;
       margin: 0 auto;
@@ -556,25 +668,26 @@ const nextLessonNumber = String(lessons.length + 1).padStart(2, '0');
     .pyros-site .guide-button {
       width: 100%;
     }
-  }
 
-  /* AUTOMATIC UPCOMING LESSON */
+    .pyros-site .companion-guide.related-reading {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
-  .pyros-site .playlist-upcoming {
-    opacity: 0.55;
-    cursor: default;
-    pointer-events: none;
-  }
+    .pyros-site .related-reading .guide-cover {
+      width: 100%;
+      max-width: 100%;
+      grid-column: 1;
+      grid-row: auto;
+      margin: 0;
+    }
 
-  .pyros-site .playlist-placeholder {
-    display: grid;
-    place-items: center;
-    background: #252527;
-    border: 1px solid #343235;
-  }
+    .pyros-site .related-reading .guide-copy {
+      grid-column: 1;
+    }
 
-  .pyros-site .placeholder-lock {
-    font-size: 20px;
-    filter: grayscale(1);
+    .pyros-site .related-reading .guide-button {
+      grid-column: 1;
+      width: 100%;
+    }
   }
 </style>

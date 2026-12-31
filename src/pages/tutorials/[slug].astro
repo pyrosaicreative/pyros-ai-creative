@@ -25,6 +25,13 @@ const relatedTutorials = tutorials.filter((item) => item.slug !== tutorial.slug 
 const metadata = {
   title: tutorial.seoTitle ?? tutorial.title,
   description: tutorial.description,
+  openGraph: {
+    images: [
+      {
+        url: tutorial.thumbnail,
+      },
+    ],
+  },
 };
 
 const videoSchema = {

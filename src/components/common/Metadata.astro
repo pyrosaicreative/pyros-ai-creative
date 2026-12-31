@@ -36,6 +36,10 @@ const mergedOg: MetaDataOpenGraph = merge(
   { url: canonical, ...openGraph }
 );
 
+if (openGraph.images?.length) {
+  mergedOg.images = openGraph.images;
+}
+
 const adaptedOg = await adaptOpenGraphImages(mergedOg, Astro.site);
 
 const firstImage = adaptedOg?.images?.[0];
@@ -111,3 +115,5 @@ const seoProps: SEOProps = {
 ---
 
 <SEO {...seoProps} />
+
+{firstImage?.url && <meta name="twitter:image" content={firstImage.url} />}

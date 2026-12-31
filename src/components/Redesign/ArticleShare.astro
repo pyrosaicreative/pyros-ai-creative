@@ -3,11 +3,12 @@ import '~/assets/styles/article-share.css';
 
 interface Props {
   title: string;
+  sharePath?: string;
 }
 
-const { title } = Astro.props;
+const { title, sharePath } = Astro.props;
 
-const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const url = new URL(sharePath ?? Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
 
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
