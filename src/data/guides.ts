@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     pages: 24,
     type: 'free',
     tutorialUrl: '/tutorials/character-consistency-express-image-workflow/',
-    onlineUrl: '/articles/character-consistency/express-workflow',
+    onlineUrl: '/filmmaking-library/character-consistency/express-workflow',
   },
 
   {
@@ -103,7 +103,7 @@ export const guides: Guide[] = [
     pages: 37,
     type: 'free',
     tutorialUrl: '/tutorials/character-consistency-cinematic-workflow/',
-    onlineUrl: '/articles/character-consistency/cinematic-workflow',
+    onlineUrl: '/filmmaking-library/character-consistency/cinematic-workflow',
   },
 
   {
@@ -141,6 +141,6 @@ export const guides: Guide[] = [
     pages: 0,
     type: 'free',
     tutorialUrl: 'https://youtu.be/kKsJ4J4AKrc',
-    onlineUrl: '/articles/location-consistency',
+    onlineUrl: '/filmmaking-library/location-consistency',
   },
 ];

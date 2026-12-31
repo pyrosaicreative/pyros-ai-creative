@@ -6,40 +6,37 @@ import PageHero from '~/components/Redesign/PageHero.astro';
 import PromptBox from '~/components/Redesign/PromptBox.astro';
 import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 
-import '~/assets/styles/articles.css';
+import '~/assets/styles/filmmaking-library.css';
 import '~/assets/styles/shot-sizes.css';
 import '~/assets/styles/character-consistency.css';
 import '~/assets/styles/express-workflow.css';
 
 import { imagePath } from '~/data/cinematicWorkflow';
+import { hybridScenes } from '~/data/hybridScenes';
 
-import { romanWarriorImagePath, romanWarriorScenes } from '~/data/romanWarriorScenes';
+const workflowUrl = '/filmmaking-library/character-consistency/cinematic-workflow';
 
-const workflowUrl = '/articles/character-consistency/cinematic-workflow';
+const heroImage = `${imagePath}/hybrid-reference-sheet.jpg`;
 
-const heroImage = `${imagePath}/roman-warrior-reference-sheet.jpg`;
-
-const referenceImage = `${imagePath}/roman-warrior-reference-sheet.jpg`;
-
-const propImage = `${romanWarriorImagePath}/roman-gladius.png`;
+const referenceImage = `${imagePath}/hybrid-reference-sheet.jpg`;
 ---
 
 <Layout
   metadata={{
-    title: 'Roman Warrior — Cinematic Character Consistency',
+    title: 'The Hybrid — Cinematic Character Consistency',
     description:
-      'Explore cinematic AI video prompts for a Roman warrior, preserving facial identity, detailed armor, costume and prop consistency across cinematic scenes.',
+      'Explore cinematic AI video prompts for a human-alien hybrid, preserving asymmetric facial features, organic textures, biomechanical costumes and visual consistency across science-fiction and fantasy scenes.',
     openGraph: {
       type: 'article',
       images: [{ url: heroImage }],
     },
   }}
 >
-  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page roman-warrior-page">
+  <div class="shot-sizes-page express-workflow-page cinematic-workflow-page hybrid-page">
     <PageHero
-      title="Roman Warrior"
+      title="The Hybrid"
       kicker="Cinematic Workflow · Video Prompt Library"
-      description="Explore facial identity, historical costume, realistic armor and prop consistency across three cinematic scenes."
+      description="Explore complex character design, asymmetric facial features, biomechanical costumes and cinematic visual effects across three different scenes."
       image={heroImage}
     />
 
@@ -50,11 +47,11 @@ const propImage = `${romanWarriorImagePath}/roman-gladius.png`;
         <nav class="journal-toc" aria-label="Article contents">
           <ol>
             <li>
-              <a href="#character-references"> Character & Prop References </a>
+              <a href="#character-reference"> Character Reference Sheet </a>
             </li>
 
             {
-              romanWarriorScenes.map((scene) => (
+              hybridScenes.map((scene) => (
                 <li>
                   <a href={`#${scene.id}`}>{scene.title}</a>
                 </li>
@@ -70,55 +67,42 @@ const propImage = `${romanWarriorImagePath}/roman-gladius.png`;
         <div data-ad-slot="article-before" hidden></div>
 
         <div class="journal-prose">
-          <!-- REFERENCES -->
+          <!-- CHARACTER REFERENCE -->
 
-          <section id="character-references" class="express-section">
+          <section id="character-reference" class="express-section">
             <div class="article-section-heading">
-              <div class="shot-section-label">Visual References</div>
+              <div class="shot-section-label">Visual Reference</div>
 
-              <ArticleShare title="Roman Warrior — Cinematic Character Consistency" />
+              <ArticleShare title="The Hybrid — Cinematic Character Consistency" />
             </div>
 
-            <h2>Character & Prop References</h2>
+            <h2>Character Reference Sheet</h2>
 
             <p>
               All three cinematic examples use the same Character Reference Sheet, created with GPT Image 2.6. The
-              second and third examples also use a separate sword reference to preserve prop consistency.
+              reference is designed to preserve asymmetric human-alien facial features, distinctive skin textures, eye
+              colors and biomechanical costume details across different environments and cinematic sequences.
             </p>
 
             <figure class="express-reference-result">
               <a href={referenceImage} target="_blank" rel="noopener noreferrer">
                 <img
                   src={referenceImage}
-                  alt="Roman Warrior Cinematic Character Reference Sheet"
+                  alt="The Hybrid Cinematic Character Reference Sheet"
                   width="1280"
                   height="720"
                   loading="lazy"
                 />
               </a>
 
-              <figcaption>@image1 — Roman Warrior Character Reference Sheet</figcaption>
-            </figure>
-
-            <figure class="express-reference-result">
-              <a href={propImage} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={propImage}
-                  alt="Roman gladius sword prop reference"
-                  width="2048"
-                  height="682"
-                  loading="lazy"
-                />
-              </a>
-
-              <figcaption>@image2 — Roman Gladius · Used in Examples 02 and 03</figcaption>
+              <figcaption>@image1 — The Hybrid Character Reference Sheet</figcaption>
             </figure>
           </section>
 
           <!-- CINEMATIC EXAMPLES -->
 
           {
-            romanWarriorScenes.map((scene, sceneIndex) => (
+            hybridScenes.map((scene, sceneIndex) => (
               <section id={scene.id} class="express-section">
                 <div class="shot-section-label">Cinematic Example {String(sceneIndex + 1).padStart(2, '0')}</div>
 
@@ -139,13 +123,7 @@ const propImage = `${romanWarriorImagePath}/roman-gladius.png`;
                   </p>
 
                   <p>
-                    <strong>References:</strong> <a href="#character-references">@image1</a>
-                    {scene.useProp && (
-                      <>
-                        {' · '}
-                        <a href="#character-references">@image2</a>
-                      </>
-                    )}
+                    <strong>Reference:</strong> <a href="#character-reference">@image1</a>
                   </p>
                 </div>
 

@@ -7,7 +7,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/Redesign/PageHero.astro';
 import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 
-import '~/assets/styles/articles.css';
+import '~/assets/styles/filmmaking-library.css';
 
 export async function getStaticPaths() {
   return (
@@ -142,14 +142,14 @@ const date = new Intl.DateTimeFormat('en-US', {
         {
           related.length > 0 && (
             <section class="journal-related">
-              <h2>Related articles</h2>
+              <h2>Related resources</h2>
 
               {related.map((a) => (
                 <a
                   href={
                     a.id === 'ai-social-media-photos'
-                      ? '/articles/character-consistency/ai-social-media-photos'
-                      : `/articles/${a.id}`
+                      ? '/filmmaking-library/character-consistency/ai-social-media-photos'
+                      : `/filmmaking-library/${a.id}`
                   }
                 >
                   {a.data.title} →
@@ -161,7 +161,7 @@ const date = new Intl.DateTimeFormat('en-US', {
 
         <!-- BACK TO ARTICLES -->
 
-        <a class="journal-back" href="/articles"> ← Back to all articles </a>
+        <a class="journal-back" href="/filmmaking-library"> ← Back to Filmmaking Library </a>
       </div>
     </div>
   </article>

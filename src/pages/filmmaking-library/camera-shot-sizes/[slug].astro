@@ -6,7 +6,7 @@ import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 
 import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
 
-import '~/assets/styles/articles.css';
+import '~/assets/styles/filmmaking-library.css';
 import '~/assets/styles/shot-sizes.css';
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const { shot, index } = Astro.props;
 const previous = shotSizes[index - 1];
 const next = shotSizes[index + 1];
 
-const base = '/articles/camera-shot-sizes';
+const base = '/filmmaking-library/camera-shot-sizes';
 
 const article = /^[aeiou]/i.test(shot.name) ? 'an' : 'a';
 ---
@@ -42,7 +42,7 @@ const article = /^[aeiou]/i.test(shot.name) ? 'an' : 'a';
     <div class="shot-page-heading">
       <div class="breadcrumb">
         <a href="/">Home</a> /
-        <a href="/articles">Articles</a> /
+        <a href="/filmmaking-library">Library</a> /
         <a href={base}>Camera Shot Sizes</a> /
         {shot.name}
       </div>
@@ -242,7 +242,7 @@ const article = /^[aeiou]/i.test(shot.name) ? 'an' : 'a';
           }
         </div>
 
-        <a class="journal-back" href="/articles"> ← Back to the Filmmaking Journal </a>
+        <a class="journal-back" href="/filmmaking-library"> ← Back to Filmmaking Library </a>
       </div>
     </div>
 

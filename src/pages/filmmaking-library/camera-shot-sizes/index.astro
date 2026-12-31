@@ -6,7 +6,7 @@ import PageHero from '~/components/Redesign/PageHero.astro';
 import ArticleShare from '~/components/Redesign/ArticleShare.astro';
 import { shotSizes, imagePath, videoId, guideUrl } from '~/data/shotSizes';
 
-import '~/assets/styles/articles.css';
+import '~/assets/styles/filmmaking-library.css';
 import '~/assets/styles/shot-sizes.css';
 ---
 
@@ -53,7 +53,7 @@ import '~/assets/styles/shot-sizes.css';
       <div class="shot-card-grid">
         {
           shotSizes.map((shot) => (
-            <a class="shot-card" href={`/articles/camera-shot-sizes/${shot.slug}`}>
+            <a class="shot-card" href={`/filmmaking-library/camera-shot-sizes/${shot.slug}`}>
               <div class="shot-card-image">
                 <img
                   src={`${imagePath}/${shot.example}`}

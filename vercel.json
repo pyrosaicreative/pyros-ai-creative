@@ -11,5 +11,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/articles",
+      "destination": "/filmmaking-library",
+      "permanent": true
+    },
+    {
+      "source": "/articles/:path*",
+      "destination": "/filmmaking-library/:path*",
+      "permanent": true
+    }
   ]
 }

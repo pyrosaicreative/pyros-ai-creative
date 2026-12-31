@@ -7,3 +7,15 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/articles"
+  to = "/filmmaking-library"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/*"
+  to = "/filmmaking-library/:splat"
+  status = 301
+  force = true

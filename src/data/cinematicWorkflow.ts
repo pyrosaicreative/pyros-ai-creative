@@ -1,6 +1,6 @@
 export const imagePath = '/images/articles/character-consistency/cinematic-workflow';
-export const baseUrl = '/articles/character-consistency';
-export const expressUrl = '/articles/character-consistency/express-workflow';
+export const baseUrl = '/filmmaking-library/character-consistency';
+export const expressUrl = '/filmmaking-library/character-consistency/express-workflow';
 
 export const characterCreationPrompt = `Create a hyper-realistic photo of a [AGE]-year-old [WOMAN / MAN / PERSON], with [EYE COLOR] eyes and [HAIR DESCRIPTION].
 
