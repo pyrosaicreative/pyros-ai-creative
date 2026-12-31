@@ -81,7 +81,8 @@ const date = new Intl.DateTimeFormat('en-US', {
       <aside class="journal-aside">
         {
           sections.length > 0 && (
-            <div class="journal-toc" role="navigation" aria-label="Article contents">
+            <div class="journal-toc" role="navigation" aria-label="Guide contents">
+              <h2>In this Guide</h2>
               <ol>
                 {sections.map((h) => (
                   <li class:list={[{ 'journal-subheading': h.depth === 3 }]}>
