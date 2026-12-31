@@ -66,6 +66,10 @@ const articleSections = article.content
   metadata={{
     title: article.seoTitle || `${article.title} | AI Filmmaking News`,
     description: article.description,
+    openGraph: {
+      type: 'article',
+      ...(article.image ? { images: [{ url: article.image }] } : {}),
+    },
   }}
 >
   <article class="ai-story wrap">
