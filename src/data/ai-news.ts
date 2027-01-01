@@ -1,5 +1,6 @@
 import { soundGenerationArticle } from './news/chatgpt-sound-generation';
 import { magi25Article } from './news/magi-2-5-higgsfield';
+import { seedWorldArticle } from './news/seedworld-1-0-preview';
 
 export type NewsBlock =
   | { type: 'paragraph'; text: string }
@@ -15,6 +16,15 @@ export type NewsBlock =
       headers: string[];
       rows: string[][];
     }
+  | { type: 'link'; text: string; url: string }
+  | {
+      type: 'relatedTutorial';
+      title: string;
+      description: string;
+      youtubeVideoId: string;
+      guideUrl: string;
+      guideLabel: string;
+    }
   | { type: 'subheading'; text: string };
 
 export type NewsArticle = {
@@ -27,6 +37,7 @@ export type NewsArticle = {
   image?: string;
   imageAlt?: string;
   youtubeVideoId?: string;
+  xPostId?: string;
   tags?: string[];
   author?: string;
   seoTitle?: string;
@@ -48,7 +59,7 @@ export type NewsArticle = {
 
 // Add verified, original articles here.
 // Newest articles appear first automatically.
-export const newsArticles: NewsArticle[] = [magi25Article, soundGenerationArticle];
+export const newsArticles: NewsArticle[] = [seedWorldArticle, magi25Article, soundGenerationArticle];
 
 export const publishedArticles = newsArticles
   .filter((article) => article.published)
