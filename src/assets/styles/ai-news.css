@@ -11,6 +11,12 @@
 /* Header */
 
 .pyros-site .ai-news-header {
+  position: static;
+  z-index: auto;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: 0;
   margin-bottom: 22px;
 }
 
@@ -207,51 +213,10 @@
 }
 
 .pyros-site .ai-news-section-heading a {
-  color: #e8756e;
+  color: #c6a16a;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-}
-
-/* Quick Updates */
-
-.pyros-site .ai-quick-strip {
-  border-top: 1px solid #3b353a;
-  border-bottom: 1px solid #3b353a;
-  margin: 26px 0 42px;
-  padding: 24px 0 28px;
-}
-
-.pyros-site .ai-quick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 36px;
-  row-gap: 16px;
-}
-
-.pyros-site .ai-quick-item {
-  border-bottom: 1px solid #393339;
-  padding-bottom: 15px;
-}
-
-.pyros-site .ai-quick-date {
-  color: #dc716b;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-.pyros-site .ai-quick-item h3 {
-  color: #eae6e8;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin: 6px 0 0;
-}
-
-.pyros-site .ai-quick-item h3 a:hover {
-  color: #f18078;
 }
 
 /* More news */
@@ -696,47 +661,6 @@
   }
 }
 
-/* Quick Updates archive */
-
-.pyros-site .ai-news-updates-page {
-  padding-top: 35px;
-}
-
-.pyros-site .ai-quick-archive {
-  max-width: 800px;
-}
-
-.pyros-site .ai-quick-archive-item {
-  padding: 24px 0;
-  border-bottom: 1px solid #3e363b;
-  scroll-margin-top: 110px;
-}
-
-.pyros-site .ai-quick-archive-item time {
-  color: #dd7169;
-  font-size: 11px;
-}
-
-.pyros-site .ai-quick-archive-item h2 {
-  font-size: 21px;
-  font-weight: 650;
-  line-height: 1.35;
-  margin: 9px 0;
-}
-
-.pyros-site .ai-quick-archive-item p {
-  color: #c5bdc1;
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 0 0 12px;
-}
-
-.pyros-site .ai-quick-archive-item a {
-  color: #e17169;
-  font-size: 12px;
-  font-weight: 600;
-}
-
 /* Responsive */
 
 @media (max-width: 1000px) {
@@ -778,11 +702,6 @@
 
   .pyros-site .ai-news-card h2 {
     font-size: 18px;
-  }
-
-  .pyros-site .ai-quick-grid {
-    grid-template-columns: 1fr;
-    row-gap: 10px;
   }
 
   .pyros-site .ai-news-section-heading h2 {

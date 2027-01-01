@@ -1,4 +1,6 @@
 import { soundGenerationArticle } from './news/chatgpt-sound-generation';
+import { magi25Article } from './news/magi-2-5-higgsfield';
+
 export type NewsBlock =
   | { type: 'paragraph'; text: string }
   | {
@@ -44,31 +46,12 @@ export type NewsArticle = {
   published: boolean;
 };
 
-export type QuickUpdate = {
-  slug: string;
-  title: string;
-  summary: string;
-  publishedAt: string;
-  category?: string;
-  sourceLabel: string;
-  sourceUrl: string;
-  published: boolean;
-};
-
 // Add verified, original articles here.
 // Newest articles appear first automatically.
-export const newsArticles: NewsArticle[] = [soundGenerationArticle];
-
-// Short, source-backed announcements.
-// No cover image required.
-export const quickUpdates: QuickUpdate[] = [];
+export const newsArticles: NewsArticle[] = [magi25Article, soundGenerationArticle];
 
 export const publishedArticles = newsArticles
   .filter((article) => article.published)
-  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-
-export const publishedUpdates = quickUpdates
-  .filter((update) => update.published)
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 export const newsCategories = [

@@ -1,10 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { publishedArticles, publishedUpdates, newsCategories, formatNewsDate } from '~/data/ai-news';
+import { publishedArticles, newsCategories, formatNewsDate } from '~/data/ai-news';
 import '~/assets/styles/ai-news.css';
 
 const articles = publishedArticles;
-const updates = publishedUpdates.slice(0, 4);
 
 const firstRow = articles.slice(0, 4);
 const remaining = articles.slice(4);
@@ -73,30 +72,6 @@ const remaining = articles.slice(4);
             ))}
           </div>
 
-          {/* Quick Updates, after first news row */}
-
-          {updates.length > 0 && (
-            <section class="ai-quick-strip">
-              <div class="ai-news-section-heading">
-                <h2>Quick Updates</h2>
-
-                <a href="/ai-filmmaking-news/quick-updates">View All Updates →</a>
-              </div>
-
-              <div class="ai-quick-grid">
-                {updates.map((update) => (
-                  <article class="ai-quick-item">
-                    <span class="ai-quick-date">{formatNewsDate(update.publishedAt)}</span>
-
-                    <h3>
-                      <a href={`/ai-filmmaking-news/quick-updates/#${update.slug}`}>{update.title}</a>
-                    </h3>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
           {/* Remaining articles */}
 
           {remaining.length > 0 && (
@@ -151,26 +126,6 @@ const remaining = articles.slice(4);
         </>
       ) : (
         <>
-          {updates.length > 0 && (
-            <section class="ai-quick-strip">
-              <div class="ai-news-section-heading">
-                <h2>Quick Updates</h2>
-                <a href="/ai-filmmaking-news/quick-updates">View All Updates →</a>
-              </div>
-
-              <div class="ai-quick-grid">
-                {updates.map((update) => (
-                  <article class="ai-quick-item">
-                    <span class="ai-quick-date">{formatNewsDate(update.publishedAt)}</span>
-                    <h3>
-                      <a href={`/ai-filmmaking-news/quick-updates/#${update.slug}`}>{update.title}</a>
-                    </h3>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
           <div class="ai-news-empty">
             <h2>No full articles yet</h2>
             <p>New AI filmmaking articles will appear here.</p>
